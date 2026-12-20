@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingresante · San Marcos</title>
+<meta name="claude:search" content="App de preparación para el examen de admisión de San Marcos. El alumno elige carrera y perfil, hace un diagnóstico que estima su puntaje, y entrena con un plan diario, cursos por tema con preguntas reales, lecciones de Aritmética, simulacros completos y un panel de progreso. Estilo tipo Duolingo en azul tinta y amarillo, para celular y laptop.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:light-dark(#f5f3ec,#101a16);--card:light-dark(#fff,#18261f);--ink:light-dark(#18201e,#f1f0ea);--mut:light-dark(#6c7772,#a7b8b1);--blk:light-dark(#14181a,#050a08);--inkb:#0e6650;--inkb2:#094a3a;--lb:light-dark(#0e6650,#7fdcc0);--pen:#f0c75a;--pens:light-dark(#fbefc4,#3a3418);--red:light-dark(#c8402f,#ff8b78);--ok:light-dark(#2f7d3a,#6ad37a);--oks:light-dark(#e3f1e3,#163a1e);--bad:light-dark(#b3261e,#ff8a80);--bads:light-dark(#f8e3e1,#3d1916);--rule:light-dark(#d9ddd6,#2a3d36)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.st{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em;font-weight:400;margin:0}
+.hand{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.btn{display:block;width:100%;min-height:56px;border:2.5px solid var(--blk);border-radius:14px;background:var(--pen);color:#14181a;font-weight:800;font-size:18px;box-shadow:4px 4px 0 var(--blk);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--blk)}.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:4px 4px 0 var(--blk)}
+.btn.w{background:var(--card);color:var(--ink)}
+.lnk{border:0;background:none;color:var(--lb);font-weight:800;text-decoration:underline;padding:10px 0;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.scr{display:none;min-height:100vh;min-height:100dvh;flex-direction:column}.scr.on{display:flex}
+.wrap{width:100%;max-width:520px;margin:0 auto;padding:0 18px;flex:1;display:flex;flex-direction:column}
+.blue{background:var(--inkb);color:#fff}.blue .mut{color:#c2e6da}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 0}
+.x{border:0;background:none;font-size:26px;line-height:1;padding:6px;min-width:44px;min-height:44px;color:var(--mut)}.blue .x{color:#c2e6da}
+.prog{flex:1;height:14px;border-radius:9px;background:light-dark(#e4e2da,#263a33);overflow:hidden}.blue .prog{background:rgba(255,255,255,.18)}
+.prog i{display:block;height:100%;width:0;background:var(--pen);border-radius:9px;transition:width .35s ease}
+.logo{font-family:Anton,Impact;font-size:20px;letter-spacing:.03em;border:3px solid currentColor;border-radius:7px;padding:2px 9px 0;transform:rotate(-3deg);display:inline-block}
+.foot{padding:16px 0 calc(18px + env(safe-area-inset-bottom));margin-top:auto}
+.q{font-size:38px;margin:14px 0 12px}
+.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.85);opacity:0}}
+.up{animation:up .35s ease both}@keyframes up{from{transform:translateY(14px);opacity:0}}
+.card{background:var(--card);border:2px solid var(--rule);border-radius:18px;padding:14px 16px}
+.chipg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.chip{border:2.5px solid var(--rule);background:var(--card);border-radius:16px;padding:14px 12px;text-align:left;min-height:86px}
+.chip b{font:28px Anton;display:block;line-height:1.05}.chip small{color:var(--mut);display:block;margin-top:3px}
+.chip.sel{border-color:var(--blk);background:var(--pens);box-shadow:4px 4px 0 var(--blk)}
+.chip.one{grid-column:1/-1}
+</style>
+
+<section class="scr blue" id="acc"><div class="wrap">
+<div class="bar"><span class="logo">INGRESANTE</span></div>
+<h1 class="st q" id="acct" style="color:#fff;margin-top:24px">Entra a tu cuenta</h1>
+<p class="accs" id="accsub">tu avance te espera</p>
+<form id="accf" class="accf" onsubmit="return false">
+<div id="acl0" class="acn2" hidden><label><span>Nombres</span><input type="text" id="acn" autocomplete="given-name" autocapitalize="words" placeholder="Ej. Diego Alonso"></label><label><span>Apellidos</span><input type="text" id="aca" autocomplete="family-name" autocapitalize="words" placeholder="Ej. Salazar Rojas"></label></div>
+<label id="acl1"><span>Correo</span><input type="email" id="acm" autocomplete="email" inputmode="email" placeholder="tucorreo@gmail.com"></label>
+<label id="acl2"><span>Contraseña</span><span class="pwb"><input type="password" id="acp" autocomplete="current-password" placeholder="mínimo 6 letras o números"><button type="button" class="pwe" data-for="acp" aria-label="Ver contraseña">Ver</button></span></label>
+<p class="acsug" id="acsug" hidden></p>
+<p class="accm" id="accmsg" role="status"></p>
+<button class="btn" id="accgo" type="submit">Entrar</button>
+<p class="accleg" id="accleg" hidden>Al crear tu cuenta aceptas nuestra <a href="privacidad.html" target="_blank">política de privacidad</a>.</p>
+</form>
+<div class="accl"><button class="lnkw" id="accsw">¿Primera vez? Crea tu cuenta</button><button class="lnkw" id="accfg">Olvidé mi contraseña</button></div>
+</div></section>
+<div id="carga" hidden><span class="logo">INGRESANTE</span><p>Preparando tus preguntas…</p></div>
+<section class="scr blue" id="acv"><div class="wrap">
+<div class="bar"><span class="logo">INGRESANTE</span></div>
+<h1 class="st q" style="color:#fff;margin-top:24px">Confirma tu correo</h1>
+<p class="accs">un paso y entras</p>
+<div class="acvb"><p>Te enviamos un link a</p><b id="acvm"></b><p>Ábrelo y toca <b>«Confirmar»</b>. Si no lo ves, revisa <b>spam</b> o <b>promociones</b>.</p></div>
+<p class="accm" id="acvmsg" role="status"></p>
+<button class="btn" id="acvok">Ya lo confirmé, entrar</button>
+<div class="accl"><button class="lnkw" id="acvre">Reenviar el correo</button><button class="lnkw" id="acvch">Me equivoqué de correo</button></div>
+</div></section>
+<section class="scr on blue" id="o1"><div class="wrap">
+<div class="bar"><span class="logo">INGRESANTE</span></div>
+<style>
+.uni{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:14px;padding:16px;border-radius:18px;border:2.5px solid #fff;background:#fff;color:#18201e;box-shadow:5px 5px 0 var(--pen)}
+.uni b{display:block;font-size:20px}.uni small{color:#6c7772}
+.uni .ic{flex:none;width:52px;height:52px;border-radius:14px;background:#fbefc4;display:grid;place-items:center;font:28px Anton;color:#0e6650}
+.uni.off{background:transparent;color:#fff;border:2.5px dashed rgba(255,255,255,.45);box-shadow:none;cursor:default}.uni.off small{color:#c2e6da}.uni.off .ic{background:rgba(255,255,255,.1);color:#fff}
+</style>
+<h1 class="st up" style="font-size:44px;margin:26px 0 6px">¿A qué universidad vas a ingresar?</h1>
+<p class="hand up" style="font-size:24px;color:var(--pen);margin:0">elige una, luego la cambias si quieres</p>
+<button class="uni pop" data-go="o2"><span class="ic">S</span><span><b>San Marcos</b><small>UNMSM · examen de admisión</small></span></button>
+<button class="uni off" disabled><span class="ic">U</span><span><b>UNI</b><small>Muy pronto</small></span></button>
+<button class="uni off" disabled><span class="ic">V</span><span><b>Villarreal</b><small>Muy pronto</small></span></button>
+</div></section>
+
+<section class="scr" id="o2"><div class="wrap">
+<div class="bar"><button class="x" data-go="o1" aria-label="Atrás">←</button><div class="prog"><i style="width:25%"></i></div></div>
+<style>
+.srch{width:100%;font:inherit;font-size:17px;min-height:54px;border:2.5px solid var(--blk);border-radius:14px;padding:0 16px;background:var(--card);color:var(--ink)}
+.cars{display:grid;gap:10px;margin:14px 0 20px}
+.car{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--rule);background:var(--card);border-radius:14px;padding:13px 14px;min-height:54px;font-weight:600}
+.car small{color:var(--mut);font-weight:500;white-space:nowrap}
+.car.sel{border-color:var(--inkb);box-shadow:3px 3px 0 var(--inkb)}
+</style>
+<h1 class="st q">¿Qué quieres estudiar?</h1>
+<input class="srch" id="buscar" placeholder="Busca tu carrera" autocomplete="off">
+<div class="cars" id="cars"></div>
+<div class="foot" style="position:sticky;bottom:0;background:var(--paper)"><button class="btn" id="o2ok" disabled>Continuar</button></div>
+</div></section>
+
+<section class="scr" id="oex"><div class="wrap">
+<div class="bar"><button class="x" data-go="o5" aria-label="Atrás">←</button><div class="prog"><i style="width:40%"></i></div></div>
+<h1 class="st q">¿Cuándo das tu examen?</h1>
+<p class="hand" style="font-size:23px;margin:-4px 0 10px">así armamos tu plan a tiempo</p>
+<div class="chipg" id="exs"></div>
+<div class="exo" id="exo" hidden><select id="exm" aria-label="Mes"><option value="03">Marzo</option><option value="11">Noviembre</option></select><select id="exa" aria-label="Año"></select></div>
+<div class="foot"><button class="btn" id="exok" disabled>Continuar</button></div>
+</div></section>
+<section class="scr" id="osb"><div class="wrap">
+<div class="bar"><button class="x" style="visibility:hidden" aria-hidden="true">←</button><div class="prog"><i style="width:20%"></i></div></div>
+<h1 class="st q">Cuéntanos de ti</h1>
+<p class="hand" style="font-size:23px;margin:-4px 0 10px">para conocerte mejor y personalizar tu preparación a San Marcos</p>
+<label class="sbl"><span>¿En qué año naciste?</span><select id="sbn" aria-label="Año de nacimiento"><option value="">Elige el año</option></select></label>
+<label class="sbl"><span>¿Dónde vives?</span><select id="sbd" aria-label="Departamento"><option value="">Elige tu departamento</option></select></label>
+<div class="sexo"><span>Soy</span><div id="sexo"><button class="sx" data-k="m">Hombre</button><button class="sx" data-k="f">Mujer</button><button class="sx" data-k="x">Prefiero no decir</button></div></div>
+<label class="sbp" id="sbpl" hidden><input type="checkbox" id="sbp"><span>Mi mamá, papá o apoderado sabe que uso Ingresante y está de acuerdo.</span></label>
+<div class="foot"><button class="btn" id="sbok" disabled>Continuar</button></div>
+</div></section>
+<section class="scr" id="o5"><div class="wrap">
+<div class="bar"><button class="x" data-go="osb" aria-label="Atrás">←</button><div class="prog"><i style="width:50%"></i></div></div>
+<h1 class="st q">¿Cómo llegas al examen?</h1>
+<p class="hand" style="font-size:23px;margin:-4px 0 10px">así te enseñamos a tu ritmo</p>
+<div class="chipg" id="perf"></div>
+<div class="foot"><button class="btn" id="o5ok" disabled>Continuar</button></div>
+</div></section>
+
+<section class="scr" id="o3"><div class="wrap">
+<div class="bar"><button class="x" data-go="o5" aria-label="Atrás">←</button><div class="prog"><i style="width:75%"></i></div></div>
+<h1 class="st q">¿Cuántas horas a la semana le puedes dar?</h1>
+<p class="hand" style="font-size:23px;margin:-4px 0 10px">sé honesto, el plan se arma con esto</p>
+<div class="chipg" id="chips"></div>
+<div class="foot"><button class="btn" id="o3ok" disabled>Ver mi meta</button></div>
+</div></section>
+
+<section class="scr blue" id="o4"><div class="wrap">
+<div class="bar"><button class="x" data-go="o3" aria-label="Atrás">←</button><div class="prog"><i style="width:100%"></i></div></div>
+<style>
+.gauge{position:relative;margin:4px auto 0;width:100%;max-width:340px}.gauge svg{display:block;width:100%}
+.gnum{text-align:center;margin-top:-58px}
+.gnum b{font:64px Anton;line-height:1;position:relative;display:inline-block;color:var(--pen)}
+.gnum b::after{content:"";position:absolute;inset:-6px -14px -10px;border:3px solid #ff8b78;border-radius:50%;transform:rotate(-4deg)}
+.mcard{background:#fff;color:#18201e;border-radius:18px;padding:14px 16px;margin-top:22px;border:2.5px solid #14181a;box-shadow:5px 5px 0 var(--pen)}
+.mcard .r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #e9ece6}.mcard .r:last-child{border:0}.mcard .r span{color:#48544f}
+</style>
+<p class="hand" style="font-size:24px;color:var(--pen);margin:6px 0 0;text-align:center">el último que entró a <span id="mc"></span> sacó…</p>
+<div class="gauge"><svg viewBox="0 0 200 112" aria-hidden="true"><path d="M14 104a86 86 0 0 1 172 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14" stroke-linecap="round"/><path id="garc" d="M14 104a86 86 0 0 1 172 0" fill="none" stroke="#f0c75a" stroke-width="14" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="270" style="transition:stroke-dashoffset 1.2s ease"/></svg></div>
+<div class="gnum"><b id="gn">0</b><div class="mut" style="margin-top:14px">puntos de 2000 · San Marcos 2027-I</div></div>
+<div class="mcard up">
+<div class="r"><span>En 2026-I fue</span><b id="m26"></b></div>
+<div class="r"><span>Ingresaron / rindieron</span><b id="mv"></b></div>
+<div class="r"><span>Cada pregunta bien</span><b>+20 puntos</b></div>
+</div>
+<div class="foot"><button class="btn" id="o4ok">Empezar a practicar</button></div>
+</div></section>
+
+<section class="scr blue" id="dx"><div class="wrap" style="justify-content:center">
+<div class="hand" style="font-size:26px;color:var(--pen)">antes de armar tu plan…</div>
+<h1 class="st" style="font-size:46px;margin:6px 0 12px">Diagnóstico</h1>
+<p style="font-size:19px;margin:0 0 4px">Unas 20 preguntas reales de San Marcos.</p>
+<p style="font-size:19px;margin:0 0 4px">De todos los cursos de tu área.</p>
+<p style="font-size:19px;margin:0">Si no sabes una, elige "No sé". Cuenta como pregunta en blanco.</p>
+<p class="mut" style="margin:18px 0 0;font-size:15px">Al final te decimos cuánto sacarías hoy y en qué cursos vas directo o empiezas desde cero.</p>
+<div class="foot"><button class="btn" id="dxgo">Empezar · unos 20 minutos</button><button class="lnk" id="dxskip" style="width:100%;color:#c2e6da">Ahora no</button></div>
+</div></section>
+
+<section class="scr" id="dxr"><div class="wrap">
+<style>.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.vs div{border:2.5px solid var(--blk);border-radius:16px;padding:12px;background:var(--card);box-shadow:4px 4px 0 var(--blk)}.vs div.m{background:var(--pens)}.vs b{font:40px Anton;display:block;line-height:1}.vs small{color:var(--mut)}
+.lv{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:2px solid var(--rule);border-radius:14px;padding:11px 14px;margin-top:8px}.lv span{font-weight:700}
+.tag{font-style:normal;font-size:13px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap}.tag.f{background:var(--oks);color:var(--ok)}.tag.m{background:light-dark(#e1f2ec,#173a31);color:var(--lb)}.tag.c{background:var(--pens);color:light-dark(#3a2e05,#f0c75a)}.tag.n{background:var(--rule);color:var(--mut)}</style>
+<div class="hand" style="font-size:26px;margin-top:22px" id="dxh"></div>
+<h1 class="st" style="font-size:40px;margin:4px 0 0">Tu punto de partida</h1>
+<div class="vs"><div><b id="dxy"></b><small>sacarías hoy</small></div><div class="m"><b id="dxm"></b><small>tu meta</small></div></div>
+<p style="margin:0" id="dxf"></p>
+<div id="dxl" style="margin:10px 0 20px"></div>
+<div class="foot"><button class="btn" id="dxok">Armar mi plan</button></div>
+</div></section>
+
+<!-- APP SHELL -->
+<style>
+#app{display:none}#app.on{display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav .brand{display:none}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mut);min-height:52px;border-radius:12px;padding:4px}
+.nav button i{font-style:normal;font-size:24px;line-height:1}
+.ic{width:1.15em;height:1.15em;vertical-align:-.22em;overflow:visible;display:inline-block;flex:none}.ic .f{fill:var(--pen);transform:translate(1.7px,1.7px)}.ic .s{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:899px){.hmeta-t{margin-top:52px!important}}.hmeta #hfrase{display:flex;align-items:center;gap:16px}.hnum{font-family:Anton,Impact,sans-serif;font-size:68px;line-height:.9;font-weight:400;color:var(--lb)}.hlbl{font-size:17px;line-height:1.35}
+.ch2{margin-top:10px}.ch2 #ctit{font-size:40px;display:flex;align-items:center;gap:4px}.cpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cpill{font-size:14px;font-weight:700;background:var(--pens);color:var(--ink);border-radius:99px;padding:6px 12px}.cpill[hidden]{display:none}.tgo{font-size:22px;color:var(--mut);padding:0 4px}.tpc{flex:none;font-size:14px;font-weight:800;border-radius:99px;padding:5px 11px}.tpc.b{background:var(--oks);color:var(--ok)}.tpc.m{background:var(--pens);color:#8a6a10}.tpc.r{background:var(--bads);color:var(--bad)}
+.pfb{border:0;background:none;padding:0 0 0 2px;font-size:24px;color:var(--ink);display:grid;place-items:center;min-width:36px;min-height:36px}.pfk{padding:6px 16px}.pfr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}.pfr:last-child{border:0}.pfi{font-size:22px;color:var(--ink)}.pft{flex:1;min-width:0}.pft small{display:block;color:var(--mut);font-size:13px}.pft b{font-size:16px}.pfx{border:2px solid var(--blk);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;font-size:14px;flex:none}.pfl{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;font-weight:700;font-size:16px;color:var(--ink);padding:14px 0;text-align:left;border-bottom:1px solid var(--rule)}.pfl:last-child{border:0}.pfl .ic{font-size:22px}.pfl span:nth-child(2){flex:1}.pfrs{display:block;margin:28px auto 110px;color:var(--bad)!important;font-size:14px}.tag{flex:none}
+.pwb{position:relative;display:block}.pwb input{padding-right:84px;width:100%}.pwe{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#e3f3ee;color:#0e6650;font:inherit;font-weight:800;font-size:14px;border-radius:10px;padding:8px 12px;margin-top:0}.pfin+.pwe,.pwb .pfin{margin-top:8px}.pwb:has(.pfin) .pwe{top:calc(50% + 4px)}.accs{color:var(--pen);font-family:Caveat,cursive;font-size:24px;margin:4px 0 0}.accf{display:grid;gap:14px;margin-top:26px}.accf label{display:grid;gap:6px;color:#fff;font-weight:700;font-size:15px}.accf label[hidden]{display:none}.accf input{font:inherit;font-size:17px;min-height:54px;border:2.5px solid var(--blk);border-radius:14px;padding:0 16px;background:#fff;color:#18201e}.accm{min-height:22px;margin:0;color:#ffd6cf;font-size:15px;font-weight:600}.accm.ok{color:#c9f2cf}.accl{display:grid;gap:4px;margin-top:18px;justify-items:center}.lnkw{border:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;padding:10px;font-size:15px}.pfin{font:inherit;font-size:16px;min-height:48px;border:2px solid var(--rule);border-radius:12px;padding:0 14px;width:100%;background:var(--card);color:var(--ink);margin-top:8px}
+.hdx{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:14px;font:inherit;color:var(--ink);cursor:pointer}.hdx[hidden]{display:none}.hdx b{display:block;font-size:16px}.hdx small{color:var(--mut);font-size:14px}.hdx span:nth-child(2){flex:1}.hdxi{font-size:26px}
+.tmn{align-items:center;gap:14px}.tmn>span:nth-child(2){flex:1;min-width:0}.tnum{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pens);font-family:Anton,Impact,sans-serif;font-size:19px;color:var(--lb)}.tmn.ok .tnum{background:var(--oks);font-size:22px}.tmn .tlab{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 1px}.tmn.aqui{border-color:var(--blk);box-shadow:4px 4px 0 var(--blk)}.tmn em{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--lb);margin-bottom:2px}
+.pfout{display:block;width:100%;text-align:center;margin-top:22px;background:var(--card)!important;color:var(--ink)!important}
+.evc{background:var(--pen);border:3px solid var(--blk);border-radius:20px;padding:20px;box-shadow:5px 5px 0 var(--blk);color:#14181a}.evc.mes{background:var(--inkb);color:#fff}.evk{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:6px;align-items:center}.evc h2{font-size:34px;margin:8px 0 2px}.evd{margin:0;font-weight:700}.evs{margin:6px 0 14px;font-size:15px;opacity:.85}.evw{display:inline-block;background:rgba(0,0,0,.08);border-radius:99px;padding:8px 14px;font-weight:700;font-size:15px}.evc.mes .evw{background:rgba(255,255,255,.15)}.evr{font-size:18px}.evr b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px}.evn{margin:4px 0 0;font-size:14px;opacity:.8}
+.accleg{margin:0;color:#c2e6da;font-size:13px;text-align:center}.accleg a{color:#fff}.sexo{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.sexo>span{font-weight:700;color:var(--mut);font-size:15px}#sexo{display:flex;gap:8px;flex-wrap:wrap}.sx{border:2px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:8px 14px}.sx.sel{border-color:var(--blk);background:var(--pen);color:#14181a}
+.acn2{display:grid;gap:14px}.acn2[hidden]{display:none}.acsug{margin:-4px 0 0;color:#fff;font-size:15px}.acsug button{border:0;background:var(--pen);color:#14181a;font:inherit;font-weight:800;border-radius:8px;padding:3px 8px;margin-left:4px}.acvb{background:rgba(255,255,255,.1);border-radius:18px;padding:18px;margin:22px 0 14px;color:#fff;font-size:16px}.acvb b{color:var(--pen)}#acvm{display:block;font-size:19px;margin:4px 0 10px;word-break:break-all}
+.sbl{display:grid;gap:6px;margin-top:16px;font-weight:700;color:var(--mut);font-size:15px}.sbl select{font:inherit;font-weight:700;font-size:17px;min-height:52px;border:2px solid var(--blk);border-radius:14px;padding:0 12px;background:var(--card);color:var(--ink)}.sbp{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;font-weight:600}.sbp[hidden]{display:none}.sbp input{width:22px;height:22px;flex:none;accent-color:var(--inkb);margin:1px 0 0}
+#carga{position:fixed;inset:0;z-index:99;background:var(--inkb);color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;font-weight:700}#carga[hidden]{display:none}#carga p{margin:0;color:#c2e6da}
+.exo{display:flex;gap:10px;margin-top:12px}.exo select{flex:1;font:inherit;font-weight:700;font-size:17px;min-height:52px;border:2px solid var(--blk);border-radius:14px;padding:0 12px;background:var(--card);color:var(--ink)}
+.rapc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 16px;font:inherit;color:var(--ink);cursor:pointer;border-color:var(--blk)!important;box-shadow:4px 4px 0 var(--blk)}.rapc b{display:block;font-size:17px}.rapc small{color:var(--mut);font-size:14px}.rapc span:nth-child(2){flex:1}.rapl{display:block;margin:12px auto 0;font-size:15px}.rapt{display:flex;align-items:center;gap:10px;margin-bottom:12px}.rtr{flex:1;height:10px;background:var(--rule);border-radius:99px;overflow:hidden}.rtr i{display:block;height:100%;width:100%;background:var(--lb);border-radius:99px;transition:width .2s linear}.rtr i.poco{background:var(--bad)}.rapt b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;min-width:44px;text-align:right}
+.exc{background:var(--inkb)!important;color:#fff}.exc .mut{color:#c2e6da!important}.exc .xn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.exc .xn div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px}.exc .xn b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;color:var(--pen);line-height:1.1}.exc .xn span{display:block;font-size:12px;font-weight:600;line-height:1.25;margin-top:2px}
+.ingc{border:3px solid var(--blk)!important;box-shadow:4px 4px 0 var(--blk);margin-top:14px}.ingb{display:flex;gap:8px}.ingb button{flex:1;min-height:48px;border:2px solid var(--rule);border-radius:12px;background:var(--card);font:inherit;font-weight:800;color:var(--ink)}.ingb button.sel{border-color:var(--blk);background:var(--pen);color:#14181a}
+.idx{margin:2px 0 18px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lb)}#ttit .ic,#ctit .ic{margin-right:6px}
+.nav button.on{color:var(--lb);background:light-dark(#e3f3ee,#173a31)}
+.main{max-width:560px;margin:0 auto;padding:0 18px 100px}
+.pg{display:none}.pg.on{display:block;animation:up .3s ease}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.stat{display:flex;gap:14px;font-weight:800}
+.h2{font-size:30px;margin:20px 0 10px}
+@media(min-width:900px){
+ .nav{top:0;bottom:0;right:auto;width:240px;display:flex;flex-direction:column;gap:6px;border-top:0;border-right:2px solid var(--rule);padding:22px 14px}
+ .nav .brand{display:block;margin:0 0 18px 8px;color:var(--lb)}
+ .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:16px;padding:10px 14px}
+ .main{max-width:900px;margin-left:240px;padding:0 40px 60px}
+ .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+ .main .top .logo{display:none}
+}
+</style>
+<div id="app">
+<nav class="nav" aria-label="Secciones"><span class="logo brand">INGRESANTE</span>
+<button data-p="hoy" class="on"><i data-ic="hoy"></i>Hoy</button>
+<button data-p="teo"><i data-ic="teo"></i>Teoría</button>
+<button data-p="cursos"><i data-ic="prac"></i>Practicar</button>
+<button data-p="simu"><i data-ic="simu"></i>Simulacro</button>
+</nav>
+<div class="main">
+<div class="top"><span class="logo" style="color:var(--lb)">INGRESANTE</span><span></span><div class="stat"><span><i data-ic="racha"></i> <b id="tr">0</b></span><span><i data-ic="xp"></i> <b id="tx">0</b></span><button class="pfb" data-p="perfil" aria-label="Mi perfil"><i data-ic="perfil"></i></button></div></div>
+
+<!-- HOY -->
+<style>
+.hero{background:var(--inkb);color:#fff;border-radius:22px;padding:18px;border:2.5px solid var(--blk);box-shadow:5px 5px 0 var(--blk)}
+.hero h2{font-size:34px;margin:2px 0 4px}
+.blk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,.1);border:0;border-radius:14px;padding:12px;margin-top:10px;color:#fff;min-height:60px}
+.blk .t{font:22px Anton;color:var(--pen);width:56px;flex:none}
+.blk b{display:block}.blk small{color:#c2e6da}
+.blk.done{opacity:.55}.blk .ck{margin-left:auto;font-size:20px}
+.blk.first{background:var(--pen);color:#14181a}.blk.first .t{color:#0e6650}.blk.first small{color:#3a2e05}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:18px 0 4px}
+.d{text-align:center;border:0;background:none;padding:6px 0;border-radius:12px;min-height:58px}
+.cal{background:var(--card);border:2px solid var(--rule);border-radius:20px;padding:12px 10px}
+.calh{display:flex;align-items:center;gap:8px;text-align:center}.calh div{flex:1}.calh b{font-size:20px;display:block}.calh small{color:var(--mut);font-size:14px}
+.cn{width:40px;height:40px;border-radius:50%;border:2px solid var(--rule);background:none;color:inherit;font-size:22px;font-weight:800;flex:none}
+.cal .sem{margin:12px 0 0}
+.d small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:3px;line-height:1.1}
+.d.hoy i{border-color:var(--inkb)}.d.hoy b{color:var(--inkb)}
+.d b{display:block;font-size:13px;color:var(--mut)}.d i{display:block;width:34px;height:34px;border-radius:50%;margin:4px auto 0;border:2.5px solid var(--rule);font:normal 15px Anton;line-height:30px}
+.d.on i{border-color:var(--blk);background:var(--pen);color:#14181a}.d.dom i{border-style:dashed}
+.mini{display:flex;align-items:center;gap:14px}
+.mini .bar2{flex:1;height:16px;border-radius:9px;background:var(--rule);position:relative;overflow:visible}
+.mini .bar2 i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--inkb)}
+.mini .bar2 em{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--red);border-radius:2px}
+</style>
+<section class="pg on" id="p-hoy">
+<div class="cols"><div>
+<div class="cal"><div class="calh"><button class="cn" id="cprev" aria-label="Semana anterior">‹</button><div><b class="st">Mi calendario de estudio</b><small id="cmes"></small></div><button class="cn" id="cnext" aria-label="Semana siguiente">›</button></div>
+<div class="sem" id="sem"></div>
+<p class="mut" style="font-size:13px;margin:6px 0 0;text-align:center">Toca un día para ver qué estudias</p></div>
+<div class="hero" style="margin-top:14px"><div class="hand" style="color:var(--pen);font-size:22px" id="hdia"></div><h2 class="st" id="htit">Hoy te toca</h2><div id="hblk"></div></div>
+<p class="hand" style="font-size:21px;margin:10px 0 0;text-align:center" id="hsem"></p>
+<div style="text-align:center;margin-top:8px"><button class="btn w" data-p="hor" style="width:auto;padding:0 22px"><i data-ic="prac"></i> Armar mi horario</button></div>
+</div><div>
+<h2 class="st h2 hmeta-t">Tu meta</h2>
+<div class="card hmeta"><div id="hfrase"></div>
+<div class="mini" style="margin-top:14px"><div class="bar2"><i id="hbar"></i></div><span style="font-size:24px"><i data-ic="meta"></i></span></div>
+<button class="lnk" data-p="prog" style="margin-top:6px">Ver mi avance por curso →</button></div>
+<span id="hhoy" hidden></span><span id="hmt" hidden></span><span id="hnote" hidden></span>
+<h2 class="st h2">Repasa tus errores</h2>
+<div class="card" id="herr"></div>
+<div class="card ingc exc" id="hexi" hidden></div>
+<div class="card ingc" id="hing" hidden></div>
+<button class="card hdx" id="hev"></button>
+<button class="card hdx" id="hdx"><span class="hdxi"><i data-ic="brujula"></i></span><span><b>¿Cuánto sacarías hoy?</b><small>Haz el diagnóstico cuando quieras · unos 20 min</small></span><span class="tgo">›</span></button>
+</div></div>
+</section>
+
+<!-- CURSOS -->
+<style>
+.cg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cc{border:2px solid var(--rule);background:var(--card);border-radius:18px;padding:14px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:6px}
+.cc b{font-size:17px;line-height:1.2}.cc small{color:var(--mut);font-size:13px}
+.cc .pb{height:8px;border-radius:5px;background:var(--rule);overflow:hidden;margin-top:auto}.cc .pb i{display:block;height:100%;background:var(--inkb)}
+.cc.star{border-color:var(--blk);box-shadow:4px 4px 0 var(--blk)}
+</style>
+<section class="pg" id="p-cursos">
+<h1 class="st" style="font-size:40px;margin:6px 0 4px">Tus cursos</h1>
+<p class="mut" style="margin:0 0 14px" id="cinfo"></p>
+<button class="card rapc" id="rapall"><span class="hdxi"><i data-ic="simu"></i></span><span><b>Modo rapidez</b><small>20 preguntas de tu área · 60 segundos cada una</small></span><span class="tgo">›</span></button>
+<div class="cg" id="cg"></div>
+</section>
+
+<section class="pg" id="p-curso">
+<style>
+.ch{background:var(--pen);color:#14181a;border:2.5px solid var(--blk);border-radius:18px;padding:16px;box-shadow:4px 4px 0 var(--blk)}
+.ch h1{font-size:36px}
+.tl{display:grid;gap:10px;margin-top:12px}
+.tm{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:12px 14px;text-align:left;min-height:62px}
+.tm b{display:block}.tm small{color:var(--mut)}
+.ring{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:conic-gradient(var(--inkb) calc(var(--p)*1%),var(--rule) 0)}
+.ring::before{content:attr(data-t);width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.nodes{padding:10px 0 6px}
+.node{display:flex;align-items:center;gap:14px;margin:0 0 22px;width:100%;border:0;background:none;text-align:left;padding:0}
+.node .c{flex:none;width:68px;height:68px;border-radius:50%;background:var(--inkb);color:#fff;display:grid;place-items:center;font:24px Anton;box-shadow:0 6px 0 var(--inkb2);border:3px solid var(--blk);position:relative}
+.node.done .c{background:var(--pen);color:#14181a;box-shadow:0 6px 0 #c49a22}
+.node .c::after{content:attr(data-p);position:absolute;bottom:-12px;font:700 11px "Hanken Grotesk";background:var(--card);color:var(--ink);border:2px solid var(--blk);border-radius:99px;padding:0 7px;white-space:nowrap}
+.node b{display:block}.node small{color:var(--mut)}
+.node:nth-child(4n+2){padding-left:40px}.node:nth-child(4n+3){padding-left:76px}.node:nth-child(4n+4){padding-left:40px}
+</style>
+<button class="lnk" data-p="cursos">← Todos los cursos</button>
+<div class="ch2"><h1 class="st" id="ctit"></h1><div class="cpills"><span class="cpill" id="cnote"></span><span class="cpill" id="cdesc"></span></div></div>
+<div style="margin-top:20px"><button class="btn" id="cmix">Practicar lo que más me falla</button><button class="lnk rapl" id="crap">Práctica de rapidez · 60 s por pregunta</button></div>
+<div style="margin-top:8px"><button class="lnk" id="cteo"><i data-ic="teo"></i> Leer la teoría de este curso</button></div>
+<div id="clec"></div>
+<h2 class="st h2">O elige un tema</h2>
+<div class="tl" id="ctl"></div>
+</section>
+
+<!-- TEORÍA -->
+<section class="pg" id="p-teo">
+<h1 class="st" style="font-size:40px;margin:6px 0 4px">Teoría</h1>
+<p class="mut" style="margin:0 0 14px">Elige un curso. Cada tema se lee en 3 minutos.</p>
+<div class="cg" id="tg"></div>
+</section>
+<section class="pg" id="p-teoc">
+<button class="lnk" data-p="teo">← Todos los cursos</button>
+<h1 class="st" id="ttit" style="font-size:36px;margin:6px 0 0"></h1>
+<p class="idx">Índice de estudio</p>
+<div class="tl" id="ttl"></div>
+</section>
+
+<!-- LIBRO -->
+<style>
+#p-lib .lt{font:34px/1.05 Anton,sans-serif;text-transform:uppercase;margin:6px 0 10px}
+#p-lib .li{font-size:17px;line-height:1.6;margin:0 0 18px;color:var(--mut)}
+#libc{max-width:640px;margin:0 auto}
+.lcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:14px 16px;margin:0 0 10px;color:inherit;font-size:16px}
+.lcard .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700}
+.lcard.ok .n{background:#1f9d55;color:#fff}
+.lcard.aqui{border-color:var(--blk);box-shadow:4px 4px 0 var(--blk)}.lcard em{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--lb);margin-bottom:2px}
+.lcard span.tx{flex:1}.lcard small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.lbar{display:flex;align-items:center;gap:10px;margin:4px 0 20px}
+.lbar .dots{flex:1;display:flex;gap:4px}.lbar .dots i{flex:1;height:5px;border-radius:9px;background:var(--rule)}.lbar .dots i.on{background:var(--lb)}
+.lbar b{font-size:13px;color:var(--mut);white-space:nowrap}
+.sub h3{font:26px/1.15 Anton,sans-serif;text-transform:uppercase;margin:0 0 22px}
+.sub p{font-size:17px;line-height:1.7;margin:0 0 20px}
+.sub>*{margin-bottom:20px!important}
+.bdef{border-left:4px solid var(--lb);padding:6px 0 6px 14px;font-size:17px;line-height:1.6}
+.bfor{background:var(--card);border-radius:14px;padding:14px;text-align:center;font-size:18px}
+.bfor small{display:block;text-align:left;font-size:14px;color:var(--mut);margin-top:8px}
+.blst{padding-left:22px;font-size:17px;line-height:1.6}.blst li{margin-bottom:8px}
+.tw{overflow-x:auto}.btab{width:100%;border-collapse:collapse;font-size:14px}.btab th,.btab td{border:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}.btab th{background:var(--card)}
+.bfig{text-align:center}.bfig svg{width:100%;max-width:380px;height:auto}.bfig small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.bej{border:2px solid var(--blk);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.6}
+.bej b.t{display:block;font-size:13px;text-transform:uppercase;color:var(--lb);margin-bottom:6px}
+.bej ol{padding-left:20px;margin:10px 0}.bej li{margin-bottom:8px}.bej li small{display:block;color:var(--mut)}
+.bojo{background:light-dark(#fff4d6,#3a2f12);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.6}
+.bexa{background:light-dark(#e3f3ee,#12241d);border-left:4px solid #0e6650;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.6}
+.lnav{display:flex;gap:10px;margin:28px 0 10px}.lnav .btn{flex:1}
+#libprint{display:none}
+.libtools{display:flex;gap:8px;margin:0 0 24px;flex-wrap:wrap}
+@media print{body *{visibility:hidden}#libprint,#libprint *{visibility:visible}#libprint{display:block!important;position:absolute;left:0;top:0;width:100%}.sub{break-inside:auto;border:1px solid #999}.bej,.bfig{break-inside:avoid}}
+</style>
+<section class="pg" id="p-lib">
+<button class="lnk" id="libback">← Temas</button>
+<div id="libc"></div>
+<div id="libprint"></div>
+</section>
+
+<!-- HORARIO -->
+<style>
+.hr{background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.hr.off{opacity:.7}
+.hr .t2{display:flex;align-items:center;gap:10px}
+.hr .t2 b{flex:1;font-size:18px}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:42px;height:42px;border-radius:50%;border:2px solid var(--blk);background:var(--card);color:inherit;font-size:22px;font-weight:800;line-height:1}
+.stp span{min-width:84px;text-align:center;font-weight:800;font-size:16px}
+.hr .qc{display:block;margin-top:8px;font-size:15px;color:inherit;background:none;border:0;padding:0;text-align:left;width:100%}
+.hr .qc u{color:var(--lb);font-weight:700}
+.hr .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hr .chs button{border:2px solid var(--rule);background:var(--card);color:inherit;border-radius:999px;padding:7px 11px;font-size:14px;min-height:38px}
+.hr .chs button.sel{border-color:var(--blk);background:var(--pen);color:#14181a;font-weight:700}
+</style>
+<section class="pg" id="p-hor">
+<button class="lnk" data-p="hoy">← Hoy</button>
+<h1 class="st" style="font-size:40px;margin:6px 0 4px">Mi horario</h1>
+<p class="mut" style="margin:0 0 14px">Elige cuántas horas estudias cada día. Si no eliges cursos, te ponemos los que más necesitas.</p>
+<div id="hrows"></div>
+<p class="hand" style="font-size:21px;text-align:center;margin:6px 0" id="htot"></p>
+<div style="text-align:center"><button class="lnk" id="hauto">Volver al horario automático</button></div>
+</section>
+
+<!-- SIMULACRO -->
+<section class="pg" id="p-simu">
+<h1 class="st" style="font-size:40px;margin:6px 0 6px">Simulacro</h1>
+<p class="hand" style="font-size:22px;margin:0 0 12px">el domingo es día de examen</p>
+<div class="evc" id="evc"></div>
+<h2 class="st h2">Practica cuando quieras</h2>
+<div class="hero"><h2 class="st">Simulacro completo</h2><p style="margin:6px 0 2px" id="sdesc"></p><p class="mut" style="margin:0 0 12px;color:#c2e6da">+20 por acierto · −1,125 por error · en blanco: 0</p><button class="btn" id="sgo">Empezar simulacro</button></div>
+<div class="card" style="margin-top:14px"><b>Simulacro express</b><p class="mut" style="margin:2px 0 10px;font-size:15px">30 preguntas en 45 minutos, misma mezcla de cursos.</p><button class="btn w" id="sgo2">Empezar express</button></div>
+<h2 class="st h2">Tus simulacros</h2>
+<div id="shist"></div>
+</section>
+
+<!-- PROGRESO -->
+<style>.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kp div{background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:12px}.kp b{font:30px Anton;display:block;line-height:1}.kp small{color:var(--mut);font-size:13px}
+.cb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:8px 0}.cb .t{height:12px;border-radius:6px;background:var(--rule);overflow:hidden}.cb .t i{display:block;height:100%;background:var(--inkb)}.cb em{font-style:normal;text-align:right;color:var(--mut)}</style>
+<section class="pg" id="p-prog">
+<h1 class="st" style="font-size:40px;margin:6px 0 12px">Tu progreso</h1>
+<div class="kp"><div><b id="k1"></b><small>puntaje estimado</small></div><div><b id="k2"></b><small>preguntas hechas</small></div><div><b id="k3"></b><small>aciertos</small></div></div>
+<h2 class="st h2">Por curso</h2>
+<div class="card" id="pc"></div>
+<p class="mut" style="font-size:14px">El puntaje estimado se calcula con tus aciertos en cada curso y cuántas preguntas trae ese curso en tu examen.</p>
+</section>
+<section class="pg" id="p-perfil">
+<h1 class="st" style="font-size:40px;margin:6px 0 18px">Mi perfil</h1>
+<div id="pfc"></div>
+</section>
+</div></div>
+
+<!-- SESIÓN DE PRÁCTICA / LECCIÓN / SIMULACRO -->
+<section class="scr" id="ses"><div class="wrap">
+<div class="bar"><button class="x" id="sx" aria-label="Salir">✕</button><div class="prog"><i id="sp"></i></div><span style="font-weight:800" id="sh2"></span></div>
+<style>
+#sbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px}
+.kind{font-weight:800;font-size:14px;color:var(--lb)}.kind.real{color:var(--red)}
+.idea{font-size:27px;line-height:1.3;font-weight:700;margin:12px 0 0}
+.mark{background:linear-gradient(transparent 58%,var(--pens) 58%)}
+.step{background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px}
+.step>b:first-child{color:var(--lb)}
+.por{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--pens);font-size:16px;font-weight:500}.por::before{content:'¿De dónde sale? ';font-weight:800;color:var(--lb)}
+.ds{display:inline-block;margin-top:6px;border:0;background:none;padding:6px 0;min-height:36px;font-weight:800;font-size:15px;color:var(--lb);text-decoration:underline}
+.lect{background:var(--card);border:2px solid var(--rule);border-radius:16px;padding:12px 14px;margin:10px 0 0;font-size:16px;max-height:40vh;overflow:auto}
+.lect summary{font-weight:800;cursor:pointer;min-height:32px}
+.qtxt{font-size:19px;font-weight:600;margin:10px 0 4px}
+.fig{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 6px;color:inherit}
+.fig svg{width:100%;max-width:340px;height:auto;background:var(--card);border:2px solid var(--rule);border-radius:14px;padding:8px;box-sizing:border-box}
+.op .fo svg{width:96px;height:auto;display:block}
+.ops{display:grid;gap:10px;margin-top:14px}
+.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2.5px solid var(--rule);border-bottom-width:5px;border-radius:16px;padding:10px 12px;min-height:60px;font-size:17px}
+.op .l{flex:none;width:52px;height:48px;border-radius:12px;background:var(--paper);display:grid;place-items:center;text-align:center;line-height:1}
+.op .l big{font:22px Anton;color:var(--lb);display:block}.op .l small{font-size:11px;font-weight:700;color:var(--mut)}
+.op.sel{border-color:var(--inkb);background:light-dark(#e3f3ee,#173a31)}
+.op.ok{border-color:var(--ok);background:var(--oks)}.op.ok .l{background:var(--ok)}.op.ok .l big,.op.ok .l small{color:#fff}
+.op.bad{border-color:var(--bad);background:var(--bads);animation:shake .35s}.op.bad .l{background:var(--bad)}.op.bad .l big,.op.bad .l small{color:#fff}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.op:disabled{cursor:default}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:10px 0}
+.grid button{border:1.5px solid var(--rule);background:var(--card);border-radius:7px;font-size:12px;font-weight:700;min-height:30px;padding:0}
+.grid button.r{background:var(--inkb);color:#fff;border-color:var(--inkb)}.grid button.cur{outline:2.5px solid var(--pen)}
+.snav{display:flex;gap:10px}.snav .btn{flex:1}
+</style>
+<div id="sbody"></div>
+<div class="foot" id="sfoot"><button class="btn" id="sbtn">Continuar</button></div>
+</div></section>
+
+<style>
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateY(105%);transition:transform .3s ease;padding:18px 0 calc(16px + env(safe-area-inset-bottom));border-top:3px solid var(--blk);max-height:88vh;overflow:auto}
+.sheet.on{transform:none}.sheet.ok{background:var(--oks)}.sheet.bad{background:var(--bads)}
+.sheet .in{max-width:520px;margin:0 auto;padding:0 18px}
+.sheet h3{font:30px Anton;text-transform:uppercase;margin:0}.sheet.ok h3{color:var(--ok)}.sheet.bad h3{color:var(--bad)}
+.sheet .m{font-size:18px;font-weight:600;margin:4px 0 12px}
+.sheet .m small{display:block;font-size:14px;font-weight:500;font-style:italic;margin-top:2px}
+.rc{background:var(--card);border:2px solid var(--ok);border-radius:12px;padding:10px 12px;margin:10px 0 6px;font-size:16px}
+.rt{font-size:14px;font-weight:500;margin:0 0 4px}
+.why{font:20px Anton;text-transform:uppercase;margin:12px 0 4px;color:var(--bad)}
+.rec{background:var(--card);border:2px dashed var(--rule);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:15px;font-weight:500}
+.cita{font-size:15px;border-left:4px solid var(--pen);padding-left:10px;margin:8px 0 14px}.cita small{display:block;color:var(--mut)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.conf i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 1.1s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+</style>
+<div class="sheet" id="sh" role="dialog" aria-live="polite"><div class="in">
+<h3 id="sht"></h3><div class="m" id="shm"></div><div id="shs"></div><div class="cita" id="shc"></div>
+<button class="btn" id="shb">Continuar</button></div></div>
+<div class="conf" id="conf"></div>
+
+<section class="scr blue" id="fin"><div class="wrap" style="justify-content:center;text-align:center">
+<style>.fx{font:80px Anton;color:var(--pen);line-height:1}.fbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}.fbox div{background:#fff;color:#18201e;border:2.5px solid #14181a;border-radius:16px;padding:10px 6px;box-shadow:4px 4px 0 var(--pen)}.fbox b{font:26px Anton;display:block}.fbox small{font-size:13px;color:#48544f}.frev{text-align:left;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;margin:0 0 12px;max-height:34vh;overflow:auto}.frev div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:15px}</style>
+<div class="hand" style="font-size:28px;color:var(--pen)" id="fh"></div>
+<div class="fx" id="fx"></div>
+<h1 class="st" style="font-size:34px;margin:8px 0 0" id="ft"></h1>
+<div class="fbox"><div><b id="f1"></b><small>aciertos</small></div><div><b id="f2"></b><small>puntos</small></div><div><b id="f3"></b><small id="f3l">racha</small></div></div>
+<div class="frev" id="frev" hidden></div>
+<div class="cita" style="text-align:left;color:#fff" id="fc"></div>
+<div class="foot"><button class="btn" id="fok">Continuar</button><button class="lnk" id="frv" style="width:100%;color:#c2e6da" hidden>Revisar mis errores</button></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const D={"preguntas": [{"id": "UNMSM-2022-II-MH-031", "periodo": "2022-II", "tema": "Divisibilidad, MCD y MCM", "enunciado": "En un distrito limeño durante cierto mes del año pasado, la cantidad de vehículos robados fue un número de tres cifras diferentes. Tales cifras son factores primos de dicho número en su descomposición canónica. Si este número tiene exactamente 12 divisores positivos y hasta la fecha solo se recuperó 149 vehículos, ¿cuántos vehículos faltan recuperar?", "opciones": {"A": "686", "B": "386", "C": "586", "D": "486"}, "respuesta": "C", "solucion": ["Las cifras son primos distintos, así que están entre 2, 3, 5 y 7, y son justamente los factores primos del número.", "Con tres primos y 12 divisores, la forma es $p^2 \\cdot q \\cdot r$, pues $(2+1)(1+1)(1+1) = 12$.", "$735 = 3 \\cdot 5 \\cdot 7^2$ cumple: sus cifras 7, 3 y 5 son sus factores primos.", "Faltan recuperar $735 - 149 = 586$ vehículos."]}, {"id": "UNMSM-2022-II-MH-032", "periodo": "2022-II", "tema": "Promedios", "enunciado": "Jaime obtiene 05 en su primera práctica de Física, 07 en la segunda, y en la tercera obtiene lo mismo que en su cuarta práctica. La desviación estándar de sus notas es $\\sigma = \\sqrt{16{,}5}$. ¿Cuánto obtuvo Jaime en su tercera práctica de Física?", "opciones": {"A": "14", "B": "13", "C": "15", "D": "12"}, "respuesta": "A", "solucion": ["Notas: 5, 7, $x$, $x$. Media $= \\frac{12 + 2x}{4}$.", "Varianza $= \\frac{25 + 49 + 2x^2}{4} - \\text{media}^2 = 16{,}5$.", "Con $x = 14$: media $= 10$ y $\\frac{74 + 392}{4} - 100 = 116{,}5 - 100 = 16{,}5$. Obtuvo 14."]}, {"id": "UNMSM-2022-II-MH-033", "periodo": "2022-II", "tema": "Operaciones y numeración", "enunciado": "Juan decide leer un libro sin repetir páginas, de tal manera que el primer día lee 5 páginas; el segundo día, 12; el tercero, 23; el cuarto, 38 y así sucesivamente hasta el último día, en que lee 107 páginas, con lo que termina de leer todo el libro. ¿Cuántas páginas tiene el libro que leyó Juan?", "opciones": {"A": "342", "B": "322", "C": "264", "D": "282"}, "respuesta": "B", "solucion": ["Diferencias: 7, 11, 15, … (aumentan de 4 en 4): la sucesión es cuadrática, $a_n = 2n^2 + n + 2$.", "$2n^2 + n + 2 = 107 \\Rightarrow n = 7$ días.", "Total $= 2\\sum n^2 + \\sum n + 2 \\cdot 7 = 2 \\cdot 140 + 28 + 14 = 322$ páginas."]}, {"id": "UNMSM-2023-II-MH-031", "periodo": "2023-II", "tema": "Combinatoria y probabilidades", "enunciado": "Un día de verano, Martín se encuentra solo en su casa y recibe la visita de siete amigos. Como ese día era muy caluroso, decide ir a comprar a la heladería más cercana, donde observa que solo hay helados de lúcuma, fresa y chirimoya, pero en cantidad suficiente para atender cualquier pedido. Si Martín desea comprar ocho helados, ¿cuántas opciones diferentes de compra tiene?", "opciones": {"A": "45", "B": "120", "C": "165", "D": "90", "E": "512"}, "respuesta": "A", "solucion": ["Se eligen 8 helados entre 3 sabores, pudiendo repetir sabor (combinaciones con repetición).", "$CR_8^3 = C_8^{10} = \\frac{10 \\cdot 9}{2} = 45$."]}, {"id": "UNMSM-2023-II-MH-032", "periodo": "2023-II", "tema": "Razones y proporcionalidad", "enunciado": "Los médicos, para determinar el nivel de grasa en las personas, realizan el cálculo del índice de masa corporal (IMC) que, para personas mayores de 20 años, se expresa en la siguiente tabla:\n\n| IMC | Menor a 18,5 | De 18,5 a 24,9 | De 25,0 a 29,9 | Mayor o igual a 30 |\n|---|---|---|---|---|\n| Nivel de peso | Bajo de peso | Normal | Sobrepeso | Obesidad |\n\nEl IMC tiene una variación directamente proporcional con el peso, en kilos, e inversamente proporcional con el cuadrado de la estatura, en metros cuadrados. Vasty y Keymi tienen ambas 25 años de edad, miden 1,60 metros de estatura y pesan 61,44 y 79,36 kilos, respectivamente. Si sus IMC son primos entre sí, determine el nivel de peso que les corresponde a Vasty y a Keymi, en ese orden.", "opciones": {"A": "Bajo de peso – obesidad", "B": "Normal – sobrepeso", "C": "Sobrepeso – obesidad", "D": "Normal – obesidad", "E": "Sobrepeso – sobrepeso"}, "respuesta": "D", "solucion": ["IMC $= \\frac{\\text{peso}}{\\text{estatura}^2}$; $1{,}60^2 = 2{,}56$.", "Vasty: $\\frac{61{,}44}{2{,}56} = 24$ (normal). Keymi: $\\frac{79{,}36}{2{,}56} = 31$ (obesidad).", "24 y 31 son primos entre sí, como pide el enunciado."]}, {"id": "UNMSM-2023-II-MH-033", "periodo": "2023-II", "tema": "Divisibilidad, MCD y MCM", "enunciado": "Pedro compró tres variedades de pisco en botellas que contienen $\\overline{abc}$ mL cada una. Durante cierto tiempo, tomó la misma cantidad diaria de cada variedad, sin cambiar ni dejar de tomar la misma cantidad asignada a cada variedad, según lo detallado en el cuadro.\n\n| Variedad de pisco | Cantidad diaria | En la última toma se observó que |\n|---|---|---|\n| Acholado | 9 mL | le quedaban 3 mL |\n| Quebranta | 7 mL | le quedaban 5 mL |\n| Torontel | 5 mL | le faltaba 1 mL para completar una toma |\n\nPosteriormente, compró dos botellas de pisco mosto verde, de contenido similar a las anteriores y que es el máximo posible. Si empezó a tomar, sin interrupción, la misma cantidad diaria de 149 mL, ¿durante cuántos días tomó Pedro todo el pisco de las dos últimas botellas que compró?", "opciones": {"A": "14", "B": "12", "C": "10", "D": "6", "E": "8"}, "respuesta": "B", "solucion": ["El contenido $N$ cumple: $N = 9k + 3$, $N = 7k + 5$ y $N = 5k + 4$ (le faltó 1 mL para 5).", "De las dos últimas condiciones, $N = 35k + 19$; probando valores, el menor que también deja resto 3 al dividir entre 9 es 264. Así, $N = 315k + 264$.", "El mayor de tres cifras: $264 + 2 \\cdot 315 = 894$ mL.", "Dos botellas: 1788 mL; $1788 \\div 149 = 12$ días."]}, {"id": "UNMSM-2024-I-MH-031", "periodo": "2024-I", "tema": "Razones y proporcionalidad", "enunciado": "Con los valores numéricos de las propinas, en soles, recibidas por Álex, Benito, Cristian y Enrique, en ese orden, se forma una proporción geométrica continua. Si los cuatro juntos tienen 300 soles y Álex tiene 120 soles más que Enrique, ¿cuántos soles tienen Álex y Enrique juntos?", "opciones": {"A": "130", "B": "174", "C": "126", "D": "147", "E": "162"}, "respuesta": "B", "solucion": ["Proporción continua: $\\frac{A}{B}=\\frac{B}{E}$ (con $B=C$), o sea $A\\cdot E=B^2$.", "$A+2B+E=300$ y $A-E=120$. Con $A=E+120$: $B=90-E$.", "$(E+120)E=(90-E)^2\\Rightarrow 300E=8100\\Rightarrow E=27$, $A=147$.", "Álex y Enrique juntos: 147 + 27 = 174 soles."]}, {"id": "UNMSM-2024-I-MH-032", "periodo": "2024-I", "tema": "Promedios", "enunciado": "Jesús lanza tres dados al mismo tiempo y nota que el producto de las cantidades que resultaron en las caras superiores es mayor que 2. Determine el mínimo valor de la suma de la media aritmética y la media geométrica de los cubos de dichas cantidades.", "opciones": {"A": "$\\frac{28}{3}$", "B": "8", "C": "$\\frac{29}{3}$", "D": "$\\frac{31}{3}$", "E": "$\\frac{26}{3}$"}, "respuesta": "C", "solucion": ["Producto mayor que 2 y suma mínima: conviene usar números pequeños. La terna 1, 2, 2 (producto 4) da el menor valor.", "Cubos 1, 8, 8: $MA=\\frac{17}{3}$; $MG=\\sqrt[3]{64}=4$.", "$MA+MG=\\frac{17}{3}+4=\\frac{29}{3}$ (otras ternas dan más; p. ej. 1, 1, 3 da $\\frac{38}{3}$)."]}, {"id": "UNMSM-2024-I-MH-033", "periodo": "2024-I", "tema": "Números racionales", "enunciado": "El valor numérico del precio de la pulsera que quiere comprar Karina coincide con la cantidad de fracciones propias e irreductibles con denominador 1200 y mayores que $\\frac{1}{100}$. Halle el precio, en soles, de la pulsera.", "opciones": {"A": "242", "B": "320", "C": "268", "D": "132", "E": "317"}, "respuesta": "E", "solucion": ["Fracciones $\\frac{n}{1200}$ propias e irreductibles: $\\varphi(1200)=1200\\cdot\\frac12\\cdot\\frac23\\cdot\\frac45=320$.", "Mayores que $\\frac{1}{100}=\\frac{12}{1200}$ exige $n>12$; se excluyen $n=1,\\ 7,\\ 11$.", "Precio: 320 − 3 = 317 soles."]}, {"id": "UNMSM-2024-II-MH-031", "periodo": "2024-II", "tema": "Promedios", "enunciado": "Para obtener una aleación que pesa 60 gramos, se utilizó una aleación de 18 quilates, otra de 14 quilates y 20 gramos de oro puro. Si los pesos de las aleaciones de 18 y 14 quilates están en la relación de 2 a 3, respectivamente, ¿de cuántos quilates es la aleación resultante?", "opciones": {"A": "18,4", "B": "20,2", "C": "19,4", "D": "17,8", "E": "19,2"}, "respuesta": "A", "solucion": ["Las aleaciones de 18 k y 14 k pesan 60 − 20 = 40 g, en razón 2 : 3: 16 g y 24 g.", "Oro puro: $16\\cdot\\frac{18}{24}+24\\cdot\\frac{14}{24}+20=12+14+20=46$ g.", "Ley: $\\frac{46}{60}\\cdot24=18{,}4$ quilates."]}, {"id": "UNMSM-2024-II-MH-032", "periodo": "2024-II", "tema": "Porcentajes", "enunciado": "Jenifer desea comprar una laptop al crédito. En dos tiendas, el precio al contado es el mismo: 5500 soles. En la primera tienda, le piden como cuota inicial el 40% de su precio y el resto debería pagarlo dentro de cuatro meses a una tasa de interés simple del 4% mensual. En la segunda tienda, le piden una cuota inicial del 60% de su precio y el resto debería pagarlo dentro de cinco meses a una tasa de interés simple del 12% semestral. ¿Cuántos soles más se pagaría en una tienda respecto de la otra?", "opciones": {"A": "258", "B": "286", "C": "308", "D": "324", "E": "360"}, "respuesta": "C", "solucion": ["Tienda 1: financia el 60 % = 3300 soles; interés: 3300 · 0,04 · 4 = 528 soles.", "Tienda 2: financia el 40 % = 2200 soles; 12 % semestral = 2 % mensual; interés: 2200 · 0,02 · 5 = 220 soles.", "Como el precio al contado es el mismo, la diferencia está en los intereses: 528 − 220 = 308 soles."]}, {"id": "UNMSM-2024-II-MH-033", "periodo": "2024-II", "tema": "Operaciones y numeración", "enunciado": "Para comprar una lavadora, las hermanas Cecilia y Marisol deben juntar diariamente dinero, en soles, hasta completar el precio de la lavadora. Las cuotas diarias de Cecilia son 9, 15, 21, 27, 33, ... y las cuotas diarias de Marisol son 4, 9, 15, 22, 30, ... Si ambas aportaron durante quince días y con todo lo juntado compraron la lavadora, ¿cuántos soles costó la lavadora?", "opciones": {"A": "1805", "B": "1755", "C": "1685", "D": "1645", "E": "1965"}, "respuesta": "A", "solucion": ["Cecilia: progresión aritmética 9, 15, 21, … (razón 6): $S_{15}=\\frac{15}{2}(2\\cdot9+14\\cdot6)=765$.", "Marisol: las diferencias 5, 6, 7, 8, … crecen de 1 en 1: $a_n=4+4(n-1)+\\frac{n(n-1)}{2}$.", "Suma de 15 días: $15\\cdot4+4\\cdot105+\\binom{16}{3}=60+420+560=1040$.", "Precio: 765 + 1040 = 1805 soles."]}, {"id": "UNMSM-2025-I-MH-031", "periodo": "2025-I", "tema": "Operaciones y numeración", "enunciado": "Un equipo de 15 estudiantes participa en una competencia deportiva en la que el equipo ganador recibirá un premio, en soles, equivalente al mayor numeral de tres cifras en base $n^2$, cuya suma de cifras es $5(2n+1)$. Si dicho equipo gana el premio y la distribución es equitativa entre todos, ¿cuántos soles recibirá cada integrante del equipo?", "opciones": {"A": "183", "B": "225", "C": "273", "D": "327", "E": "297"}, "respuesta": "C", "solucion": ["En base $n^2$, la cifra máxima es $n^2-1$; el mayor numeral de tres cifras tiene suma de cifras $3(n^2-1)$.", "$3(n^2-1)=5(2n+1)\\Rightarrow3n^2-10n-8=0\\Rightarrow(3n+2)(n-4)=0$, así que $n=4$ (base 16).", "Numeral: cifras (15)(15)(15) en base 16 $=16^3-1=4095$.", "Cada integrante recibe 4095 ÷ 15 = 273 soles."]}, {"id": "UNMSM-2025-I-MH-032", "periodo": "2025-I", "tema": "Razones y proporcionalidad", "enunciado": "El alquiler de maquinaria para una imprenta tiene un costo fijo más un costo directamente proporcional al tiempo de alquiler. Si el costo total por 40 horas de alquiler es 1200 soles y por 60 horas de alquiler es 1500 soles, ¿a cuántos soles asciende el costo total por 120 horas de alquiler?", "opciones": {"A": "2400", "B": "2100", "C": "1800", "D": "2700", "E": "3000"}, "respuesta": "A", "solucion": ["Costo = F + k·t. De 40 a 60 horas el costo sube 300: k = 15 soles por hora.", "F = 1200 − 40·15 = 600.", "Por 120 horas: 600 + 120·15 = 2400 soles."]}, {"id": "UNMSM-2025-I-MH-033", "periodo": "2025-I", "tema": "Promedios", "enunciado": "Walter va a mezclar 20 L de alcohol de 70°, 30 L de alcohol de 80º y cierta cantidad de alcohol puro para obtener una mezcla final de 90°. Si el costo por 3/4 de litro de alcohol puro es de 12 soles, despreciando el costo del agua, ¿cuántos soles costará la mezcla final?", "opciones": {"A": "1296", "B": "1728", "C": "1524", "D": "1840", "E": "1992"}, "respuesta": "B", "solucion": ["Sea $x$ los litros de alcohol puro. Alcohol puro total: $0{,}7(20)+0{,}8(30)+x=0{,}9(50+x)$.", "$38+x=45+0{,}9x$, de donde $x=70$ L.", "La mezcla final tiene $38+70=108$ L de alcohol puro; un litro cuesta $\\frac{12}{3/4}=16$ soles.", "Costo: $108\\cdot 16=1728$ soles."]}, {"id": "UNMSM-2025-I-MH-034", "periodo": "2025-I", "tema": "Combinatoria y probabilidades", "enunciado": "La probabilidad de que Julio apruebe el curso de Cálculo es 0,7 y la probabilidad de que apruebe el curso de Biología, dado que aprobó el curso de Cálculo, es 0,5. ¿Cuál es la probabilidad de que Julio apruebe ambos cursos?", "opciones": {"A": "0,55", "B": "0,40", "C": "0,45", "D": "0,35", "E": "0,25"}, "respuesta": "D", "solucion": ["Probabilidad de la intersección: $P(C\\cap B)=P(C)\\cdot P(B\\mid C)$.", "$P(C\\cap B)=0{,}7\\cdot 0{,}5=0{,}35$."]}, {"id": "UNMSM-2025-II-MH-031", "periodo": "2025-II", "tema": "Divisibilidad, MCD y MCM", "enunciado": "Al visitar el pueblo de sus abuelos, Marisol observa que tiene $\\overline{abcd}$ habitantes, de los cuales $29\\times\\overline{ab}$ son varones y $42\\times\\overline{cd}$ son mujeres. Halle la suma de divisores positivos de $\\overline{abc}$.", "opciones": {"A": "560", "B": "720", "C": "760", "D": "640", "E": "500"}, "respuesta": "A", "solucion": ["$\\overline{abcd}=100\\cdot\\overline{ab}+\\overline{cd}=29\\cdot\\overline{ab}+42\\cdot\\overline{cd}$, de donde $71\\cdot\\overline{ab}=41\\cdot\\overline{cd}$.", "Como 71 y 41 son primos entre sí y los números son de dos cifras: $\\overline{ab}=41$ y $\\overline{cd}=71$ ($\\overline{abcd}=4171$).", "$\\overline{abc}=417=3\\cdot139$; suma de divisores $=(1+3)(1+139)=560$."]}, {"id": "UNMSM-2025-II-MH-032", "periodo": "2025-II", "tema": "Porcentajes", "enunciado": "Julio firmó una letra de cambio por 18 000 soles, la cual vence dentro de seis años, con una tasa de descuento del 5 % semestral. Si quiere realizar un cambio por otra letra pagadera en cuatro años, a la misma tasa de descuento, previo pago de 3000 soles en efectivo, ¿cuál será el valor de esta nueva letra de cambio?", "opciones": {"A": "10 800", "B": "4800", "C": "12 000", "D": "9600", "E": "7000"}, "respuesta": "E", "solucion": ["Descuento comercial: valor actual $V_a=V_n(1-d\\cdot n)$, con $d=5\\%$ semestral.", "Letra original: 6 años = 12 semestres; $V_a=18\\,000(1-0{,}05\\cdot12)=7200$ soles.", "Nueva letra (4 años = 8 semestres) más 3000 en efectivo deben valer hoy 7200: $V_n(1-0{,}05\\cdot8)+3000=7200$.", "$0{,}6V_n=4200$, así que $V_n=7000$ soles."]}, {"id": "UNMSM-2025-II-MH-033", "periodo": "2025-II", "tema": "Combinatoria y probabilidades", "enunciado": "Se sabe que la probabilidad de aprobar el examen final del curso de Álgebra Lineal es 90 % si se ha estudiado y 20 % si no se ha estudiado. Se sabe que el 90 % de los estudiantes que rindieron el examen, a diferencia del porcentaje restante, sí estudió antes de rendirlo. Si se elige a un alumno al azar y se sabe que reprobó, ¿cuál es la probabilidad de que haya estudiado?", "opciones": {"A": "$\\frac{3}{17}$", "B": "$\\frac{9}{17}$", "C": "$\\frac{11}{17}$", "D": "$\\frac{14}{17}$", "E": "$\\frac{8}{9}$"}, "respuesta": "B", "solucion": ["$P(\\text{reprobar})=0{,}9\\cdot0{,}1+0{,}1\\cdot0{,}8=0{,}09+0{,}08=0{,}17$.", "Bayes: $P(\\text{estudió}\\mid\\text{reprobó})=\\frac{0{,}09}{0{,}17}=\\frac{9}{17}$."]}, {"id": "UNMSM-2025-II-MH-034", "periodo": "2025-II", "tema": "Operaciones y numeración", "enunciado": "Veintitrés amigos forman una progresión aritmética con la cantidad de dinero, en soles, que cada uno de ellos tiene. Si el undécimo término y el decimotercero de dicha progresión suman 600, halle la cantidad de soles que reúnen todos los amigos.", "opciones": {"A": "16 235", "B": "7200", "C": "14 500", "D": "6900", "E": "4200"}, "respuesta": "D", "solucion": ["En una progresión aritmética, $a_{11}+a_{13}=2a_{12}=600$, así que $a_{12}=300$ (el término central de los 23).", "Suma $=23\\cdot a_{12}=23\\cdot300=6900$ soles."]}, {"id": "UNMSM-2026-I-MH-031", "periodo": "2026-I", "tema": "Divisibilidad, MCD y MCM", "enunciado": "En un ánfora se tienen cuarenta bolillas numeradas, cada una con un número entero del 1 al 40. Se extraen cinco bolillas de dicha ánfora, numeradas cada una con un número primo. El conjunto de estos números primos forma una progresión aritmética creciente de razón seis. Con respecto a las bolillas extraídas, determine la suma de cifras del mayor número primo que aparece en una de ellas.", "opciones": {"A": "4", "B": "10", "C": "5", "D": "11", "E": "8"}, "respuesta": "D", "solucion": ["Cinco términos de razón 6: $p, p+6, p+12, p+18, p+24$. Como 6 no es múltiplo de 5, estos términos dejan los cinco residuos distintos al dividir entre 5: uno de ellos es múltiplo de 5.", "Para que todos sean primos, ese múltiplo de 5 debe ser el propio 5: $p=5$.", "Los primos son 5, 11, 17, 23 y 29 (todos ≤ 40). El mayor es 29; suma de cifras: $2+9=11$."]}, {"id": "UNMSM-2026-I-MH-033", "periodo": "2026-I", "tema": "Combinatoria y probabilidades", "enunciado": "Una primera urna contiene 15 canicas de color verde y 9 canicas de color blanco; una segunda urna contiene 6 canicas de color verde y 12 canicas de color blanco. Luego, se extrae al azar una canica de la segunda urna para colocarla en la primera urna. Si, finalmente, se extrae al azar una canica de la primera urna, ¿cuál es la probabilidad de que esta sea de color blanco?", "opciones": {"A": "$\\frac{99}{152}$", "B": "$\\frac{38}{99}$", "C": "$\\frac{29}{75}$", "D": "$\\frac{3}{25}$", "E": "$\\frac{3}{50}$"}, "respuesta": "C", "solucion": ["Si se pasa una blanca (probabilidad $\\frac{12}{18}=\\frac23$), la urna 1 queda con 10 blancas de 25.", "Si se pasa una verde (probabilidad $\\frac13$), la urna 1 queda con 9 blancas de 25.", "$P(\\text{blanca})=\\frac23\\cdot\\frac{10}{25}+\\frac13\\cdot\\frac{9}{25}=\\frac{20}{75}+\\frac{9}{75}=\\frac{29}{75}$."]}, {"id": "UNMSM-2026-I-MH-034", "periodo": "2026-I", "tema": "Operaciones y numeración", "enunciado": "El precio de una máquina es $\\overline{7abcd}$ soles, con $b>a$; además, adicionalmente, se paga un impuesto de $\\overline{7abc}$ soles. Si se sabe que la raíz cuadrada de $\\overline{7abc}$ es $\\overline{dc}$, ¿cuánto es el costo total, con impuesto, de dicha máquina en soles?", "opciones": {"A": "83 179", "B": "79 483", "C": "81 364", "D": "77 225", "E": "83 968"}, "respuesta": "C", "solucion": ["$\\overline{7abc}=(\\overline{dc})^2$ está entre 7000 y 7999, así que $\\overline{dc}$ está entre 84 y 89 ($d=8$).", "El cuadrado termina en la misma cifra $c$ que $\\overline{dc}$: $c\\in\\{5;6\\}$, es decir, $85^2=7225$ u $86^2=7396$.", "Con $b>a$ solo sirve $86^2=7396$: $a=3$, $b=9$, $c=6$, $d=8$.", "Precio: 73 968; impuesto: 7396; total: $73\\,968+7396=81\\,364$ soles."]}, {"id": "UNMSM-2026-II-MH-031", "periodo": "2026-II", "tema": "Razones y proporcionalidad", "enunciado": "En una reunión, la relación entre la cantidad de mujeres y varones era de 5 a 1; luego de dos horas, llegaron $m$ mujeres y $(3m - 14)$ varones, y la nueva relación fue de 3 a 2. Tres horas más tarde se retiraron $n$ parejas y la relación que quedó fue de 5 a 3. Si la cantidad de mujeres que hubo al inicio excede a la cantidad de varones que quedó al final en 95, halle el valor de $n \\times m$.", "opciones": {"A": "2705", "B": "2750", "C": "2075", "D": "2057", "E": "2055"}, "respuesta": "B", "solucion": ["Al inicio hay $5k$ mujeres y $k$ varones. Luego: $\\frac{5k + m}{k + 3m - 14} = \\frac{3}{2}$, de donde $k = m - 6$.", "Hay $6m - 30$ mujeres y $4m - 20$ varones. Se retiran $n$ parejas: $\\frac{6m - 30 - n}{4m - 20 - n} = \\frac{5}{3}$, de donde $n = m - 5$.", "Mujeres iniciales − varones finales: $5(m - 6) - (3m - 15) = 2m - 15 = 95$, así que $m = 55$ y $n = 50$.", "$n \\times m = 2750$."]}, {"id": "UNMSM-2026-II-MH-032", "periodo": "2026-II", "tema": "Promedios", "enunciado": "La media aritmética de 13 números pares consecutivos de dos cifras es 22 y la media aritmética de otros 20 pares consecutivos, diferentes a los primeros, también de dos cifras, es 55. Halle la mayor diferencia entre el promedio de todos los números impares de 2 cifras y el promedio de los números pares de 2 cifras no considerados anteriormente.", "opciones": {"A": "32", "B": "30", "C": "28", "D": "35", "E": "36"}, "respuesta": "A", "solucion": ["13 pares consecutivos con media 22 van del 10 al 34. 20 pares consecutivos con media 55 van del 36 al 74.", "Los pares de dos cifras que quedan son 76, 78, …, 98, con promedio $\\frac{76 + 98}{2} = 87$.", "Promedio de los impares de dos cifras: $\\frac{11 + 99}{2} = 55$.", "Diferencia: $87 - 55 = 32$."]}, {"id": "UNMSM-2027-I-MH-031", "periodo": "2027-I", "tema": "Razones y proporcionalidad", "enunciado": "Una primera tienda vende 5 lapiceros por 8 soles; una segunda, 3 lapiceros por 5 soles; y una tercera, cierta cantidad de lapiceros por 18 soles. Si el precio de cada lapicero en la tercera tienda está comprendido entre los precios de cada lapicero de la primera y la segunda, ¿cuántos soles costarán 110 unidades de lapiceros en la tercera tienda? Considere que todos los lapiceros son idénticos.", "opciones": {"A": "180", "B": "90", "C": "360", "D": "196", "E": "160"}, "respuesta": "A", "solucion": ["Precio unitario: tienda 1, $\\frac{8}{5} = 1{,}60$; tienda 2, $\\frac{5}{3} \\approx 1{,}667$.", "Tienda 3: $1{,}60 < \\frac{18}{n} < 1{,}667$, es decir, $10{,}8 < n < 11{,}25$, así que $n = 11$.", "Cada lapicero cuesta $\\frac{18}{11}$; 110 lapiceros cuestan $110 \\cdot \\frac{18}{11} = 180$ soles."]}, {"id": "UNMSM-2027-I-MH-032", "periodo": "2027-I", "tema": "Combinatoria y probabilidades", "enunciado": "De un total de 12 proyectos de innovación diferentes, el director de una empresa tecnológica debe seleccionar solo 3 o 4 para su ejecución. Si en esta selección debe estar necesariamente el proyecto de ciberseguridad y el orden de la ejecución de los proyectos seleccionados importa, ¿de cuántas formas diferentes se podrán ejecutar los proyectos seleccionados?", "opciones": {"A": "2460", "B": "1100", "C": "1925", "D": "3630", "E": "4290"}, "respuesta": "E", "solucion": ["El proyecto de ciberseguridad siempre está; los demás se eligen entre 11 y luego se ordenan todos.", "Con 3 proyectos: $C_2^{11} \\cdot 3! = 55 \\cdot 6 = 330$.", "Con 4 proyectos: $C_3^{11} \\cdot 4! = 165 \\cdot 24 = 3960$.", "Total: $330 + 3960 = 4290$."]}, {"id": "UNMSM-2027-I-MH-033", "periodo": "2027-I", "tema": "Divisibilidad, MCD y MCM", "enunciado": "Un agricultor tiene dos cargamentos de granos: $\\overline{(a+1)b(b+1)a}$ kg de trigo y $\\overline{(a+1)a(b+2)4}$ kg de maíz. El trigo será empaquetado en bolsas de 7 kg cada una y el maíz en bolsas de 13 kg cada una. Si ambos cargamentos quedan exactamente empaquetados en sus respectivos tipos de bolsa, y todas estas quedan llenas, ¿cuántas bolsas en total necesitó el agricultor para el empaquetado?", "opciones": {"A": "1320", "B": "1260", "C": "1150", "D": "1024", "E": "1350"}, "respuesta": "C", "solucion": ["El trigo $\\overline{(a+1)b(b+1)a}$ debe ser múltiplo de 7 y el maíz $\\overline{(a+1)a(b+2)4}$, múltiplo de 13.", "Probando los dígitos posibles, la única pareja que cumple ambas condiciones es $a = 4$ y $b = 1$: 5124 kg de trigo y 5434 kg de maíz.", "Bolsas: $\\frac{5124}{7} = 732$ y $\\frac{5434}{13} = 418$.", "Total: $732 + 418 = 1150$ bolsas."]}, {"id": "UNMSM-2027-I-MH-034", "periodo": "2027-I", "tema": "Combinatoria y probabilidades", "enunciado": "De las personas que se presentan para ser contratadas por una empresa se sabe lo siguiente: el 40 % concurre solo por un anuncio en la web de la empresa; el 35 %, solo por recomendación; y el 25 %, solo por un anuncio en LinkedIn. La empresa contrata en la siguiente proporción: 4 % de los concurrentes por el portal web de la empresa, 10 % de los concurrentes por recomendación y 6 % de los concurrentes por el anuncio en LinkedIn. Si se elige al azar a una persona contratada en dicha convocatoria, ¿cuál es la probabilidad de que provenga por recomendación?", "opciones": {"A": "$\\frac{69}{100}$", "B": "$\\frac{8}{33}$", "C": "$\\frac{5}{22}$", "D": "$\\frac{7}{100}$", "E": "$\\frac{35}{66}$"}, "respuesta": "E", "solucion": ["P(contratado) $= 0{,}40 \\cdot 0{,}04 + 0{,}35 \\cdot 0{,}10 + 0{,}25 \\cdot 0{,}06 = 0{,}016 + 0{,}035 + 0{,}015 = 0{,}066$.", "P(recomendación | contratado) $= \\frac{0{,}035}{0{,}066} = \\frac{35}{66}$."]}, {"id": "UNMSM-2018-I-C-032", "periodo": "2018-I", "tema": "Operaciones y numeración", "enunciado": "Un peregrino camina a una velocidad que varía entre 5 km/h y 7 km/h. Si el peregrino caminó 8 h diarias durante dos días, la distancia que recorrió se encuentra entre", "opciones": {"A": "40 km y 56 km.", "B": "80 km y 112 km.", "C": "114 km y 160 km.", "D": "60 km y 78 km.", "E": "120 km y 138 km."}, "respuesta": "B", "solucion": ["En 2 días camina $2 \\times 8 = 16$ horas.", "Mínimo: $5 \\times 16 = 80$ km; máximo: $7 \\times 16 = 112$ km.", "Respuesta: B."]}, {"id": "UNMSM-2018-I-C-107", "periodo": "2018-I", "tema": "Combinatoria y probabilidades", "enunciado": "El equipo de fulbito Los Inseparables está formado por nueve jugadores en iguales condiciones físicas y deportivas, de los cuales solo seis inician el partido y los tres restantes permanecen en la banca de suplentes. Las camisetas de los jugadores están numeradas con números del 2 al 10 y cualquiera de ellos puede ser arquero del equipo. ¿Cuál es la probabilidad de que el jugador con la camiseta número 5 esté entre los que inician el partido?", "opciones": {"A": "$\\frac{1}{4}$", "B": "$\\frac{1}{3}$", "C": "$\\frac{5}{9}$", "D": "$\\frac{1}{9}$", "E": "$\\frac{2}{3}$"}, "respuesta": "E", "solucion": ["Los 9 jugadores tienen la misma posibilidad de iniciar el partido y entran 6.", "Casos favorables: los grupos de 6 que incluyen al n.º 5: $\\binom{8}{5} = 56$; casos totales: $\\binom{9}{6} = 84$.", "$P = \\frac{56}{84} = \\frac{2}{3}$ (equivale a $\\frac{6}{9}$).", "Respuesta: E."]}, {"id": "UNMSM-2018-II-C-031", "periodo": "2018-II", "tema": "Promedios", "enunciado": "La edad promedio de diez docentes es 55 años y ninguno de ellos tiene más de 65. ¿Cuál es la edad mínima que alguno de los diez podría tener si se sabe que las edades de tres de ellos son 37, 40 y 53 años?", "opciones": {"A": "40 años", "B": "25 años", "C": "30 años", "D": "28 años", "E": "32 años"}, "respuesta": "C", "solucion": ["Suma total de edades: $10 \\times 55 = 550$; las tres conocidas suman $37 + 40 + 53 = 130$.", "Las otras 7 suman 420; para que una sea mínima, las otras 6 deben valer el máximo, 65: $6 \\times 65 = 390$.", "Edad mínima: $420 - 390 = 30$ años.", "Respuesta: C."]}, {"id": "UNMSM-2018-II-C-032", "periodo": "2018-II", "tema": "Operaciones y numeración", "enunciado": "Al numerar todas las páginas de un libro con números naturales consecutivos a partir del 1, se emplean en total 5469 cifras. ¿Cuántas páginas numeradas tiene el libro?", "opciones": {"A": "2046", "B": "2580", "C": "1562", "D": "1784", "E": "1644"}, "respuesta": "E", "solucion": ["Páginas 1 a 9: 9 cifras; 10 a 99: 180 cifras; 100 a 999: 2700 cifras. Total: 2889.", "Quedan $5469 - 2889 = 2580$ cifras, de páginas de 4 cifras: $\\frac{2580}{4} = 645$ páginas.", "Total: $999 + 645 = 1644$ páginas.", "Respuesta: E."]}, {"id": "UNMSM-2018-II-C-033", "periodo": "2018-II", "tema": "Razones y proporcionalidad", "enunciado": "Julio sale de su casa en su automóvil. Veinticuatro minutos después, su esposa nota que olvidó su portafolio e inmediatamente decide alcanzarlo en su propio automóvil recorriendo el mismo camino. Si Julio viaja a 80 km/h y su esposa a 100 km/h, ¿qué distancia recorrió él hasta el momento en que fue alcanzado por ella?", "opciones": {"A": "162 km", "B": "156 km", "C": "144 km", "D": "160 km", "E": "180 km"}, "respuesta": "D", "solucion": ["En 24 min (0,4 h) Julio avanza $80 \\times 0{,}4 = 32$ km.", "La esposa se acerca a $100 - 80 = 20$ km/h: lo alcanza en $\\frac{32}{20} = 1{,}6$ h.", "Julio recorrió $32 + 80 \\times 1{,}6 = 160$ km.", "Respuesta: D."]}, {"id": "UNMSM-2018-II-C-034", "periodo": "2018-II", "tema": "Divisibilidad, MCD y MCM", "enunciado": "Considerando números naturales entre 200 y 280, ¿cuántos pares de estos números tienen como máximo común divisor al número 16?", "opciones": {"A": "5", "B": "7", "C": "6", "D": "8", "E": "9"}, "respuesta": "E", "solucion": ["Los números entre 200 y 280 múltiplos de 16 son $16k$ con $k = 13, 14, 15, 16, 17$ (208 a 272).", "El MCD de dos de ellos es 16 si los valores de $k$ son primos entre sí. De los 10 pares posibles, solo (14; 16) no lo es.", "Hay 9 pares.", "Respuesta: E."]}, {"id": "UNMSM-2019-I-C-031", "periodo": "2019-I", "tema": "Conjuntos y lógica", "enunciado": "En las vacaciones útiles de verano de un colegio, 50 niños se matricularon en fútbol, 26 en básquet y 32 en tenis. Si 72 niños se matricularon en, al menos, uno de los tres deportes mencionados y solo cinco de ellos se matricularon en los tres, ¿cuántos se matricularon en un solo deporte?", "opciones": {"A": "40", "B": "26", "C": "25", "D": "54", "E": "41"}, "respuesta": "E", "solucion": ["Suma de inscripciones: $50 + 26 + 32 = 108$; niños distintos: 72.", "Si $x$ van a un deporte, $y$ a dos y 5 a tres: $x + y + 5 = 72$ y $x + 2y + 15 = 108$.", "Restando: $y = 26 \\Rightarrow x = 41$."]}, {"id": "UNMSM-2019-I-C-033", "periodo": "2019-I", "tema": "Porcentajes", "enunciado": "Se tiene dos barras de chocolate: una barra A con un 73 % de cacao y una barra B con un 91 % de cacao. ¿Cuántos gramos de chocolate se debe derretir de cada barra para obtener una barra de 120 gramos con un 85 % de cacao?", "opciones": {"A": "50 de A y 70 de B", "B": "30 de A y 90 de B", "C": "60 de A y 60 de B", "D": "40 de A y 80 de B", "E": "20 de A y 100 de B"}, "respuesta": "D", "solucion": ["Por regla de mezcla: A : B = $(91 - 85) : (85 - 73) = 6 : 12 = 1 : 2$.", "De 120 g: $\\frac{1}{3}\\cdot 120 = 40$ g de A y 80 g de B.", "Comprobación: $0{,}73\\cdot 40 + 0{,}91\\cdot 80 = 29{,}2 + 72{,}8 = 102 = 0{,}85\\cdot 120$."]}, {"id": "UNMSM-2019-I-C-034", "periodo": "2019-I", "tema": "Combinatoria y probabilidades", "enunciado": "Con cinco ingenieros y cuatro médicos se desea formar un comité de seis miembros. ¿Cuál es la probabilidad de que dicho comité incluya, a lo más, tres ingenieros?", "opciones": {"A": "$\\frac{13}{42}$", "B": "$\\frac{25}{42}$", "C": "$\\frac{14}{33}$", "D": "$\\frac{20}{33}$", "E": "$\\frac{25}{33}$"}, "respuesta": "B", "solucion": ["Total de comités: $C(9,6) = 84$.", "Como solo hay 4 médicos, el comité lleva al menos 2 ingenieros.", "2 ingenieros: $C(5,2)\\cdot C(4,4) = 10$; 3 ingenieros: $C(5,3)\\cdot C(4,3) = 40$.", "$P = \\frac{50}{84} = \\frac{25}{42}$."]}], "carreras": [{"n": "Medicina Humana", "a": "A", "m27": 1404.5, "m26": null, "v": 55, "p": 4841}, {"n": "Enfermería", "a": "A", "m27": 988.25, "m26": 1080.75, "v": 39, "p": 677}, {"n": "Obstetricia", "a": "A", "m27": 979.125, "m26": 1063.25, "v": 36, "p": 672}, {"n": "Odontología", "a": "A", "m27": 1070.5, "m26": 1189.25, "v": 24, "p": 533}, {"n": "Psicología", "a": "A", "m27": 1070.625, "m26": 1192.625, "v": 35, "p": 1054}, {"n": "Farmacia y Bioquímica", "a": "A", "m27": 995.125, "m26": 1110.375, "v": 28, "p": 287}, {"n": "Medicina Veterinaria", "a": "A", "m27": 1066.375, "m26": 1200.625, "v": 19, "p": 517}, {"n": "Ciencias Biológicas", "a": "B", "m27": 950.125, "m26": 898.0, "v": 17, "p": 193}, {"n": "Química", "a": "B", "m27": 810.125, "m26": 743.25, "v": 27, "p": 89}, {"n": "Física", "a": "B", "m27": 747.875, "m26": 701.875, "v": 18, "p": 49}, {"n": "Matemática", "a": "B", "m27": 805.5, "m26": 729.0, "v": 28, "p": 86}, {"n": "Ingeniería de Sistemas", "a": "C", "m27": 1104.75, "m26": 1192.625, "v": 35, "p": 970}, {"n": "Ingeniería de Software", "a": "C", "m27": 1097.875, "m26": 1185.25, "v": 35, "p": 610}, {"n": "Ingeniería Industrial", "a": "C", "m27": 1025.375, "m26": 1072.75, "v": 67, "p": 968}, {"n": "Ingeniería Civil", "a": "C", "m27": 1182.375, "m26": 1125.875, "v": 13, "p": 539}, {"n": "Ingeniería Electrónica", "a": "C", "m27": 959.125, "m26": 973.375, "v": 40, "p": 263}, {"n": "Ingeniería de Minas", "a": "C", "m27": 1028.25, "m26": 1076.75, "v": 17, "p": 337}, {"n": "Arquitectura", "a": "C", "m27": 1164.125, "m26": 1072.125, "v": 10, "p": 562}, {"n": "Administración", "a": "D", "m27": 982.0, "m26": 534.75, "v": 83, "p": 616}, {"n": "Contabilidad", "a": "D", "m27": 942.0, "m26": 674.25, "v": 90, "p": 615}, {"n": "Economía", "a": "D", "m27": 1125.125, "m26": 1092.75, "v": 77, "p": 649}, {"n": "Administración de Negocios Internacionales", "a": "D", "m27": 1111.0, "m26": 766.75, "v": 47, "p": 968}, {"n": "Derecho", "a": "E", "m27": 1168.125, "m26": 1143.0, "v": 90, "p": 2157}, {"n": "Comunicación Social", "a": "E", "m27": 1135.0, "m26": 1104.75, "v": 22, "p": 370}, {"n": "Educación Inicial", "a": "E", "m27": 901.5, "m26": 911.625, "v": 11, "p": 192}, {"n": "Literatura", "a": "E", "m27": 1024.5, "m26": 959.625, "v": 16, "p": 109}, {"n": "Trabajo Social", "a": "E", "m27": 910.625, "m26": 922.375, "v": 35, "p": 226}, {"n": "Ciencia Política", "a": "E", "m27": 1066.5, "m26": 1058.5, "v": 41, "p": 445}]};
+let B={q:[],tx:{}};
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<span class="mark">$1</span>').replace(/\n/g,'<br>');
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const PAL={A:'Avión',B:'Barco',C:'Casa',D:'Dios',E:'Enano'};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a, lcm=(a,b)=>a/gcd(a,b)*b;
+const comb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const fmt=n=>Number.isInteger(n)?String(n):String(Math.round(n*100)/100).replace('.',',');
+const pts=n=>fmt(Math.round(n));
+
+const AREAS={
+A:{n:'Ciencias de la Salud',c:{'Habilidad Verbal':10,'Habilidad Lógico-Matemática':10,'Aritmética':4,'Álgebra':3,'Geometría':3,'Trigonometría':2,'Lenguaje':7,'Literatura':4,'Psicología':6,'Educación Cívica':4,'Historia':5,'Geografía':4,'Economía':4,'Filosofía':4,'Física':5,'Química':7,'Biología':8}},
+B:{n:'Ciencias Básicas',c:{'Habilidad Verbal':10,'Habilidad Lógico-Matemática':10,'Aritmética':4,'Álgebra':4,'Geometría':4,'Trigonometría':3,'Lenguaje':6,'Literatura':4,'Psicología':4,'Educación Cívica':4,'Historia':4,'Geografía':4,'Economía':4,'Filosofía':4,'Física':7,'Química':7,'Biología':7}},
+C:{n:'Ingenierías',c:{'Habilidad Verbal':10,'Habilidad Lógico-Matemática':10,'Aritmética':4,'Álgebra':4,'Geometría':4,'Trigonometría':3,'Lenguaje':7,'Literatura':4,'Psicología':4,'Educación Cívica':4,'Historia':5,'Geografía':4,'Economía':4,'Filosofía':4,'Física':7,'Química':6,'Biología':6}},
+D:{n:'Ciencias Económicas y de la Gestión',c:{'Habilidad Verbal':10,'Habilidad Lógico-Matemática':10,'Aritmética':4,'Álgebra':4,'Geometría':4,'Trigonometría':2,'Lenguaje':8,'Literatura':4,'Psicología':6,'Educación Cívica':4,'Historia':6,'Geografía':4,'Economía':8,'Filosofía':4,'Física':4,'Química':4,'Biología':4}},
+E:{n:'Humanidades y Ciencias Jurídicas y Sociales',c:{'Habilidad Verbal':10,'Habilidad Lógico-Matemática':10,'Aritmética':2,'Álgebra':2,'Geometría':2,'Trigonometría':2,'Lenguaje':8,'Literatura':6,'Psicología':6,'Educación Cívica':4,'Historia':10,'Geografía':5,'Economía':5,'Filosofía':6,'Física':4,'Química':4,'Biología':4}}};
+const IC={"perfil":["M12 3a4.5 4.5 0 1 0 .01 0zM4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z","M12 3a4.5 4.5 0 1 0 .01 0zM4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"],"hoy": ["M4 6h16v14H4z", "M4 6h16v14H4zM4 10.5h16M8.5 3.5v4.5M15.5 3.5v4.5M8.5 15h3"], "teo": ["M3 6c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1-6-.8-9 1-3-1.8-6-2-9-1z", "M3 6c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1-6-.8-9 1-3-1.8-6-2-9-1zM12 7v13"], "prac": ["M15 4l5 5L9 20H4v-5z", "M15 4l5 5L9 20H4v-5zM12.5 6.5l5 5M4 15l5 5"], "simu": ["M12 7a7 7 0 1 0 .01 0z", "M12 7a7 7 0 1 0 .01 0zM12 10.5v3.5l2.5 2M9.5 3h5M12 3v4M18.2 7.8l1.6-1.6"], "racha": ["M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6.5 2 1 3 3 3 4.5 1-2 1-5 1-9z", "M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6.5 2 1 3 3 3 4.5 1-2 1-5 1-9z"], "xp": ["M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z", "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"], "meta": ["M12 4a8 8 0 1 0 .01 0z", "M12 4a8 8 0 1 0 .01 0zM12 8a4 4 0 1 0 .01 0zM12 12l7-7M16.5 4.5H19.5V7.5"], "pin": ["M8 3h8l-1 6 3 4H6l3-4z", "M8 3h8l-1 6 3 4H6l3-4zM12 13v8"], "flecha": ["M3 9h9v6H3z", "M4 12h15M13 6l6 6-6 6"], "ojo": ["M12 3l10 18H2z", "M12 3l10 18H2zM12 10v5M12 18v.3"], "idea": ["M12 3a6 6 0 0 1 4 10.5V16H8v-2.5A6 6 0 0 1 12 3z", "M12 3a6 6 0 0 1 4 10.5V16H8v-2.5A6 6 0 0 1 12 3zM9 19h6M10 22h4"], "ok": ["M12 3a9 9 0 1 0 .01 0z", "M12 3a9 9 0 1 0 .01 0zM7.5 12.5l3 3L16.5 9"], "mal": ["M12 3a9 9 0 1 0 .01 0z", "M12 3a9 9 0 1 0 .01 0zM9 9l6 6M15 9l-6 6"], "luna": ["M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z", "M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"], "auto": ["M12 6a6 6 0 1 0 .01 0z", "M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"], "hoja": ["M6 3h9l4 4v14H6z", "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"], "mira": ["M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z", "M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7zM12 9a3 3 0 1 0 .01 0z"], "brujula": ["M12 3a9 9 0 1 0 .01 0z", "M12 3a9 9 0 1 0 .01 0zM15.5 8.5l-2 5-5 2 2-5z"], "formula": ["M5 4h14v16H5z", "M17 5H7l6 7-6 7h10"], "Habilidad Verbal": ["M4 10h6v7H4zM13 10h6v7h-6z", "M5 11c0-3 1-5 4-6M5 11h4v5H5zM14 11c0-3 1-5 4-6M14 11h4v5h-4z"], "Habilidad Lógico-Matemática": ["M4 4h16v16H4z", "M4 4h16v16H4zM4 4l16 16M12 12l8-8M4 20l4-4"], "Aritmética": ["M12 3a9 9 0 1 0 .01 0z", "M6 8h5M8.5 5.5v5M13 8h5M6 14l4 4M10 14l-4 4M13 16h5M15.5 13.5v.2M15.5 18.3v.2"], "Álgebra": ["M9 8a6 6 0 1 0 .01 0z", "M5 9l8 10M13 9L5 19M16 6c.6-1.6 3.6-1.4 3.2.6L16 10h3.6"], "Geometría": ["M14 4a6 6 0 1 0 .01 0z", "M3 20L10 7l7 13zM14 4a6 6 0 1 0 .01 0z"], "Trigonometría": ["M4 20h16V6z", "M4 20h16V6zM16 20v-4h4M8.5 20a4.5 4.5 0 0 0-1.2-3"], "Lenguaje": ["M4 5h16v11h-9l-5 4v-4H4z", "M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5"], "Literatura": ["M20 4C13 5 9 9 8 15c5-1 10-5 12-11z", "M20 4C12 5 7 11 6 20M20 4c-1 6-5 10-11 11M11 10.5l3 .8"], "Psicología": ["M8 21v-4c-2-1-4-3-4-7a7 7 0 0 1 14-1l2 4h-2v3c0 1-1 2-2 2h-2v3z", "M8 21v-4c-2-1-4-3-4-7a7 7 0 0 1 14-1l2 4h-2v3c0 1-1 2-2 2h-2v3M11 9.5a2 2 0 1 1 2 2"], "Educación Cívica": ["M3 13a3 3 0 0 0 6 0zM15 13a3 3 0 0 0 6 0z", "M12 4v16M8 20h8M4 7h16M6 7l-3 6h6zM18 7l-3 6h6z"], "Historia": ["M9 3h6v3h3v3h3v6h-3v3h-3v3H9v-3H6v-3H3V9h3V6h3z", "M9 3h6v3h3v3h3v6h-3v3h-3v3H9v-3H6v-3H3V9h3V6h3zM12 10a2 2 0 1 0 .01 0z"], "Geografía": ["M2 20l7-12 4 6 3-4 6 10z", "M2 20l7-12 4 6 3-4 6 10zM6.5 12.5l2.5 1.5 2-2M18 3.5a2 2 0 1 0 .01 0z"], "Economía": ["M5 7h14v10c0 2.5-14 2.5-14 0z", "M5 7c0-1.7 3-3 7-3s7 1.3 7 3-3 3-7 3-7-1.3-7-3zM5 7v5c0 1.7 3 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3 3 7 3s7-1.3 7-3v-5"], "Filosofía": ["M5 5l3 3h8l3-3v10a7 7 0 0 1-14 0z", "M5 5l3 3h8l3-3v10a7 7 0 0 1-14 0zM8.2 11.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M12.2 11.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M11 15.5h2l-1 1.5z"], "Física": ["M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4z", "M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"], "Química": ["M7 14h10l3 5c.5 1 0 2-1 2H5c-1 0-1.5-1-1-2z", "M9 3h6M10 3v6L4 19c-.5 1 0 2 1 2h14c1 0 1.5-1 1-2l-6-10V3M8 14h8M11 17.5v.2M14 18.5v.2"], "Biología": ["M20 4C9 4 4 9 4 16c0 2 1 4 1 4 7 0 15-4 15-16z", "M20 4C9 4 4 9 4 16c0 2 1 4 1 4 7 0 15-4 15-16zM5 20C9 15 13 11 17 7.5M10 14.5h4.5M12.5 11.5l.5-3.5"]};
+const I=(n,c='')=>{const p=IC[n];return p?`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="${p[0]}"/><path class="s" d="${p[1]}"/></svg>`:''};
+const ICO=Object.fromEntries(["Habilidad Verbal", "Habilidad Lógico-Matemática", "Aritmética", "Álgebra", "Geometría", "Trigonometría", "Lenguaje", "Literatura", "Psicología", "Educación Cívica", "Historia", "Geografía", "Economía", "Filosofía", "Física", "Química", "Biología"].map(c=>[c,I(c)]));
+const PERF=[['cole','Estoy en 5.º de secundaria','Vamos paso a paso, con calma'],['egre','Recién salí del colegio','Repasamos la base y avanzamos'],['repo','Ya postulé antes','Directo a lo que te faltó'],['ciclo','Estoy en academia o ciclo','Mucha práctica y simulacros']];
+
+const LEC=[
+{t:'Porcentajes',e:'%',ideas:['El ==porcentaje== es una parte de cada 100.','El $20\\%$ de 300 es $\\frac{20}{100}\\times300$.','Eso da **60**.','Descontar un $20\\%$ es pagar el $80\\%$, porque $100\\%-20\\%=80\\%$.','Ojo: dos descuentos seguidos ==no se suman==.','Se multiplican.']},
+{t:'Razones y proporcionalidad',e:'⚖',ideas:['Si una cosa sube y la otra también, son ==directamente proporcionales==.','Si una sube y la otra baja, son ==inversamente proporcionales==.','Ejemplo: más albañiles, menos días.','Ahí, albañiles × días siempre da lo mismo.']},
+{t:'Promedios',e:'x̄',ideas:['El ==promedio== reparte todo en partes iguales.','Suma los datos.','Divide entre cuántos son.','Truco: promedio × cantidad = la suma total.']},
+{t:'Divisibilidad, MCD y MCM',e:'÷',ideas:['¿Cuándo vuelven a coincidir dos cosas? Usa el ==MCM==.','¿Partes iguales lo más grandes posible? Usa el ==MCD==.','El MCM de 4 y 6 es **12**.','Porque 12 es el primer número que está en la tabla del 4 y en la del 6.']},
+{t:'Números racionales',e:'½',ideas:['Una ==fracción== es una parte de un todo.','"Gasta $\\frac{1}{3}$" significa que le quedan $\\frac{2}{3}$.','"Del resto" significa: aplica la fracción a lo que quedó, no al total.','Si sabes cuánto queda, divide entre la fracción que queda y tienes el total.']},
+{t:'Combinatoria y probabilidades',e:'C',ideas:['Primero pregúntate: ¿==importa el orden==?','Si es un grupo o comisión, el orden no importa.','Ahí usas combinación: $C^n_k$.','De 5 personas, grupos de 2: $C^5_2=10$.']},
+{t:'Conjuntos y lógica',e:'∩',ideas:['Dibuja dos círculos que se cruzan.','En el ==cruce== van los que están en los dos.','Llena siempre el cruce primero.','Al menos uno = A + B − los del cruce.']},
+{t:'Operaciones y numeración',e:'x',ideas:['Lee la pregunta ==hasta el final== antes de operar.','A lo que no sabes, ponle una letra.','"El doble de $g$" se escribe $2g$.','Arma la ecuación y despeja.','Comprueba: reemplaza tu respuesta en el enunciado.']}];
+
+const CITAS=[['Sigan hambrientos, sigan alocados.','Steve Jobs, discurso en Stanford (2005)'],['Tu tiempo es limitado, así que no lo desperdicies viviendo la vida de otro.','Steve Jobs, discurso en Stanford (2005)'],['He fallado una y otra vez en mi vida. Y por eso tengo éxito.','Michael Jordan, comercial «Failure» de Nike (1997)'],['El fondo del pozo se convirtió en la base sólida sobre la que reconstruí mi vida.','J. K. Rowling, discurso en Harvard (2008)'],['El éxito es un pésimo maestro: hace creer a la gente inteligente que no puede perder.','Bill Gates, «Camino al futuro» (1995)']];
+const MAL=['Diosito te acompañe, bro… mentira, ¡a practicar!','Se te fue el Barco… pero hay más barcos.','Tranqui: este error ya no te lo comes el día del examen.','Ya sabes una forma de NO hacerlo. Vamos con la buena.','Hasta el primer puesto falló alguna vez.','Esta vuelve al final de la sesión. Esta vez no se te escapa.'];
+const BIEN=['¡Eso! Cachimbo en camino.','Así se ingresa.','Uno más para la meta.','Limpio. Ni el profe tan rápido.','San Marcos te está esperando.'];
+
+const NOM=['Carlos','Lucía','Mateo','Valeria','Diego','Camila','Renzo','Ximena','Jhon','Milagros'];
+const GEN={
+'Porcentajes':()=>{const p=rnd(8,40)*10, a=pick([10,15,20,25,30]), b=pick([5,10,20]);const f=(1-a/100)*(1-b/100);const ok=Math.round((1-f)*1000)/10;
+return {e:`En Gamarra rebajan una casaca de S/ ${p} un $${a}\\%$. En caja le hacen otro $${b}\\%$ de descuento. ¿A qué descuento único equivale?`,
+r:fmt(ok)+'%',d:[fmt(a+b)+'%',fmt(Math.round(a*b/10)/10+a)+'%',fmt(Math.abs(a-b)+b/2)+'%',fmt(ok+b/2)+'%'],
+s:[[`Con el primer descuento pagas el $${100-a}\\%$.`,`El precio completo es el $100\\%$. Si te quitan $${a}\\%$, pagas $100\\%-${a}\\%=${100-a}\\%$.`],
+[`Con el segundo, pagas el $${100-b}\\%$ de ese nuevo precio.`,`Otra vez: $100\\%-${b}\\%=${100-b}\\%$. Pero ojo, es el $${100-b}\\%$ del precio ya rebajado, no del original.`],
+[`$${fmt((100-a)/100)}\\times${fmt((100-b)/100)}=${fmt(Math.round(f*10000)/10000)}$`,`"El $${100-a}\\%$ de" se escribe $${fmt((100-a)/100)}$, porque $${100-a}\\div100=${fmt((100-a)/100)}$. Un porcentaje de otro porcentaje se multiplica.`],
+[`O sea, al final pagas el $${fmt(Math.round(f*1000)/10)}\\%$.`,`Pasa el decimal a porcentaje multiplicando por 100: $${fmt(Math.round(f*10000)/10000)}\\times100=${fmt(Math.round(f*1000)/10)}\\%$.`],
+[`El descuento único es **${fmt(ok)}%**, no ${a+b}%.`,`Si pagas el $${fmt(Math.round(f*1000)/10)}\\%$, te descontaron $100\\%-${fmt(Math.round(f*1000)/10)}\\%=${fmt(ok)}\\%$. Sumar ${a}+${b} es la trampa más común.`]]}},
+'Razones y proporcionalidad':()=>{const o=rnd(6,15), d=rnd(6,20), k=pick([2,3,4]);const o2=o*k;const ok=d*o/o2;if(!Number.isInteger(ok))return null;
+return {e:`${o} albañiles hacen un muro en ${d} días. Contratan ${o2-o} más. ¿En cuántos días hacen un muro igual?`,
+r:String(ok),d:[String(d*k),String(d-(o2-o)>0?d-(o2-o):d+1),String(ok+1),String(Math.max(1,ok-1))],
+s:[[`Más albañiles, menos días: es inversa.`,`Piensa: si son más personas trabajando, terminan antes. Cuando una sube y la otra baja, se llama inversamente proporcional.`],
+[`Trabajo total: $${o}\\times${d}=${o*d}$.`,`En lo inverso, albañiles × días siempre da el mismo número. Ese número es el trabajo del muro.`],
+[`Ahora son $${o}+${o2-o}=${o2}$ albañiles.`,`Los que había más los que contrataron.`],
+[`$${o*d}\\div${o2}=$ **${ok} días**.`,`Si $${o2}\\times\\text{días}=${o*d}$, los días son $${o*d}\\div${o2}$.`]]}},
+'Promedios':()=>{const n=rnd(3,4);const ns=Array.from({length:n},()=>rnd(10,17));const s=ns.reduce((a,b)=>a+b,0);const m=pick([14,15,16]);const ok=m*(n+1)-s;if(ok<0||ok>20)return null;
+return {e:`${pick(NOM)} tiene estas notas: ${ns.join(', ')}. ¿Cuánto necesita en la próxima para tener promedio ${m}?`,
+r:String(ok),d:[String(m),String(Math.min(20,ok+2)),String(Math.max(0,ok-3)),String(Math.round(s/n))],
+s:[[`Con ${n+1} notas y promedio ${m}, la suma debe ser $${m}\\times${n+1}=${m*(n+1)}$.`,`Promedio = suma ÷ cantidad. Si lo das vuelta: suma = promedio × cantidad. Serán ${n+1} notas: las ${n} que tiene más la que viene.`],
+[`Ya suma $${ns.join('+')}=${s}$.`,`Suma las notas que ya tiene.`],
+[`Le falta $${m*(n+1)}-${s}=$ **${ok}**.`,`Lo que debe sumar en total menos lo que ya tiene es lo que necesita en la próxima.`]]}},
+'Divisibilidad, MCD y MCM':()=>{const a=pick([12,15,18,20,24]), b=pick([8,10,16,30,36]);if(a===b)return null;const m=lcm(a,b);const h=rnd(6,8);
+const at=x=>{const t=h*60+x;return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} a. m.`};
+const mul=x=>Array.from({length:Math.min(6,m/x)},(_,i)=>x*(i+1)).join(', ');
+return {e:`En un paradero de la Av. Universitaria sale un bus cada ${a} min y una combi cada ${b} min. Salieron juntos a las ${h}:00 a. m. ¿A qué hora vuelven a salir juntos?`,
+r:at(m),d:[at(a+b),at(a*b>200?gcd(a,b)*3:a*b),at(Math.max(a,b)),at(m+gcd(a,b))],
+s:[[`¿Cuándo coinciden? Se usa el MCM.`,`El bus sale a los ${a}, ${2*a}, ${3*a}… minutos. La combi a los ${b}, ${2*b}, ${3*b}… Buscamos el primer número que esté en las dos listas: eso es el mínimo común múltiplo (MCM).`],
+[`$\\text{MCM}(${a},${b})=${m}$ minutos.`,`Bus: ${mul(a)}… Combi: ${mul(b)}… El primero que se repite es ${m}.`],
+[`${h}:00 + ${m} min = **${at(m)}**`,`${m} minutos son ${Math.floor(m/60)} h ${m%60} min. Súmalos a las ${h}:00.`]]}},
+'Números racionales':()=>{const a=pick([3,4,5]), b=pick([2,3,4]);const qd=rnd(4,12)*10;const f=(1-1/a)*(1-1/b);const T=qd/f;if(!Number.isInteger(T))return null;
+return {e:`${pick(NOM)} gastó $\\frac{1}{${a}}$ de su propina en pasajes. Luego gastó $\\frac{1}{${b}}$ del resto en un menú. Le quedan S/ ${qd}. ¿Cuánto tenía al inicio?`,
+r:'S/ '+T,d:['S/ '+Math.round(qd/(1-1/a-1/b)>0?qd/(1-1/a-1/b):qd*2),'S/ '+(qd*a),'S/ '+(qd+qd/a+qd/b).toFixed(0),'S/ '+(T+qd/2)],
+s:[[`Después de los pasajes le queda $\\frac{${a-1}}{${a}}$.`,`El total es $\\frac{${a}}{${a}}$ (todo). Si gasta $\\frac{1}{${a}}$, le queda $\\frac{${a}}{${a}}-\\frac{1}{${a}}=\\frac{${a-1}}{${a}}$.`],
+[`Del menú, le queda $\\frac{${b-1}}{${b}}$ de eso.`,`Mismo truco: gasta $\\frac{1}{${b}}$ de lo que tenía, le queda $\\frac{${b-1}}{${b}}$ de eso.`],
+[`Queda $\\frac{${a-1}}{${a}}\\times\\frac{${b-1}}{${b}}=\\frac{${(a-1)*(b-1)}}{${a*b}}$ del total.`,`"Una fracción de otra fracción" se multiplica: arriba por arriba, abajo por abajo.`],
+[`Total: $${qd}\\div\\frac{${(a-1)*(b-1)}}{${a*b}}=$ **S/ ${T}**.`,`Si $\\frac{${(a-1)*(b-1)}}{${a*b}}$ del total son S/ ${qd}, divide ${qd} entre esa fracción: $${qd}\\times\\frac{${a*b}}{${(a-1)*(b-1)}}=${T}$.`]]}},
+'Combinatoria y probabilidades':()=>{const n=rnd(6,10), k=pick([2,3]);const ok=comb(n,k);
+return {e:`De ${n} delegados hay que elegir una comisión de ${k} para la kermés (sin cargos). ¿De cuántas maneras se puede?`,
+r:String(ok),d:[String(n*(n-1)*(k===3?n-2:1)),String(n*k),String(ok+n),String(comb(n,k-1))],
+s:[[`Es una comisión: el orden no importa.`,`Elegir a Ana y Beto es la misma comisión que Beto y Ana. Cuando el orden no cambia nada, se usa combinación.`],
+[`Se usa $C^{${n}}_{${k}}=\\frac{${Array.from({length:k},(_,i)=>n-i).join('\\times')}}{${Array.from({length:k},(_,i)=>k-i).join('\\times')}}$.`,`Arriba multiplicas ${k} números bajando desde ${n}. Abajo multiplicas desde ${k} hasta 1.`],
+[`$C^{${n}}_{${k}}=$ **${ok}**.`,`$${Array.from({length:k},(_,i)=>n-i).reduce((a,b)=>a*b,1)}\\div${k===2?2:6}=${ok}$.`]]}},
+'Conjuntos y lógica':()=>{const T=rnd(40,60), f=rnd(15,30), v=rnd(12,25), am=rnd(4,10);const ok=T-(f+v-am);if(ok<0)return null;
+return {e:`En un salón de ${T}, ${f} juegan fútbol, ${v} vóley y ${am} los dos. ¿Cuántos no juegan ninguno?`,
+r:String(ok),d:[String(ok+am),String(f+v-am),String(T-f-v>0?T-f-v:ok+2*am),String(Math.abs(ok-am)),String(T-f-v+2*am),String(ok+1)],
+s:[[`En el cruce van los ${am} que juegan los dos.`,`Dibuja dos círculos: Fútbol y Vóley. Donde se cruzan van los que hacen ambos deportes.`],
+[`Al menos uno: $${f}+${v}-${am}=${f+v-am}$.`,`Si sumas ${f}+${v}, los ${am} del cruce los contaste dos veces (una en cada círculo). Por eso los restas una vez.`],
+[`Ninguno: $${T}-${f+v-am}=$ **${ok}**.`,`Del salón completo quitas a los que juegan algo. Los que quedan no juegan nada.`]]}},
+'Operaciones y numeración':()=>{const x=rnd(8,25), k=pick([2,3]);const tot=x+k*x+5;
+return {e:`En una bodega hay ${k===2?'el doble':'el triple'} de cajas de agua que de gaseosa, más 5. En total hay ${tot} cajas. ¿Cuántas son de gaseosa?`,
+r:String(x),d:[String(k*x+5),String(Math.round(tot/(k+1))+1),String(x+5),String(Math.round(tot/k))],
+s:[[`Gaseosa: $g$. Agua: $${k}g+5$.`,`No sabemos cuántas de gaseosa hay: le ponemos una letra, $g$. "${k===2?'El doble':'El triple'} más 5" se escribe $${k}g+5$.`],
+[`$g+${k}g+5=${tot}$`,`Gaseosa más agua es el total.`],
+[`$${k+1}g=${tot-5}$`,`Junta las $g$: $g+${k}g=${k+1}g$. Y pasa el 5 restando: $${tot}-5=${tot-5}$.`],
+[`$g=$ **${x}**`,`$${tot-5}\\div${k+1}=${x}$. Comprueba: $${x}+${k*x+5}=${tot}$ ✓`]]}}};
+
+
+const stepH=(x,j,cero,nuevo)=>{const [s,n]=Array.isArray(x)?x:[x,null];return `<div class="step ${nuevo?'pop':''}"><b>${j+1}.</b> ${md(s)}${n?(cero?`<span class="por">${md(n)}</span>`:`<br><button class="ds" data-n="${esc(n)}">¿De dónde sale?</button>`):''}</div>`};
+const bindDs=el=>{el.querySelectorAll('.ds').forEach(b=>b.onclick=()=>{const s=document.createElement('span');s.className='por';s.innerHTML=md(b.dataset.n);b.replaceWith(s);tex(s)})};
+function gemela(t){for(let i=0;i<30;i++){const g=GEN[t]();if(!g)continue;let ds=[...new Set(g.d.filter(x=>x!==g.r))];for(let k=1;ds.length<4&&k<6;k++){for(const s of[k,-k]){const v=g.r.replace(/\d+/,m=>String(+m+s));if(v!==g.r&&!ds.includes(v)&&!/-/.test(v))ds.push(v)}}if(ds.length<4)continue;
+const ops=shuf([g.r,...ds.slice(0,4)]);const L='ABCDE';const o={};ops.forEach((v,j)=>o[L[j]]=v);
+return {gem:true,i:'g'+Math.random().toString(36).slice(2),c:'Aritmética',t,e:g.e,o,r:L[ops.indexOf(g.r)],s:g.s}}return null}
+const realA=D.preguntas.map(q=>({i:q.id,c:'Aritmética',t:q.tema,p:q.periodo,e:q.enunciado,o:q.opciones,r:q.respuesta,s:q.solucion}));
+
+// ESTADO
+const K='ing_app1';
+let st={car:null,perf:null,hrs:null,niv:null,hist:{},xp:0,racha:0,dias:{},sims:[],lec:{},dx:null,teo:{},hor:null};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+st.teo=st.teo||{};
+const save=()=>{st.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}subir()};
+/* ===== CUENTAS (Supabase). Si NUBE está vacío, la app funciona solo en este equipo ===== */
+const NUBE={url:'https://cbpxehztbkxqrikaztoz.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNicHhlaHp0Ymt4cXJpa2F6dG96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQzNjgsImV4cCI6MjExMzM3MDM2OH0.tzYTHy_jHM1Ff42j0NFiN7Y7J-8eWXZn7I6h-tqorKo'};
+let SB=null,YO=null,tSub=null;
+/* ===== MEDICIÓN: cada evento va a la tabla "eventos" (si no hay nube, se guarda en cola) ===== */
+const SID=(()=>{try{let x=sessionStorage.getItem('ing_sid');if(!x){x=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('ing_sid',x)}return x}catch(e){return 'x'}})();
+const VID=(()=>{try{let x=localStorage.getItem('ing_vid');if(!x){x='v'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ing_vid',x)}return x}catch(e){return 'v'}})();
+const UTM=(()=>{try{const u=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','fbclid'].forEach(k=>{if(u.get(k))o[k]=u.get(k)});if(Object.keys(o).length)localStorage.setItem('ing_utm',JSON.stringify(o));return JSON.parse(localStorage.getItem('ing_utm')||'{}')}catch(e){return {}}})();
+const CK='ing_cola_'+Math.random().toString(36).slice(2,10);
+let COLA=[];try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k==='ing_cola'||k.startsWith('ing_cola_'))ks.push(k)}const vis=new Set();ks.forEach(k=>{try{JSON.parse(localStorage.getItem(k)||'[]').forEach(x=>{const id=x.cid||JSON.stringify(x);if(!vis.has(id)){vis.add(id);if(!x.cid)x.cid=uid0();COLA.push(x)}})}catch(e){}localStorage.removeItem(k)});if(COLA.length)localStorage.setItem(CK,JSON.stringify(COLA))}catch(e){}
+function uid0(){return crypto.randomUUID?crypto.randomUUID():'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+const guardaCola=()=>{try{if(COLA.length)localStorage.setItem(CK,JSON.stringify(COLA));else localStorage.removeItem(CK)}catch(e){}};
+let tCola=null;
+const APPV='2026-12-21';let NSEQ=0,CTXJ='';try{NSEQ=+sessionStorage.getItem('ing_n')||0;CTXJ=sessionStorage.getItem('ing_ctx')||''}catch(e){}
+const SHADOW=(()=>{try{return localStorage.getItem('ing_test_shadow')==='1'}catch(e){return false}})();const uid=()=>(crypto.randomUUID?crypto.randomUUID():'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+const DISP=()=>({movil:innerWidth<700,ancho:innerWidth,pwa:matchMedia('(display-mode: standalone)').matches});
+function ctxAhora(){const o={carrera:st.car!=null&&CAR[st.car]?CAR[st.car].n:null,perfil:st.perf||null,sexo:st.sexo||null,examen:st.exam||null,v:APPV};if(Object.keys(UTM).length)o.utm=UTM;return o}
+// Cada evento guarda solo lo suyo. El contexto (carrera, perfil, sexo, examen, versión, origen del anuncio) se guarda
+// en un evento 'contexto' cada vez que cambia dentro de la sesión. Se reconstruye exacto con la vista eventos_completos.
+function fila(ev,datos){const row={cid:uid(),sesion:SID,visitante:VID,user_id:YO?YO.id:null,origen:'app',evento:ev,datos:Object.assign({},datos,{n:++NSEQ}),ts:new Date().toISOString()};try{sessionStorage.setItem('ing_n',NSEQ)}catch(e){}if(ev!=='contexto'&&!DISPD){DISPD=true;row.datos.disp=DISP()}COLA.push(row);return row}
+let DISPD=false;
+function track(ev,d){const c=ctxAhora(),cj=JSON.stringify(c);if(cj!==CTXJ){CTXJ=cj;try{sessionStorage.setItem('ing_ctx',cj)}catch(e){}fila('contexto',c)}
+ const row=fila(ev,Object.assign({},d||{}));
+ if(SHADOW){try{const sh=JSON.parse(localStorage.getItem('ing_shadow')||'[]');sh.push({cid:row.cid,evento:ev,datos:Object.assign({},d||{},{n:row.datos.n},c,row.datos.disp?{disp:row.datos.disp}:{})});localStorage.setItem('ing_shadow',JSON.stringify(sh))}catch(e){}}
+ if(COLA.length>5000)COLA=COLA.slice(-5000);guardaCola();clearTimeout(tCola);tCola=setTimeout(enviar,2500)}
+let ENV=false,tRet=null,FALLOS=0;
+async function enviar(salida){if(!nube()||!COLA.length||(ENV&&!salida))return;ENV=true;const lote=COLA.slice(0,salida?40:200);
+ try{let tok=NUBE.key;try{const se=SB&&(await SB.auth.getSession()).data.session;if(se)tok=se.access_token}catch(e){}
+  const r=await fetch(NUBE.url+'/rest/v1/rpc/registrar_eventos',{method:'POST',keepalive:!!salida,headers:{apikey:NUBE.key,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({filas:lote.map(x=>Object.assign({},x,{user_id:x.user_id||(YO?YO.id:null)}))})});
+  if(r.ok){const ids=new Set(lote.map(x=>x.cid));COLA=COLA.filter(x=>!ids.has(x.cid));FALLOS=0;guardaCola();ENV=false;if(COLA.length&&!salida)setTimeout(enviar,300);return}
+  FALLOS++;if(r.status===401||r.status===403){COLA=COLA.map(x=>x.user_id&&!YO?Object.assign({},x,{user_id:null}):x)}}catch(e){FALLOS++}
+ ENV=false;clearTimeout(tRet);tRet=setTimeout(enviar,Math.min(120000,5000*2**Math.min(FALLOS,5)))}
+addEventListener('online',()=>enviar());addEventListener('pagehide',()=>enviar(true));
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{const on=document.querySelector('.scr.on');if(on&&on.id==='ses'&&S){const tras=!!(S.ult&&!S.ult.ok&&Date.now()-S.ult.t<20000);track('sale_app',{modo:S.modo,tras_error:tras,curso:S.ult?S.ult.c:null,tema:S.ult?S.ult.tm:null,respondidas:S.res.length})}}catch(e){}cierraTeo();enviar(true)}else track('vuelve_app',{})});
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const scr=(document.querySelector('.scr.on')||{}).id,pg=(document.querySelector('.pg.on')||{}).id;
+ track('click',{boton:b.id||null,texto:(b.innerText||b.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,60),pantalla:scr==='app'?pg:scr})},true);
+async function guardaPerfil(){if(!SB||!YO)return;try{await SB.from('perfiles').upsert({user_id:YO.id,email:YO.email,nombre:st.nombre||null,nombres:st.nombres||null,apellidos:st.apellidos||null,nacimiento:st.nac||null,departamento:st.dep||null,consentimiento_padres:menor14()?!!st.padres:null,correo_confirmado:YO.email_confirmed_at||null,visitante:VID,sexo:st.sexo||null,perfil:st.perf||null,carrera:st.car!=null&&CAR[st.car]?CAR[st.car].n:null,area:st.car!=null&&CAR[st.car]?CAR[st.car].a:null,horas_semana:st.hrs||null,examen:st.exam||null,resultado:st.resultado||null,utm:UTM,actualizado:new Date().toISOString()})}catch(e){}}
+const nube=()=>!!(NUBE.url&&NUBE.key);
+var FECHAS={};let EXIV=0,INGPRE=null;
+function areaEx(){const c=st.car!=null&&CAR[st.car];return c?(c.n==='Medicina Humana'?'MED':(c.a||'*')):'*'}
+function fechaEx(){const f=st.exam&&(FECHAS[st.exam+'|'+areaEx()]||FECHAS[st.exam+'|*']||FECHAS[st.exam]);if(!f)return null;const [a,m,d]=f.split('-').map(Number);return new Date(a,m-1,d)}
+function diasAlEx(){const f=fechaEx();if(!f)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((f-t)/864e5)}
+function cargarSB(){return new Promise((ok,no)=>{if(window.supabase)return ok();const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+async function iniNube(){if(!nube())return null;await cargarSB();SB=window.supabase.createClient(NUBE.url,NUBE.key);
+ SB.auth.onAuthStateChange((ev,se)=>{if(ev==='PASSWORD_RECOVERY'){accModo('nueva')}});
+ try{const r=await SB.from('fechas_examen').select('examen,area,fecha');(r.data||[]).forEach(x=>{if(x.fecha)FECHAS[x.examen+'|'+(x.area||'*')]=x.fecha})}catch(e){}
+ const {data}=await SB.auth.getSession();YO=data.session?data.session.user:null;if(YO)datosMeta();return YO}
+function datosMeta(){if(!YO)return;const md=YO.user_metadata||{};if(md.nombres&&!st.nombres){st.nombres=md.nombres;st.apellidos=md.apellidos;st.nombre=md.nombre;save()}if(YO.email_confirmed_at&&!st.conf){st.conf=YO.email_confirmed_at;save();track('correo_confirmado',{min_desde_registro:YO.created_at?Math.round((new Date(YO.email_confirmed_at)-new Date(YO.created_at))/6e4):null});guardaPerfil()}}
+function subir(){if(!SB||!YO)return;clearTimeout(tSub);tSub=setTimeout(async()=>{try{await SB.from('progreso').upsert({user_id:YO.id,datos:st,actualizado:new Date().toISOString()})}catch(e){}},1500)}
+async function bajar(){if(!SB||!YO)return;try{const {data}=await SB.from('progreso').select('datos').eq('user_id',YO.id).maybeSingle();
+ if(data&&data.datos&&(data.datos.ts||0)>(st.ts||0)){st=Object.assign(st,data.datos);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}else subir()}catch(e){}}
+let ACM='entrar';
+const ERRS={'Email rate limit exceeded':'Pediste muchos correos. Espera unos minutos.','Invalid login credentials':'Correo o contraseña incorrectos. Si recién creaste tu cuenta, primero confirma tu correo.','User already registered':'Ese correo ya tiene cuenta. Entra con tu contraseña.','Email not confirmed':'Confirma tu correo: te enviamos un link.'};
+const msgE=e=>ERRS[e&&e.message]||(e&&/password/i.test(e.message)?'La contraseña debe tener al menos 6 caracteres.':'No se pudo. Revisa tu internet e intenta otra vez.');
+function accModo(m){ACM=m;const T={entrar:['Entra a tu cuenta','tu avance te espera','Entrar','¿Primera vez? Crea tu cuenta'],crear:['Crea tu cuenta','','Crear mi cuenta','Ya tengo cuenta'],olvido:['¿Olvidaste tu contraseña?','te mandamos un link a tu correo','Enviar link','Volver'],nueva:['Nueva contraseña','','Guardar contraseña','']}[m];
+ screen('acc');$('#acct').textContent=T[0];$('#accsub').textContent=T[1];$('#accgo').textContent=T[2];$('#accsw').textContent=T[3];$('#accsw').hidden=!T[3];
+ $('#acl0').hidden=m!=='crear';$('#acsug').hidden=true;$('#accleg').hidden=m!=='crear';$('#acl1').hidden=m==='nueva';$('#acl2').hidden=m==='olvido';$('#accsub').hidden=!T[1];$('#accfg').hidden=m!=='entrar';
+ $('#acp').autocomplete=m==='entrar'?'current-password':'new-password';$('#accmsg').textContent='';$('#accmsg').className='accm'}
+$('#accsw').onclick=()=>accModo(ACM==='entrar'?'crear':'entrar');$('#accfg').onclick=()=>accModo('olvido');
+const DOM_OK=['gmail.com','hotmail.com','outlook.com','yahoo.com','yahoo.es','icloud.com','live.com','outlook.es','hotmail.es'];
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function sugCorreo(em){const [u,dm]=em.toLowerCase().split('@');if(!u||!dm||DOM_OK.includes(dm))return null;let best=null,bd=3;DOM_OK.forEach(x=>{const k=lev(dm,x);if(k<bd){bd=k;best=x}});return best?u+'@'+best:null}
+const capi=t=>t.replace(/\s+/g,' ').trim().toLowerCase().replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+$('#acm').addEventListener('blur',()=>{if(ACM!=='crear')return;const sg=sugCorreo($('#acm').value.trim());const el=$('#acsug');el.hidden=!sg;if(sg){el.innerHTML=`¿Quisiste decir <b>${esc(sg)}</b>? <button type="button" id="acsugok">Sí, cambiar</button>`;$('#acsugok').onclick=()=>{$('#acm').value=sg;el.hidden=true;track('correo_corregido',{})}}});
+let ACV_EM='',tRe=0;
+function verAcv(em){ACV_EM=em;$('#acvm').textContent=em;$('#acvmsg').textContent='';screen('acv');track('correo_enviado',{tipo:'confirmar'})}
+$('#acvre').onclick=async()=>{const m=$('#acvmsg');m.className='accm';if(Date.now()-tRe<60000){m.textContent='Espera un minuto antes de pedir otro.';return}tRe=Date.now();try{const r=await SB.auth.resend({type:'signup',email:ACV_EM,options:{emailRedirectTo:location.origin+location.pathname}});if(r.error)throw r.error;m.className='accm ok';m.textContent='Listo, te lo enviamos otra vez.';track('correo_reenviado',{})}catch(e){m.textContent=msgE(e)}};
+$('#acvch').onclick=()=>{track('correo_cambia',{});accModo('crear');$('#acm').value='';$('#acm').focus()};
+$('#acvok').onclick=()=>{accModo('entrar');$('#acm').value=ACV_EM;$('#accmsg').className='accm ok';$('#accmsg').textContent='Escribe tu contraseña para entrar.'};
+$('#accgo').onclick=async()=>{const m=$('#accmsg'),b=$('#accgo'),em=$('#acm').value.trim().toLowerCase(),pw=$('#acp').value,nom=capi($('#acn').value),ape=capi($('#aca').value);m.className='accm';
+ if(ACM==='crear'&&nom.length<2){m.textContent='Escribe tus nombres.';$('#acn').focus();return}
+ if(ACM==='crear'&&ape.length<2){m.textContent='Escribe tus apellidos.';$('#aca').focus();return}
+ if(ACM!=='nueva'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){m.textContent='Escribe bien tu correo.';return}
+ if(ACM!=='olvido'&&pw.length<6){m.textContent='La contraseña debe tener al menos 6 caracteres.';return}
+ b.disabled=true;const t0=b.textContent;b.textContent='Un momento…';
+ try{let r;
+  if(ACM==='entrar'){r=await SB.auth.signInWithPassword({email:em,password:pw})}
+  else if(ACM==='crear'){r=await SB.auth.signUp({email:em,password:pw,options:{data:{nombres:nom,apellidos:ape,nombre:nom+' '+ape,visitante:VID},emailRedirectTo:location.origin+location.pathname}});st.nombres=nom;st.apellidos=ape;st.nombre=nom+' '+ape;save();
+   if(!r.error){track('cuenta_creada',{confirmado:!!r.data.session})}
+   if(!r.error&&r.data.user&&Array.isArray(r.data.user.identities)&&!r.data.user.identities.length){throw {message:'User already registered'}}
+   if(!r.error&&!r.data.session){b.disabled=false;b.textContent=t0;verAcv(em);return}}
+  else if(ACM==='olvido'){r=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+   if(!r.error){m.className='accm ok';m.textContent='Te enviamos un link. Revisa tu correo (y la carpeta de spam).';b.disabled=false;b.textContent=t0;return}}
+  else if(ACM==='nueva'){if(pw.length<6){throw {message:'password'}}r=await SB.auth.updateUser({password:pw})}
+  if(r.error)throw r.error;
+  YO=(r.data&&(r.data.user||(r.data.session&&r.data.session.user)))||YO;if(ACM!=='crear')track(ACM==='entrar'?'login':'clave_nueva',{});await bajar();datosMeta();guardaPerfil();b.disabled=false;b.textContent=t0;$('#acp').value='';seguir()}
+ catch(e){m.textContent=msgE(e);b.disabled=false;b.textContent=t0}};
+document.addEventListener('click',e=>{const b=e.target.closest('.pwe');if(!b)return;const i=document.getElementById(b.dataset.for);const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Ocultar':'Ver';b.setAttribute('aria-label',v?'Ocultar contraseña':'Ver contraseña')});
+async function salir(){track('logout',{});try{ENV=false;await enviar()}catch(e){}try{await SB.auth.signOut()}catch(e){}try{localStorage.removeItem(K)}catch(e){}location.reload()}
+const CAR=D.carreras.slice().sort((a,b)=>a.n.localeCompare(b.n,'es'));
+const car=()=>CAR[st.car], area=()=>AREAS[car().a];
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+// Estadística por curso/tema
+function acc(c,t){let ok=0,n=0;for(const [id,h] of Object.entries(st.hist)){if(h.c===c&&(!t||h.t===t)){ok+=h.ok;n+=h.n}}return n?{p:ok/n,n}:null}
+function nivel(c){const a=acc(c);const d=st.niv&&st.niv[c];if(a&&a.n>=4)return a.p>=.75?'f':a.p>=.45?'m':'c';return d||'n'}
+const NIVT={f:['Fuerte','f'],m:['En camino','m'],c:['Desde cero','c'],n:['Sin medir','n']};
+const cero=c=>{const n=nivel(c);if(n==='c')return true;if(n==='f')return false;return st.perf==='cole'||st.perf==='egre'};
+function estimado(){const A=area().c;let s=0;for(const [c,n] of Object.entries(A)){const a=acc(c);const p=a?a.p:(st.niv&&st.niv[c]==='f'?.7:st.niv&&st.niv[c]==='m'?.45:.2);s+=n*(p*20-(1-p)*.6*1.125)}return Math.max(0,s)}
+function anota(q,ok){const h=st.hist[q.i]||(st.hist[q.i]={c:q.c,t:q.t,ok:0,n:0,last:0});h.n++;h.ok+=ok?1:0;h.last=ok?1:0;h.ts=Date.now();
+ const k=todayKey();st.dias[k]=(st.dias[k]||0)+1;if(ok){st.racha++;st.xp+=10}else st.racha=0;save()}
+
+// selección adaptativa: prioriza temas débiles, no vistas, y falladas
+const P=c=>B.q.filter(q=>q.c===c);
+function selec(c,n,t){let pool=P(c).filter(q=>!t||q.t===t);
+ const peso=q=>{const h=st.hist[q.i];let w=1;if(!h)w+=1.5;else if(h.last===0)w+=2.5;else w-=.6;const a=acc(q.c,q.t);if(a)w+=(1-a.p)*1.5;return w*Math.random()};
+ pool=pool.map(q=>[peso(q),q]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ let out=pool.slice(0,n);
+ if(c==='Aritmética'&&out.length<n){while(out.length<n){const g=gemela(t||pick(LEC).t);if(!g)break;out.push(g)}}
+ return out.filter(Boolean)}
+
+// NAVEGACIÓN
+const EXS=[['2027-03','Marzo 2027'],['2027-11','Noviembre 2027'],['2028-03','Marzo 2028'],['2028-11','Noviembre 2028']];
+const exTxt=k=>{if(!k)return '—';const [a,m]=k.split('-');return (m==='03'?'Marzo ':'Noviembre ')+a};
+function pintaEx(){const otro=st.exam&&!EXS.some(x=>x[0]===st.exam);
+ $('#exs').innerHTML=EXS.map(([k,t])=>`<button class="chip one ${st.exam===k?'sel':''}" data-k="${k}"><b style="font-size:22px">${t}</b></button>`).join('')+`<button class="chip one ${otro?'sel':''}" data-k="otro"><b style="font-size:22px">Otra fecha</b><small>Eliges el mes y el año</small></button>`;
+ const ya=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);$('#exa').innerHTML=[0,1,2,3,4].map(i=>`<option>${ya+i}</option>`).join('');$('#exo').hidden=!otro;if(otro){const [a,m]=st.exam.split('-');$('#exa').value=a;$('#exm').value=m}
+ $('#exok').disabled=!st.exam;
+ $$('#exs .chip').forEach(b=>b.onclick=()=>{$$('#exs .chip').forEach(x=>x.classList.toggle('sel',x===b));if(b.dataset.k==='otro'){$('#exo').hidden=false;st.exam=$('#exa').value+'-'+$('#exm').value}else{$('#exo').hidden=true;st.exam=b.dataset.k}save();track('elige_examen',{examen:st.exam});$('#exok').disabled=false})}
+$('#exm').onchange=$('#exa').onchange=()=>{st.exam=$('#exa').value+'-'+$('#exm').value;save()};
+let LEE=null;
+function cierraTeo(){if(!LEE)return;const seg=Math.round((Date.now()-LEE.t0)/1000);const t=LEE;LEE=null;if(seg>=2)track('teoria_fin',{curso:t.curso,tema:t.tema,parte:t.parte,seg:Math.min(seg,3600)})}
+function screen(id){if(id==='o2'||id==='o4')cargaBanco();cierraTeo();if(id==='oex')pintaEx();if(id==='osb')pintaSb();if(id!=='app')track('pantalla',{p:id});$('#sh').className='sheet';$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#app').classList.toggle('on',id==='app');window.scrollTo(0,0)}
+$$('[data-ic]').forEach(e=>e.innerHTML=I(e.dataset.ic));
+function perfil(){const c=car(),pf=(PERF.find(x=>x[0]===st.perf)||[,'—'])[1];
+ const row=(ic,t,v,id,bt)=>`<div class="pfr"><span class="pfi">${I(ic)}</span><span class="pft"><small>${t}</small><b>${v}</b></span>${id?`<button class="pfx" id="${id}">${bt}</button>`:''}</div>`;
+ $('#pfc').innerHTML=`<div class="card pfk">
+ ${row('perfil','Tu nombre',esc(st.nombre||'—'),'','')}
+ ${row('pin','Sobre ti',[st.nac?'Naciste en '+st.nac:'',st.dep||''].filter(Boolean).join(' · ')||'—','pfsb','Cambiar')}
+ ${row('teo','Universidad','San Marcos','','')}
+ ${row('meta','Carrera',esc(c.n),'pfcar','Cambiar')}
+ ${row('hoy','Tiempo de estudio',(st.hrs||0)+' horas a la semana','pfhrs','Cambiar')}
+ ${row('brujula','Cómo llegas al examen',esc(pf),'pfper','Cambiar')}
+ ${row('simu','Tu examen',exTxt(st.exam),'pfex','Cambiar')}
+ </div>
+ <div class="card pfk" style="margin-top:14px">
+ <button class="pfl" data-p="prog">${I('xp')}<span>Ver mi avance por curso</span><span class="tgo">›</span></button>
+ <button class="pfl" id="pfdx">${I('simu')}<span>Repetir el diagnóstico</span><span class="tgo">›</span></button>
+ </div>
+ <h2 class="st h2">Mi cuenta</h2>
+ ${YO?`<div class="card pfk">${row('perfil','Correo',esc(YO.email||''),'','')}
+ <div class="pfr" style="display:block"><button class="pfl" id="pfpw" style="padding:4px 0">${I('ojo')}<span>Cambiar contraseña</span><span class="tgo">›</span></button>
+ <div id="pfpwf" hidden><span class="pwb"><input class="pfin" type="password" id="pfn1" placeholder="Nueva contraseña (mínimo 6)" autocomplete="new-password"><button type="button" class="pwe" data-for="pfn1" aria-label="Ver contraseña">Ver</button></span><p class="mut" id="pfpwm" style="margin:8px 0;font-size:14px"></p><button class="btn" id="pfpwok">Guardar contraseña</button></div></div>
+ </div>
+ <p class="mut" style="font-size:13px;text-align:center;margin-top:10px">Tu avance se guarda en tu cuenta: entra desde cualquier celular o laptop.</p>`
+ :`<div class="card"><p style="margin:0;font-size:15px;line-height:1.5">Tu avance se guarda en este equipo.<br><span class="mut">Muy pronto podrás entrar con tu correo y contraseña desde cualquier celular o laptop.</span></p></div>`}
+ <button class="btn pfout" id="pfout">Cerrar sesión</button><p class="mut" id="pfoutm" style="text-align:center;font-size:14px;margin:8px 0 0"></p>
+ <button class="lnk pfrs" id="pfrs">Borrar todo y empezar de cero</button>`;
+ $$('#pfc [data-p]').forEach(b=>b.onclick=()=>page(b.dataset.p));
+ $('#pfsb').onclick=()=>screen('osb');$('#pfcar').onclick=()=>screen('o2');$('#pfhrs').onclick=()=>screen('o3');$('#pfper').onclick=()=>screen('o5');$('#pfex').onclick=()=>screen('oex');
+ $('#pfdx').onclick=()=>screen('dx');
+ $('#pfout').onclick=()=>{if(YO)salir();else $('#pfoutm').textContent='Tu avance se guarda en este equipo. Cerrar sesión se activa cuando entres con tu cuenta.'};
+ if(YO){$('#pfpw').onclick=()=>{$('#pfpwf').hidden=!$('#pfpwf').hidden};
+  $('#pfpwok').onclick=async()=>{const a=$('#pfn1').value,m=$('#pfpwm');if(a.length<6){m.textContent='Mínimo 6 caracteres.';return}
+   const r=await SB.auth.updateUser({password:a});m.textContent=r.error?msgE(r.error):'Listo, contraseña cambiada.';if(!r.error){$('#pfn1').value=''}}}
+ const r=$('#pfrs');r.onclick=()=>{if(!r.dataset.ok){r.dataset.ok=1;r.textContent='¿Seguro? Se borra todo tu avance. Toca otra vez para confirmar';return}
+  if(SB&&YO){SB.from('progreso').delete().eq('user_id',YO.id).then(()=>{try{localStorage.removeItem(K)}catch(e){}location.reload()});return}try{localStorage.removeItem(K)}catch(e){}location.reload()}}
+function page(p){if(!BOK){$('#carga').hidden=false;cargaBanco().then(()=>{$('#carga').hidden=true;page(p)});return}cierraTeo();track('pantalla',{p});screen('app');$$('.pg').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));const NP={curso:'cursos',teoc:'teo',lib:'teo',prog:'hoy',hor:'hoy'};$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===(NP[p]||p)));
+ $('#tr').textContent=st.racha;$('#tx').textContent=st.xp;if(p==='hoy'&&!page._en){woff=0;dsel=(new Date().getDay()+6)%7}({hoy,cursos,simu,prog,teo,hor:horario,perfil}[p]||(()=>{}))();window.scrollTo(0,0)}
+$$('[data-p]').forEach(b=>b.onclick=()=>page(b.dataset.p));
+$$('[data-go]').forEach(b=>b.onclick=()=>screen(b.dataset.go));
+
+// ONBOARDING
+const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function pintaCar(f){$('#cars').innerHTML=CAR.map((c,i)=>({c,i})).filter(x=>!f||nrm(x.c.n).includes(nrm(f))).map(({c,i})=>`<button class="car ${st.car===i?'sel':''}" data-i="${i}">${esc(c.n)}<small>${fmt(c.m27)} pts</small></button>`).join('');
+ $$('.car').forEach(b=>b.onclick=()=>{st.car=+b.dataset.i;save();track('elige_carrera',{carrera:CAR[st.car].n});pintaCar($('#buscar').value);$('#o2ok').disabled=false})}
+pintaCar('');$('#buscar').oninput=e=>pintaCar(e.target.value);$('#o2ok').disabled=st.car==null;$('#o2ok').onclick=()=>{if(!st.perf)st.perf='egre';if(!st.hrs)st.hrs=10;save();screen('o4');meta()};
+$('#perf').innerHTML=PERF.map(([k,t,s])=>`<button class="chip one ${st.perf===k?'sel':''}" data-k="${k}"><b style="font-size:22px">${t}</b><small>${s}</small></button>`).join('');
+$$('#perf .chip').forEach(b=>b.onclick=()=>{st.perf=b.dataset.k;save();track('elige_perfil',{perfil:st.perf});$$('#perf .chip').forEach(x=>x.classList.toggle('sel',x===b));$('#o5ok').disabled=false});
+const DEPS=['Lima','Callao','Amazonas','Áncash','Apurímac','Arequipa','Ayacucho','Cajamarca','Cusco','Huancavelica','Huánuco','Ica','Junín','La Libertad','Lambayeque','Loreto','Madre de Dios','Moquegua','Pasco','Piura','Puno','San Martín','Tacna','Tumbes','Ucayali','Vivo fuera del Perú'];
+(()=>{const y=new Date().getFullYear();$('#sbn').innerHTML+=Array.from({length:y-10-1960+1},(_,i)=>y-10-i).map(a=>`<option value="${a}">${a}</option>`).join('');$('#sbd').innerHTML+=DEPS.map(d=>`<option>${d}</option>`).join('')})();
+const menor14=()=>st.nac&&(new Date().getFullYear()-st.nac)<14;
+function sbChk(){$('#sbpl').hidden=!menor14();$('#sbok').disabled=!(st.nac&&st.dep&&st.sexo&&(!menor14()||st.padres))}
+function pintaSb(){$('#sbn').value=st.nac||'';$('#sbd').value=st.dep||'';$('#sbp').checked=!!st.padres;$$('#sexo .sx').forEach(b=>b.classList.toggle('sel',st.sexo===b.dataset.k));sbChk()}
+$('#sbn').onchange=e=>{st.nac=+e.target.value||null;save();track('elige_nacimiento',{nacimiento:st.nac,edad:st.nac?new Date().getFullYear()-st.nac:null});sbChk()};
+$('#sbd').onchange=e=>{st.dep=e.target.value||null;save();track('elige_departamento',{departamento:st.dep});sbChk()};
+$('#sbp').onchange=e=>{st.padres=e.target.checked;save();track('consentimiento_padres',{ok:st.padres});sbChk()};
+$$('#sexo .sx').forEach(b=>{b.onclick=()=>{st.sexo=b.dataset.k;save();track('elige_sexo',{sexo:st.sexo});$$('#sexo .sx').forEach(x=>x.classList.toggle('sel',x===b));sbChk()}});
+$('#sbok').onclick=()=>{guardaPerfil();if(st.niv&&st.car!=null&&st.perf)page('perfil');else screen('o5')};
+$('#exok').onclick=()=>{track('elige_examen',{examen:st.exam});guardaPerfil();if(st.car==null)screen('o1');else page('perfil')};
+$('#rapall').onclick=()=>rapidez();
+$('#o5ok').disabled=!st.perf;$('#o5ok').onclick=()=>screen(st.car==null?'oex':'o3');
+const H=[[10,'Lo justo'],[15,'Constante'],[20,'En serio'],[25,'Modo academia'],[30,'Modo ingresante'],[35,'Sin excusas']];
+$('#chips').innerHTML=H.map(([h,t])=>`<button class="chip ${st.hrs===h?'sel':''}" data-h="${h}"><b>${h} h</b><small>${t}</small></button>`).join('');
+$$('#chips .chip').forEach(b=>b.onclick=()=>{st.hrs=+b.dataset.h;save();$$('#chips .chip').forEach(x=>x.classList.toggle('sel',x===b));$('#o3ok').disabled=false});
+$('#o3ok').disabled=!st.hrs;$('#o3ok').onclick=()=>{screen('o4');meta()};
+function meta(){const c=car();$('#mc').textContent=c.n;$('#m26').textContent=c.m26?fmt(c.m26)+' pts':'—';$('#mv').textContent=`${c.v} de ${c.p.toLocaleString('es-PE')}`;
+ const g=$('#garc');g.style.transition='none';g.style.strokeDashoffset=270;requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transition='';g.style.strokeDashoffset=270*(1-c.m27/2000)}));
+ let t0=null;const step=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/1100);$('#gn').textContent=fmt(Math.round(c.m27*p));if(p<1)requestAnimationFrame(step);else $('#gn').textContent=fmt(c.m27)};requestAnimationFrame(step)}
+$('#o4ok').onclick=()=>{st.niv=st.niv||{};save();track('onboarding_completo',{});guardaPerfil();page('hoy')};
+$('#dxskip').onclick=()=>{st.niv={};save();page('hoy')};
+$('#dxgo').onclick=()=>{const A=area().c;const qs=[];
+ const orden=Object.entries(A).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ for(const c of orden){const k=A[c]>=10?2:1;qs.push(...selec(c,k))}
+ ses({modo:'dx',qs:qs.slice(0,20),tit:'Diagnóstico'})};
+$('#dxok').onclick=()=>page('hoy');
+
+// HOY
+const DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],DL=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const horBase=()=>{const per=Math.round((st.hrs||10)/6*2)/2;return Array.from({length:7},(_,i)=>({h:i<6?per:3,c:[]}))};
+const hor=()=>st.hor||horBase();
+function plan(){const A=area().c;const W={f:.6,m:1,c:1.5,n:1};const H=hor();
+ const d=H.map((x,i)=>({b:[],h:x.h,sim:i===6&&!x.c.length&&x.h>0,fijo:x.c.length>0}));
+ H.forEach((x,i)=>{if(x.c.length&&x.h>0){const per=x.h/x.c.length;x.c.forEach(k=>d[i].b.push({k,h:Math.max(.5,Math.round(per*2)/2)}))}});
+ const lib=d.filter(x=>!x.fijo&&!x.sim&&x.h>0);const tot=lib.reduce((s,x)=>s+x.h,0);
+ if(tot>0){let tw=0;const cur=Object.entries(A).map(([k,v])=>{const w=v*W[nivel(k)];tw+=w;return {k,w}});
+  cur.forEach(x=>x.h=Math.max(.5,Math.round(tot*x.w/tw*2)/2));cur.sort((a,b)=>b.w-a.w);
+  const bl=[];cur.forEach(x=>{let h=x.h;while(h>0){const t=Math.min(h,h>=3?1.5:h);bl.push({k:x.k,h:t});h-=t}});
+  lib.forEach(x=>x.u=0);bl.forEach(b=>{const m=lib.reduce((m,x)=>x.u/x.h<m.u/m.h?x:m,lib[0]);m.b.push(b);m.u+=b.h})}
+ return d}
+let dsel=Math.max(0,(new Date().getDay()+6)%7),woff=0;
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const lunes=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+woff*7);return d};
+function examPaso(){if(!st.exam||st.resultado)return false;const d=diasAlEx();if(d!==null)return d<=-2;const [a,m]=st.exam.split('-').map(Number);return new Date()>new Date(a,m,15)}
+function pintaExi(){const h=$('#hexi');if(!h)return;const d=diasAlEx();h.hidden=!(d===0||d===1);if(h.hidden)return;
+ let n=0,ok=0;Object.values(st.hist).forEach(x=>{n+=x.n;ok+=x.ok});const err=n-ok,dias=Object.keys(st.dias).length,hrs=Math.round((st.mins||0)/60);
+ const nb=(st.nombre||'').split(' ')[0];
+ h.innerHTML=`<b class="st" style="font-size:28px">${d===1?'Mañana es tu examen':'Hoy es tu examen'}</b>
+ <p style="margin:6px 0 0;font-size:16px">${nb?esc(nb)+', r':'R'}ecuerda: es solo un examen. Eres tú contra un papel.</p>
+ <div class="xn"><div><b>${dias}</b><span>días estudiando</span></div><div><b>${hrs>0?hrs+' h':n}</b><span>${hrs>0?'de estudio':'preguntas'}</span></div><div><b>${err}</b><span>errores de los que te levantaste</span></div></div>
+ <p style="margin:0;font-size:16px;font-weight:700">Demuestra de lo que eres capaz. ¡Éxitos!</p>`;
+ if(!EXIV){EXIV=1;track('ve_exitos',{dias_al_examen:d})}}
+function pintaIng(){const h=$('#hing');if(!h)return;h.hidden=!examPaso();if(h.hidden)return;
+ h.innerHTML=`<b class="st" style="font-size:26px">¿Ingresaste?</b><p class="mut" style="margin:4px 0 12px;font-size:15px">Cuéntanos cómo te fue en tu examen de ${exTxt(st.exam).toLowerCase()}. Nos ayuda a prepararnos mejor para seguir ayudándote.</p>
+ <div class="ingb"><button data-r="si">Sí, ingresé</button><button data-r="no">No esta vez</button></div><div id="ingp" hidden><input class="pfin" id="ingpts" inputmode="decimal" placeholder="Tu puntaje oficial (opcional)"><button class="btn" id="ingok" style="margin-top:10px">Enviar</button></div>`;
+ let r=null;$$('#hing .ingb button').forEach(b=>b.onclick=()=>{r=b.dataset.r;$$('#hing .ingb button').forEach(x=>x.classList.toggle('sel',x===b));$('#ingp').hidden=false});
+ if(INGPRE){const b=$(`#hing .ingb button[data-r="${INGPRE}"]`);INGPRE=null;if(b)b.click()}
+ $('#ingok').onclick=()=>{const pts=parseFloat(($('#ingpts').value||'').replace(',','.'))||null;st.resultado={ingreso:r==='si',puntaje:pts,examen:st.exam,ts:Date.now()};save();track('resultado_examen',st.resultado);guardaPerfil();if(SB&&YO){SB.from('resultados').upsert({user_id:YO.id,examen:st.exam,ingreso:r==='si',puntaje:pts,carrera:car().n,fuente:'app',respondido:new Date().toISOString()}).then(()=>{},()=>{})}
+  h.innerHTML=r==='si'?'<b class="st" style="font-size:26px">¡Felicitaciones, cachimbo!</b><p class="mut" style="margin:4px 0 0">Gracias por contarnos.</p>':'<b class="st" style="font-size:26px">Gracias por contarnos</b><p class="mut" style="margin:4px 0 0">Si vas por la siguiente, actualiza tu fecha de examen en Mi perfil y seguimos.</p>'}}
+function hoy(){pintaExi();pintaIng();const he=$('#hev');if(he){const E=evento();he.innerHTML=`<span class="hdxi">${I('simu')}</span><span><b>${E.esHoy&&!E.hecho?'¡Hoy es día de evento!':E.hecho?'Ya diste el evento de esta semana':E.mes?'Este domingo: examen simulado':'Este domingo: '+esc(E.tit)}</b><small>${E.hecho?E.hecho.ok+'/'+E.hecho.n+' bien':E.esHoy?esc(E.tit):E.fecha+' · '+(E.dias===1?'falta 1 día':'faltan '+E.dias+' días')}</small></span><span class="tgo">›</span>`;he.onclick=()=>page('simu')}const hx=$('#hdx');if(hx){hx.hidden=!!st.dx;hx.onclick=()=>screen('dx')}const P=plan();const d=P[dsel];const L0=lunes();const fe=i=>{const x=new Date(L0);x.setDate(x.getDate()+i);return x};
+ const t0=new Date();t0.setHours(0,0,0,0);const fs=fe(dsel);const dif=Math.round((fs-t0)/864e5);
+ $('#hdia').textContent=`${DL[dsel]} ${fs.getDate()} de ${MES[fs.getMonth()]}`+(d.h?` · ${fmt(d.h)} ${d.h==1?"hora":"horas"}`:'');
+ $('#htit').textContent=dif===0?'Hoy te toca':dif===1?'Mañana te toca':dif===-1?'Ayer te tocó':dif<0?`El ${DL[dsel].toLowerCase()} te tocó`:`El ${DL[dsel].toLowerCase()} te toca`;
+ const a=fe(0),z=fe(6);$('#cmes').textContent=a.getMonth()===z.getMonth()?`${a.getDate()} al ${z.getDate()} de ${MES[z.getMonth()]}`:`${a.getDate()} de ${MES[a.getMonth()]} al ${z.getDate()} de ${MES[z.getMonth()]}`;
+ $('#cprev').onclick=()=>{woff--;hoy()};$('#cnext').onclick=()=>{woff++;hoy()};
+ const hecho=st.dias[todayKey()]||0;
+ $('#hblk').innerHTML=!d.h?`<div class="blk first"><span class="t">${I('luna')}</span><span><b>Día de descanso</b><small>Descansar también es parte del plan</small></span></div>`:d.sim?`<button class="blk first" id="hsim"><span class="t">${fmt(d.h)}h</span><span><b>${I('simu')} Simulacro completo</b><small>Como el día del examen</small></span><span class="ck">›</span></button>`:d.b.map((b,i)=>`<button class="blk ${i===0?'first':''}" data-c="${esc(b.k)}"><span class="t">${fmt(b.h)}h</span><span><b>${ICO[b.k]||''} ${esc(b.k)}</b><small>${NIVT[nivel(b.k)][0]} · ${Math.round(b.h*12)} preguntas aprox.</small></span><span class="ck">›</span></button>`).join('');
+ $$('#hblk [data-c]').forEach(b=>b.onclick=()=>practica(b.dataset.c));const hs=$('#hsim');if(hs)hs.onclick=()=>simular(false);
+ $('#sem').innerHTML=DIAS.map((x,i)=>{const f=fe(i);const es=+f===+t0;return `<button class="d ${i===dsel?'on':''} ${es?'hoy':''} ${P[i].sim||!P[i].h?'dom':''}" data-d="${i}"><b>${es?'Hoy':x}</b><i>${f.getDate()}</i><small>${P[i].sim?'Simulacro':P[i].h?fmt(P[i].h)+' h':'Descanso'}</small></button>`}).join('');
+ $$('.d').forEach(b=>b.onclick=()=>{dsel=+b.dataset.d;hoy()});
+ const sem=P.reduce((s,x)=>s+x.h,0);
+ $('#hsem').textContent=`${fmt(sem)} h a la semana · hoy llevas ${hecho} preguntas`;
+ const e=estimado(),m=car().m27,fal=Math.max(0,Math.ceil((m-e)/21));$('#hhoy').textContent=Math.round(e)+' pts';$('#hmt').textContent=Math.round(m)+' pts';$('#hbar').style.width=Math.min(100,e/m*100)+'%';
+ $('#hfrase').innerHTML=fal?`<div class="hnum">${fal}</div><div class="hlbl">preguntas bien te faltan<br>para <b>${esc(car().n)}</b></div>`:`<div class="hnum">¡Ya!</div><div class="hlbl">Te alcanza para <b>${esc(car().n)}</b>.<br>Ahora a no bajar.</div>`;
+ $('#hnote').textContent=fal?'Cada pregunta bien suma 20 puntos. Mientras más practicas, más se llena la barra.':'Sigue practicando para asegurar tu vacante.';
+ const err=Object.entries(st.hist).filter(([i,h])=>h.last===0);
+ $('#herr').innerHTML=err.length?`<b>${err.length} preguntas que fallaste</b><p class="mut" style="margin:2px 0 10px;font-size:15px">Volver a ellas es lo que más sube tu puntaje.</p><button class="btn" id="herrb">Repasar ahora</button>`:`<b>Nada pendiente</b><p class="mut" style="margin:2px 0 0;font-size:15px">Cuando falles una pregunta, aparecerá aquí para repasarla.</p>`;
+ const eb=$('#herrb');if(eb)eb.onclick=()=>{const ids=new Set(err.map(x=>x[0]));const qs=B.q.filter(q=>ids.has(q.i)).slice(0,10);ses({modo:'prac',qs,tit:'Repaso de errores'})}}
+
+// HORARIO
+let habre=-1;
+function horario(){const H=hor();const cs=Object.entries(area().c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ $('#hrows').innerHTML=H.map((d,i)=>`<div class="hr ${d.h?'':'off'}"><div class="t2"><b>${DL[i]}</b><div class="stp"><button data-i="${i}" data-s="-1" aria-label="Menos horas">−</button><span>${d.h?fmt(d.h)+' h':'Descanso'}</span><button data-i="${i}" data-s="1" aria-label="Más horas">+</button></div></div>${d.h?`<button class="qc" data-q="${i}">${d.c.length?d.c.map(c=>(ICO[c]||'')+' '+esc(c)).join(' · '):i===6?I('simu')+' Simulacro':I('auto')+' Automático: lo que más necesitas'} · <u>${habre===i?'listo':'elegir'}</u></button>${habre===i?`<div class="chs"><button class="${d.c.length?'':'sel'}" data-i="${i}" data-c="">${i===6?I('simu')+' Simulacro':I('auto')+' Automático'}</button>${cs.map(c=>`<button class="${d.c.includes(c)?'sel':''}" data-i="${i}" data-c="${esc(c)}">${ICO[c]||''} ${esc(c)}</button>`).join('')}</div>`:''}`:''}</div>`).join('');
+ $('#htot').textContent=`${fmt(H.reduce((s,d)=>s+d.h,0))} horas a la semana`;
+ const cp=()=>hor().map(d=>({h:d.h,c:[...d.c]}));const set=H2=>{st.hor=H2;save();horario()};
+ $$('#hrows .stp button').forEach(b=>b.onclick=()=>{const H2=cp();const d=H2[+b.dataset.i];d.h=Math.max(0,Math.min(8,d.h+(+b.dataset.s)*.5));set(H2)});
+ $$('#hrows .qc').forEach(b=>b.onclick=()=>{habre=habre===+b.dataset.q?-1:+b.dataset.q;horario()});
+ $$('#hrows .chs button').forEach(b=>b.onclick=()=>{const H2=cp();const d=H2[+b.dataset.i];const c=b.dataset.c;d.c=!c?[]:d.c.includes(c)?d.c.filter(x=>x!==c):[...d.c,c];set(H2)});
+ $('#hauto').onclick=()=>{st.hor=null;habre=-1;save();horario()}}
+
+// LIBROS (teoría completa)
+let LIB={};
+function blq(b){const t=b.tipo;
+ if(t==='p'){const x=String(b.texto||'');if(x.length<280)return `<p>${md(x)}</p>`;const pr=x.replace(/\b([ad])\. C\./g,'$1.\u00a0C.');const o=pr.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);const g=[];for(let k=0;k<o.length;k+=2)g.push(o.slice(k,k+2).join(' '));return g.map(z=>`<p>${md(z)}</p>`).join('')}
+ if(t==='def')return `<div class="bdef"><b>${md(b.termino)}:</b> ${md(b.texto)}</div>`;
+ if(t==='formula')return `<div class="bfor">$${esc(b.latex)}$${b.texto?`<small>${md(b.texto)}</small>`:''}</div>`;
+ if(t==='lista')return `<ul class="blst">${(b.items||[]).map(i=>`<li>${md(i)}</li>`).join('')}</ul>`;
+ if(t==='tabla')return `<table class="btab"><tr>${(b.columnas||[]).map(c=>`<th>${md(c)}</th>`).join('')}</tr>${(b.filas||[]).map(f=>`<tr>${f.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+ if(t==='fig')return /^\s*<svg[\s>]/.test(b.svg||'')&&!/<script|on\w+=/i.test(b.svg)?`<div class="bfig">${b.svg}${b.pie?`<small>${md(b.pie)}</small>`:''}</div>`:'';
+ if(t==='ejemplo')return `<div class="bej"><b class="t">${I('prac')} Ejemplo resuelto</b>${md(b.enunciado)}<ol>${(b.pasos||[]).map(p=>`<li>${md(p[0])}${p[1]?`<small>¿De dónde sale? ${md(p[1])}</small>`:''}</li>`).join('')}</ol><b>Respuesta:</b> ${md(b.respuesta)}</div>`;
+ if(t==='ojo')return `<div class="bojo">${I('ojo')} <b>Ojo:</b> ${md(b.texto)}</div>`;
+ if(t==='examen')return `<div class="bexa">${I('meta')} <b>Para el examen de San Marcos:</b> ${md(b.texto)}</div>`;
+ return ''}
+function subHTML(x){return x.bloques.map(blq).map(h=>h.startsWith('<table')?`<div class="tw">${h}</div>`:h).join('')}
+const lk=(c,T,i)=>c+'|L|'+T.tema+'|'+i;
+function lmin(x){return Math.max(1,Math.round(JSON.stringify(x).replace(/<svg[\s\S]*?<\/svg>/g,'').split(/\s+/).length/180))}
+function libro(c,T){page('lib');$('#libback').textContent='← Temas';$('#libback').onclick=()=>teoc(c);
+ const L=TL(c).find(l=>l.t===T.tema);const n=T.subtemas.length;const hechos=T.subtemas.filter((x,i)=>st.teo[lk(c,T,i)]).length;
+ const sig=T.subtemas.findIndex((x,i)=>!st.teo[lk(c,T,i)]);
+ const pos=sig<0?-1:sig;
+ $('#libc').innerHTML=`<div class="tg" style="color:var(--lb);font-weight:700;font-size:14px">${ICO[c]||''} ${esc(c)}</div><h1 class="lt">${esc(T.tema)}</h1><p class="li">${md(T.intro||'')}</p>
+ ${T.subtemas.map((x,i)=>{const ok=st.teo[lk(c,T,i)];const aq=i===pos;return `<button class="lcard ${ok?'ok':''} ${aq?'aqui':''}" data-i="${i}"><span class="n">${ok?'✓':i+1}</span><span class="tx">${aq?`<em>${I('flecha')} ${hechos?'Continúa aquí':'Empieza aquí'}</em>`:''}${esc(x.titulo)}<small>${lmin(x)} min de lectura</small></span><span>›</span></button>`}).join('')}
+ <button class="lcard ${pos<0?'aqui':''}" data-i="${n}"><span class="n">${I('pin')}</span><span class="tx">${pos<0?'<em>'+I('flecha')+' Ya leíste todo. Repasa aquí</em>':''}Resumen del tema<small>Lo más importante en una pantalla</small></span><span>›</span></button>
+ <button class="btn w" id="libprac" style="margin-top:18px">${I('prac')} Practicar preguntas de este tema</button>`;
+ window.scrollTo(0,0);
+ $$('#libc .lcard').forEach(b=>b.onclick=()=>libsub(c,T,+b.dataset.i));
+ $('#libprac').onclick=()=>ses({modo:'prac',qs:selec(c,10,T.tema),tit:T.tema})}
+function resHTML(T){return `<div class="sub"><h3>${I('pin')} Resumen</h3><ul class="blst">${(T.resumen||[]).map(r=>`<li>${md(r)}</li>`).join('')}</ul>${(T.formulas_clave||[]).length?`<h3 style="margin-top:28px">${I('formula')} Fórmulas clave</h3>${T.formulas_clave.map(f=>`<div class="bfor">$${esc(f.latex)}$<small>${md(f.texto)}</small></div>`).join('')}`:''}</div>`}
+function libsub(c,T,i){page('lib');track('teoria_lee',{curso:c,tema:T.tema,parte:i+1});LEE={curso:c,tema:T.tema,parte:i+1,t0:Date.now()};const n=T.subtemas.length;$('#libback').textContent='← '+T.tema;$('#libback').onclick=()=>libro(c,T);
+ const fin=i>=n;const x=T.subtemas[i];
+ $('#libc').innerHTML=`<div class="lbar"><div class="dots">${Array.from({length:n+1},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><b>${fin?'Resumen':(i+1)+' de '+n}</b></div>
+ ${fin?resHTML(T):`<div class="sub"><h3>${esc(x.titulo)}</h3>${subHTML(x)}</div>`}
+ <div class="lnav">${i>0?`<button class="btn w" id="lprev">← Anterior</button>`:''}${fin?`<button class="btn" id="lnext">${I('prac')} Practicar este tema</button>`:`<button class="btn" id="lnext">${i===n-1?'Ver resumen →':'Siguiente →'}</button>`}</div>`;
+ tex($('#libc'));window.scrollTo(0,0);
+ if(!fin){st.teo[lk(c,T,i)]=1;save()}
+ const p=$('#lprev');if(p)p.onclick=()=>libsub(c,T,i-1);
+ $('#lnext').onclick=()=>fin?ses({modo:'prac',qs:selec(c,10,T.tema),tit:T.tema}):libsub(c,T,i+1)}
+
+// TEORÍA
+let TEO=[];const TL=c=>TEO.filter(l=>l.c===c);
+function teo(){const cs=Object.entries(area().c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(c=>TL(c).length||LIB[c]);
+ $('#tg').innerHTML=cs.map(c=>{const L=TL(c);const n=L.filter(l=>st.teo[c+'|'+l.t]).length;return `<button class="cc" data-c="${esc(c)}"><span style="font-size:24px">${ICO[c]||''}</span><b>${esc(c)}</b><small><b style="font-size:15px">${LIB[c]?LIB[c].temas.length:L.length}</b> temas${LIB[c]?' · completa':''}</small><small>${n?`Ya leíste ${n}`:'Empieza cuando quieras'}</small><span class="pb"><i style="width:${Math.round(n/L.length*100)}%"></i></span></button>`}).join('');
+ $$('#tg .cc').forEach(b=>b.onclick=()=>teoc(b.dataset.c))}
+function teoc(c){page('teoc');track('teoria_curso',{curso:c});$('#ttit').innerHTML=(ICO[c]||'')+' '+esc(c);const L=TL(c);
+ if(LIB[c]){const TT=LIB[c].temas;const hecho=t=>t.subtemas.every((x,k)=>st.teo[c+'|L|'+t.tema+'|'+k]);const leidas=t=>t.subtemas.filter((x,k)=>st.teo[c+'|L|'+t.tema+'|'+k]).length;
+ const sig=TT.findIndex(t=>!hecho(t));const algo=TT.some(t=>leidas(t)>0);
+ $('#ttl').innerHTML=TT.map((t,i)=>{const ok=hecho(t),aq=i===sig,h=leidas(t);return `<button class="tm tmn ${ok?'ok':''} ${aq?'aqui':''}" data-i="${i}"><span class="tnum">${ok?I('ok'):i+1}</span><span>${aq?`<em>${I('flecha')} ${algo?'Sigue aquí':'Empieza aquí'}</em>`:''}<small class="tlab">Tema ${i+1}</small><b>${esc(t.tema)}</b><small>${h&&!ok?h+' de '+t.subtemas.length+' partes leídas':t.subtemas.length+' partes'}</small></span><span class="tgo">›</span></button>`}).join('');$$('#ttl .tm').forEach(b=>b.onclick=()=>libro(c,TT[+b.dataset.i]));return}
+ $('#ttl').innerHTML=L.map((l,i)=>`<button class="tm" data-i="${i}"><span><b>${esc(l.t)}</b><small>${l.ideas.length} ideas · luego 3 preguntas</small></span><span style="font-size:22px">${st.teo[c+'|'+l.t]?I('ok'):'›'}</span></button>`).join('');
+ $$('#ttl .tm').forEach(b=>b.onclick=()=>leer(c,L[+b.dataset.i]))}
+function leer(c,l){const pre=[...l.ideas.map(x=>({k:'idea',x})),...(l.trampa?[{k:'idea',x:'**Trampa del examen:** '+l.trampa}]:[]),...(l.resumen&&l.resumen.length?[{k:'idea',x:'**En resumen**\n'+l.resumen.map(r=>'• '+r).join('\n')}]:[])];
+ ses({modo:'teo',lec:l,c,pre,qs:selec(c,3,l.t),tit:l.t})}
+
+// CURSOS
+function cursos(){const A=area().c;$('#cinfo').textContent=`Área ${car().a} · ${area().n}. Ordenados por cuántas preguntas trae tu examen.`;
+ $('#cg').innerHTML=Object.entries(A).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{const a=acc(c);const nv=NIVT[nivel(c)];return `<button class="cc ${c==='Aritmética'?'star':''}" data-c="${esc(c)}"><span style="font-size:24px">${ICO[c]||''}</span><b>${esc(c)}</b><small><b style="font-size:15px">${P(c).length}</b> para practicar</small><small>Vale ${n} en tu examen · ${n*20} pts</small><em class="tag ${nv[1]}">${nv[0]}</em><span class="pb"><i style="width:${a?Math.round(a.p*100):0}%"></i></span></button>`}).join('');
+ $$('#cg .cc').forEach(b=>b.onclick=()=>curso(b.dataset.c))}
+let ccur=null;
+function curso(c){ccur=c;page('curso');$('#crap').onclick=()=>rapidez(c);track('curso_abre',{curso:c});const n=area().c[c];const a=acc(c);
+ $('#cnote').textContent=`Vale ${n} preguntas en tu examen`;$('#ctit').innerHTML=(ICO[c]||'')+' '+esc(c);
+ const cd=$('#cdesc');cd.hidden=!a;if(a)cd.textContent=`${Math.round(a.p*100)}% bien hasta ahora`;
+ const pool=P(c);
+ const temas=[...new Set(pool.map(q=>q.t).filter(Boolean))].sort((x,y)=>pool.filter(q=>q.t===y).length-pool.filter(q=>q.t===x).length);
+ $('#ctl').innerHTML=temas.map(t=>{const at=acc(c,t);return `<button class="tm" data-t="${esc(t)}"><span><b>${esc(t)}</b><small>${pool.filter(q=>q.t===t).length} preguntas</small></span>${at?(()=>{const v=Math.round(at.p*100);return `<span class="tpc ${v>=70?'b':v>=40?'m':'r'}">${v}%</span>`})():'<span class="tgo">›</span>'}</button>`}).join('');
+ $$('#ctl .tm').forEach(b=>b.onclick=()=>ses({modo:'prac',qs:selec(c,8,b.dataset.t),tit:b.dataset.t}));
+ $('#cmix').onclick=()=>practica(c);const ct=$('#cteo');ct.hidden=!TL(c).length;ct.onclick=()=>teoc(c);
+ $('#clec').innerHTML=c==='Aritmética'?`<h2 class="st h2">Lecciones</h2><div class="nodes">${LEC.map((l,i)=>{const dn=st.lec[l.t];return `<button class="node ${dn!=null?'done':''}" data-i="${i}"><span class="c" data-p="${dn!=null?'⭐ '+dn+'/5':(cero('Aritmética')?'desde cero':'directo')}">${esc(l.e)}</span><span><b>${esc(l.t)}</b><small>Aprende, mira cómo se hace y practica</small></span></button>`}).join('')}</div>`:'';
+ $$('#clec .node').forEach(b=>b.onclick=()=>leccion(+b.dataset.i))}
+function practica(c){ses({modo:'prac',qs:selec(c,10),tit:c})}
+function leccion(i){const l=LEC[i];const ej=gemela(l.t);const z=cero('Aritmética');
+ const qs=[gemela(l.t),...selec('Aritmética',2,l.t).filter(q=>!q.gem).slice(0,2),gemela(l.t),gemela(l.t)].filter(Boolean).slice(0,5);
+ ses({modo:'lec',lec:l,pre:[...(z?l.ideas.map(x=>({k:'idea',x})):[]),{k:'ej',q:ej,n:0}],qs,tit:l.t})}
+
+// SIMULACRO
+function simu(){evCard();const A=area().c,tot=Object.values(A).reduce((a,b)=>a+b,0);$('#sdesc').textContent=`${tot} preguntas reales con la misma cantidad por curso que el examen de tu área. 3 horas.`;
+ $('#shist').innerHTML=st.sims.length?st.sims.slice().reverse().map(s=>`<div class="card" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:10px"><span><b>${esc(s.tipo)}</b><br><small class="mut">${esc(s.f)}</small></span><span style="text-align:right"><b style="font:26px Anton">${pts(s.p)}</b><br><small class="mut">${s.ok}/${s.n} bien</small></span></div>`).join(''):`<p class="mut">Todavía no das ninguno. El primero te dice cuánto sacarías hoy de verdad.</p>`}
+$('#sgo').onclick=()=>simular(false);$('#sgo2').onclick=()=>simular(true);
+const MESN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function domingo(d=new Date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+((7-x.getDay())%7));return x}
+const fk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function evento(){const D=domingo(),n=new Date(D);n.setDate(n.getDate()+7);const mes=n.getMonth()!==D.getMonth();
+ const ref=new Date(2026,11,20),w=Math.round((D-ref)/(7*864e5)),b=((w%3)+3)%3,a=b*4+1,z=b*4+4;
+ const hoy=new Date(),esHoy=fk(hoy)===fk(D),dias=Math.round((D-new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()))/864e5);
+ return {D,key:fk(D),mes,a,z,esHoy,dias,tit:mes?'Examen simulado de admisión':`Simulacro · Temas ${a} al ${z}`,
+  sub:mes?`El evento del mes: examen completo como el de San Marcos, 3 horas.`:`Los temas ${a} al ${z} de la ruta de cada curso. Unas 40 preguntas en 1 hora.`,
+  fecha:`Domingo ${D.getDate()} de ${MESN[D.getMonth()]}`,hecho:(st.ev||{})[fk(D)]}}
+function evCard(){const E=evento();const r=E.hecho;
+ const est=r?`<div class="evr"><b>${r.ok}/${r.n}</b> bien · ${pts(r.p)} puntos</div><p class="evn">El próximo evento se abre el domingo siguiente.</p>`
+  :E.esHoy?`<button class="btn" id="evgo">Empezar ahora</button>`
+  :`<div class="evw">Se abre el domingo · ${E.dias===1?'falta 1 día':'faltan '+E.dias+' días'}</div>`;
+ $('#evc').innerHTML=`<div class="evk">${I('simu')} ${E.mes?'Evento del mes':'Evento del domingo'}</div><h2 class="st">${esc(E.tit)}</h2><p class="evd">${E.fecha}</p><p class="evs">${E.sub}</p>${est}`;
+ $('#evc').classList.toggle('mes',E.mes);const g=$('#evgo');if(g)g.onclick=()=>E.mes?simular(false,E):simEv(E)}
+function simEv(E){const A=area().c,tot=Object.values(A).reduce((a,b)=>a+b,0);let qs=[];
+ for(const [c,n] of Object.entries(A)){const TT=LIB[c]?LIB[c].temas.slice(E.a-1,E.z).map(t=>t.tema):[];if(!TT.length)continue;
+  const k=Math.max(1,Math.round(n*40/tot));const pool=shuf(P(c).filter(q=>TT.includes(q.t)));qs.push(...pool.slice(0,k))}
+ if(!qs.length){simular(true,E);return}
+ ses({modo:'sim',qs:shuf(qs),tit:E.tit,seg:60*60,ev:E.key})}
+function simular(exp,E){track('simulacro_inicio',{expres:!!exp,evento:E?E.tit:null});const A=area().c;let qs=[];for(const [c,n] of Object.entries(A)){const k=exp?Math.max(1,Math.round(n*30/90)):n;let s=[...shuf(P(c).filter(q=>!q.g)),...shuf(P(c).filter(q=>q.g))].slice(0,k);s=shuf(s);while(s.length<k&&c==='Aritmética')s.push(gemela(pick(LEC).t));qs.push(...s)}
+ if(exp)qs=qs.slice(0,30);ses({modo:'sim',qs,tit:E?E.tit:exp?'Simulacro express':'Simulacro completo',seg:exp?45*60:180*60,ev:E?E.key:null})}
+
+// PROGRESO
+function prog(){const e=estimado();$('#k1').textContent=pts(e);let ok=0,n=0;Object.values(st.hist).forEach(h=>{ok+=h.ok;n+=h.n});$('#k2').textContent=n;$('#k3').textContent=n?Math.round(ok/n*100)+'%':'—';
+ $('#pc').innerHTML=Object.entries(area().c).sort((a,b)=>b[1]-a[1]).map(([c])=>{const a=acc(c);return `<div class="cb"><span>${esc(c)}</span><span class="t"><i style="width:${a?Math.round(a.p*100):0}%"></i></span><em>${a?Math.round(a.p*100)+'%':'—'}</em></div>`}).join('')}
+
+
+// MOTOR DE SESIÓN
+let S=null;
+function ses(o){if(!o.qs.length&&!o.pre){return}S=Object.assign({i:0,ok:0,pts:0,res:[],resp:{},again:[],t00:Date.now()},o);track('estudio_inicio',{modo:o.modo,tit:o.tit,curso:o.c||null});S.items=[...(o.pre||[]),...o.qs.map(q=>({k:'q',q}))];
+ if(o.modo==='sim'){S.t0=Date.now();clearInterval(S.tm);S.tm=setInterval(reloj,1000)}screen('ses');paso()}
+function reloj(){if(!S||S.modo!=='sim')return;const r=Math.max(0,S.seg-(Date.now()-S.t0)/1000|0);$('#sh2').textContent=''+Math.floor(r/3600)+':'+String(Math.floor(r%3600/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');if(r===0)finSim()}
+$('#sx').onclick=()=>{if(S){const tras=!!(S.ult&&!S.ult.ok&&Date.now()-S.ult.t<20000);track('sale_sesion',{modo:S.modo,tras_error:tras,curso:S.ult?S.ult.c:null,tema:S.ult?S.ult.tm:null,respondidas:S.res.length,de:S.items.length,min:Math.round((Date.now()-S.t00)/6e4)})}clearInterval(S&&S.tm);clearInterval(S&&S.rt);if(S.modo==='dx')screen('dx');else if(S.modo==='teo')teoc(S.c);else page(S.modo==='sim'?'simu':S.modo==='lec'?'curso':S.modo==='rap'?'cursos':'hoy')};
+function lectura(q){const tx=q.x&&B.tx[q.x];return tx?`<details class="lect" ${S.modo!=='sim'?'open':''}><summary>${I('hoja')} Lee el texto</summary>${md(tx)}</details>`:''}
+function figH(q){return q.f&&q.f.length?`<div class="fig">${q.f.join('')}</div>`:''}
+function opsH(q,sel){return `<div class="ops">${Object.entries(q.o).map(([k,v])=>`<button class="op ${sel===k?'sel':''}" data-l="${k}"><span class="l"><span><big>${k}</big><small>${PAL[k]||''}</small></span></span><span>${q.fo&&q.fo[k]?`<span class="fo">${q.fo[k]}</span>`:md(v)}</span></button>`).join('')}${S.modo==='dx'?`<button class="op ${sel==='-'?'sel':''}" data-l="-"><span class="l"><span><big>?</big><small>No sé</small></span></span><span>No sé todavía</span></button>`:''}</div>`}
+function paso(){const it=S.items[S.i];const b=$('#sbody'),btn=$('#sbtn');btn.disabled=false;btn.onclick=null;
+ $('#sp').style.width=(S.i/S.items.length*100)+'%';if(S.modo!=='sim')$('#sh2').innerHTML=I('racha')+' '+st.racha;
+ if(it.k==='idea'){const n=S.items.filter(x=>x.k==='idea').indexOf(it);b.innerHTML=`<div class="up"><div class="kind">${I('idea')} Idea ${n+1}</div><p class="idea">${md(it.x)}</p></div>`;btn.textContent='Entendido';btn.onclick=()=>{S.i++;paso()}}
+ else if(it.k==='ej'){const q=it.q;const z=cero('Aritmética');b.innerHTML=`<div class="up"><div class="kind">${I('mira')} Mira cómo se hace${z?'':' · vas directo porque ya tienes base'}</div><p class="qtxt">${md(q.e)}</p><div id="eps"></div></div>`;
+  const pinta=()=>{$('#eps').innerHTML=q.s.slice(0,it.n).map((s,j)=>stepH(s,j,z,j===it.n-1)).join('');tex(b);bindDs(b)};pinta();
+  btn.textContent='Primer paso';btn.onclick=()=>{if(it.n<q.s.length){it.n++;pinta();btn.textContent=it.n<q.s.length?'¿Y luego?':'¡Ya entendí!'}else{S.i++;paso()}}}
+ else{const q=it.q;const lbl=S.modo==='dx'?I('brujula')+' Diagnóstico · '+esc(q.c):S.modo==='sim'?`Pregunta ${S.i+1} de ${S.items.length} · ${esc(q.c)}`:(q.gem||q.g)?I('prac')+' Práctica · '+esc(q.t):I('meta')+' Salió en San Marcos '+esc(q.p||'')+' · '+esc(q.c);
+  let sel=S.resp[S.i]||null;
+  b.innerHTML=`<div class="up">${S.modo==='rap'?'<div class="rapt"><span class="rtr"><i id="rapb"></i></span><b id="raps"></b></div>':''}<div class="kind ${q.gem||q.g||S.modo==='sim'?'':'real'}">${lbl}</div>${lectura(q)}<p class="qtxt">${md(q.e)}</p>${figH(q)}${opsH(q,sel)}${S.modo==='sim'?`<div class="grid" id="sg"></div>`:''}</div>`;
+  if(S.modo==='sim'){S.dw=S.dw||{};if(S.qp!=null&&S.qt0)S.dw[S.qp]=(S.dw[S.qp]||0)+(Date.now()-S.qt0)/1000;S.qp=S.i}
+  S.qt0=Date.now();
+  $$('.op').forEach(o=>o.onclick=()=>{sel=o.dataset.l;$$('.op').forEach(x=>x.classList.toggle('sel',x===o));btn.disabled=false;if(S.modo==='sim'){if(S.resp[S.i]&&S.resp[S.i]!==sel){S.cam=S.cam||{};S.cam[S.i]=(S.cam[S.i]||0)+1}S.resp[S.i]=sel;grid()}});
+  if(S.modo==='sim'){grid();btn.textContent=S.i<S.items.length-1?'Siguiente':'Terminar simulacro';btn.onclick=()=>{if(S.i<S.items.length-1){S.i++;paso()}else finSim()}}
+  else{btn.textContent='Comprobar';btn.disabled=true;btn.onclick=()=>check(q,sel);rapReloj(q)}}
+ tex(b)}
+const RAP_SEG=60;
+function rapidez(c){let qs=[];if(c)qs=selec(c,20);else{const A=area().c,tot=Object.values(A).reduce((a,b)=>a+b,0);for(const [k,n] of Object.entries(A))qs.push(...selec(k,Math.max(1,Math.round(n*20/tot))));qs=shuf(qs).slice(0,20)}
+ ses({modo:'rap',qs,tit:c?'Rapidez · '+c:'Modo rapidez',c:c||null})}
+function rapReloj(q){clearInterval(S.rt);if(S.modo!=='rap')return;const t0=Date.now();const bar=$('#rapb'),lab=$('#raps');
+ const tick=()=>{const r=Math.max(0,RAP_SEG-(Date.now()-t0)/1000);if(bar){bar.style.width=(r/RAP_SEG*100)+'%';bar.classList.toggle('poco',r<15)}if(lab)lab.textContent=Math.ceil(r)+' s';if(r<=0){clearInterval(S.rt);check(q,'-')}};tick();S.rt=setInterval(tick,200)}
+function grid(){const g=$('#sg');if(!g)return;g.innerHTML=S.items.map((x,j)=>`<button class="${S.resp[j]?'r':''} ${j===S.i?'cur':''}" data-j="${j}">${j+1}</button>`).join('');g.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;paso()})}
+function confeti(){const c=$('#conf');c.innerHTML=Array.from({length:36},()=>`<i style="left:${rnd(0,100)}%;background:${pick(['#f0c75a','#0e6650','#c8402f','#2f7d3a'])};animation-delay:${rnd(0,250)}ms"></i>`).join('');setTimeout(()=>c.innerHTML='',1500)}
+function check(q,sel){clearInterval(S.rt);const seg=S.qt0?Math.round((Date.now()-S.qt0)/100)/10:null;const ok=sel===q.r;if(seg&&!q.again){st.vel=st.vel||{};const v=st.vel[q.c]||(st.vel[q.c]={s:0,n:0});v.s+=Math.min(seg,300);v.n++}
+ if(S.modo==='dx'){S.res.push({q,ok,blank:sel==='-',seg});track('respuesta',{q:q.i,curso:q.c,tema:q.t,ok,seg,blanco:sel==='-',modo:'dx',pos:S.res.length,vez:((st.hist[q.i]||{}).n||0)+1,hora:new Date().getHours()});if(sel!=='-')anota(q,ok);S.i++;if(S.i<S.items.length)paso();else finDx();return}
+ $$('.op').forEach(o=>{o.disabled=true;if(o.dataset.l===q.r)o.classList.add('ok');else if(o.dataset.l===sel)o.classList.add('bad')});
+ anota(q,ok);if(ok){S.ok++;S.pts+=20;confeti()}else{S.pts-=1.125;if(!S.again.includes(q.i)){S.again.push(q.i);S.items.push({k:'q',q,again:true})}}
+ S.res.push({q,ok,seg});S.ult={ok,t:Date.now(),c:q.c,tm:q.t};track('respuesta',{q:q.i,curso:q.c,tema:q.t,real:!(q.g||q.gem),ok,seg,agotado:sel==='-',modo:S.modo,repaso:!!q.again,pos:S.res.length,vez:((st.hist[q.i]||{}).n||0)+1,hora:new Date().getHours()});$('#sbtn').disabled=true;
+ const sh=$('#sh');sh.className='sheet on '+(ok?'ok':'bad');
+ $('#sht').textContent=ok?'¡Correcto!':'Era la '+q.r+' · '+(PAL[q.r]||'');$('#shm').textContent=ok?pick(BIEN):pick(MAL);
+ const sol=q.s||[];let n=0;const s=$('#shs'),shb=$('#shb');const z=cero(q.c);
+ const pinta=()=>{s.innerHTML=sol.slice(0,n).map((x,j)=>stepH(x,j,z,j===n-1)).join('');tex(s);bindDs(s)};$('#shc').innerHTML='';s.innerHTML='';
+ if(ok){shb.textContent='Continuar';shb.onclick=sig}
+ else{const c=pick(CITAS);const lec=TEO.find(l=>l.c===q.c&&l.t===q.t);
+  $('#shm').innerHTML=`<small>${esc(pick(MAL))}</small><div class="rc">${I('ok')} ${md(q.o[q.r])}</div>${sel&&q.o[sel]?`<div class="rt">${I('mal')} Tú marcaste: ${md(q.o[sel])}</div>`:''}${sol.length?'<div class="why">¿Por qué?</div>':''}`;tex($('#shm'));
+  const paso1=sol.some(x=>Array.isArray(x))||sol.some(x=>/\$/.test(String(x)));
+  const cierre=()=>{$('#shc').innerHTML=(lec&&lec.trampa?`<div class="rec">${I('idea')} <b>Recuerda:</b> ${md(lec.trampa)}<br><button class="lnk" id="shteo" style="margin-top:6px">Leer la teoría de «${esc(lec.t)}»</button></div>`:'')+`“${esc(c[0])}”<small>${esc(c[1])}</small>`;tex($('#shc'));const bt=$('#shteo');if(bt)bt.onclick=()=>{$('#sh').className='sheet';leer(q.c,lec)};shb.textContent='Continuar';shb.onclick=sig};
+  if(!paso1||sol.length<=1){n=sol.length;pinta();cierre()}
+  else{n=1;pinta();shb.textContent='Siguiente paso';shb.onclick=()=>{if(n<sol.length){n++;pinta();if(n===sol.length)cierre()}}}}}
+function sig(){$('#sh').className='sheet';S.i++;if(S.i<S.items.length)paso();else finPrac()}
+function finPrac(){const nq=S.res.length,first=S.res.filter(r=>!r.q.again).length;const cs={};S.res.forEach(r=>{const c=r.q.c;cs[c]=cs[c]||{ok:0,n:0};cs[c].n++;cs[c].ok+=r.ok?1:0});const segs=S.res.filter(r=>r.seg).map(r=>r.seg),segp=segs.length?Math.round(segs.reduce((a,b)=>a+b,0)/segs.length):null;track('estudio_fin',{modo:S.modo,tit:S.tit,seg_prom:segp,min:Math.round((Date.now()-S.t00)/6e4*10)/10,ok:S.ok,n:nq,cursos:cs});st.mins=(st.mins||0)+Math.min((Date.now()-S.t00)/6e4,240);if(S.modo==='lec')st.lec[S.lec.t]=Math.max(st.lec[S.lec.t]||0,S.ok);if(S.modo==='teo')st.teo[S.c+'|'+S.lec.t]=1;st.xp+=20;save();
+ if(S.modo==='rap'){fin({h:segp<=45?'¡rapidísimo!':segp<=RAP_SEG?'buen ritmo':'a seguir entrenando',x:'+'+(S.ok*10+20)+' XP',t:S.tit,a:S.ok+'/'+nq,p:segp!=null?segp:'—',pl:'seg. por pregunta',r:RAP_SEG,rl:'seg. de límite',ok:()=>S.c?curso(S.c):page('cursos')});return}
+ fin({h:S.ok===nq?'¡sesión perfecta!':S.ok>=nq/2?'¡bien ahí!':'cada error cuenta',x:'+'+(S.ok*10+20)+' XP',t:S.tit,a:S.ok+'/'+nq,p:pts(S.pts),r:''+st.racha,rl:'racha',ok:()=>S.modo==='lec'?curso('Aritmética'):S.modo==='teo'?teoc(S.c):page('hoy')})}
+function finDx(){const A=area().c;st.niv={};const by={};S.res.forEach(r=>{const b=by[r.q.c]||(by[r.q.c]={ok:0,n:0,bl:0});b.n++;b.ok+=r.ok?1:0;b.bl+=r.blank?1:0});
+ for(const c of Object.keys(A)){const b=by[c];st.niv[c]=!b?'n':b.ok===b.n?'f':b.ok>0?'m':'c'}st.dx=estimado();save();track('diagnostico_fin',{puntaje:Math.round(estimado()),min:Math.round((Date.now()-S.t00)/6e4)});
+ const e=estimado(),m=car().m27;$('#dxy').textContent=pts(e);$('#dxm').textContent=fmt(m);
+ $('#dxh').textContent=e>=m?'¡ya tienes nivel de ingreso!':e>=m*.7?'estás cerca, de verdad':'tranqui, para eso estamos';
+ $('#dxf').textContent=e>=m?'Ahora el trabajo es no bajar y asegurar los cursos que más pesan.':`Te faltan unos ${pts(m-e)} puntos. Tu plan empieza por los cursos donde más puedes ganar.`;
+ $('#dxl').innerHTML=Object.entries(A).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{const nv=NIVT[st.niv[c]];return `<div class="lv"><span>${ICO[c]||''} ${esc(c)}</span><em class="tag ${nv[1]}">${nv[0]}</em></div>`}).join('');
+ screen('dxr')}
+function finSim(){clearInterval(S.tm);S.dw=S.dw||{};if(S.qp!=null&&S.qt0)S.dw[S.qp]=(S.dw[S.qp]||0)+(Date.now()-S.qt0)/1000;S.cam=S.cam||{};let ok=0,bad=0,bl=0;const by={};S.items.forEach((it,j)=>{const q=it.q,r=S.resp[j];const b=by[q.c]||(by[q.c]={ok:0,n:0});b.n++;if(!r)bl++;else if(r===q.r){ok++;b.ok++;anota(q,true)}else{bad++;anota(q,false)}});
+ S.items.forEach((it,j)=>{const q=it.q,r=S.resp[j];track('respuesta',{q:q.i,curso:q.c,tema:q.t,real:!(q.g||q.gem),ok:r===q.r,blanco:!r,modo:'sim',evento:S.ev||null,pos:j+1,vez:((st.hist[q.i]||{}).n||0)+(r?0:1),seg:S.dw[j]?Math.round(S.dw[j]*10)/10:0,cambios:S.cam[j]||0,hora:new Date().getHours()})});const p=ok*20-bad*1.125;const f=new Date();st.sims.push({tipo:S.tit,f:f.toLocaleDateString('es-PE'),p,ok,n:S.items.length});if(S.ev){st.ev=st.ev||{};st.ev[S.ev]={p,ok,n:S.items.length}}save();track('simulacro_fin',{tit:S.tit,evento:S.ev||null,puntaje:Math.round(p),ok,bad,n:S.items.length,min:Math.round((Date.now()-S.t00)/6e4),cursos:by});
+ const m=car().m27;$('#frev').hidden=false;$('#frev').innerHTML=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([c,b])=>`<div><span>${esc(c)}</span><b>${b.ok}/${b.n}</b></div>`).join('');
+ fin({h:p>=m?'¡te alcanzaba para ingresar!':'así vas hoy',x:pts(p),t:p>=m?'Nivel de ingreso':`Te faltan ${pts(m-p)} puntos`,a:ok+'/'+S.items.length,p:bad,pl:'errores',r:bl,rl:'en blanco',ok:()=>page('simu'),rev:true})}
+function fin(o){$('#fh').textContent=o.h;$('#fx').textContent=o.x;$('#ft').textContent=o.t;$('#f1').textContent=o.a;$('#f2').textContent=o.p;$('#f2').nextElementSibling.textContent=o.pl||'puntos';$('#f3').textContent=o.r;$('#f3l').textContent=o.rl;
+ if(!o.rev)$('#frev').hidden=true;const c=pick(CITAS);$('#fc').innerHTML=`“${esc(c[0])}”<small style="color:#c2e6da;display:block">${esc(c[1])}</small>`;
+ $('#frv').hidden=!o.rev;$('#frv').onclick=()=>{const qs=S.items.filter((it,j)=>S.resp[j]&&S.resp[j]!==it.q.r).map(it=>it.q);if(qs.length)ses({modo:'prac',qs,tit:'Errores del simulacro'})};
+ $('#fok').onclick=o.ok;if(!o.rev&&S.ok===S.res.length)confeti();screen('fin')}
+
+// CARGA DEL BANCO
+const cargar=u=>fetch(u).then(r=>r.ok?r.json():{q:[],tx:{}}).catch(()=>({q:[],tx:{}}));
+let BANCO=null,BOK=false;
+function cargaBanco(){if(BANCO)return BANCO;const t0=Date.now();BANCO=Promise.all([cargar('banco_sm.json'),cargar('banco_gen.json'),cargar('banco_letras.json'),cargar('teoria.json'),cargar('libros.json')]).then(([a,g,l,t,lb])=>{TEO=t.l||[];LIB=lb.libros||{};B={q:[...a.q,...g.q,...l.q],tx:a.tx||{}};if(!B.q.some(q=>q.c==='Aritmética'))B.q.push(...realA);BOK=true;track('banco_listo',{seg:Math.round((Date.now()-t0)/100)/10,preguntas:B.q.length})});return BANCO}
+const onbListo=()=>st.car!=null&&st.perf&&st.hrs&&st.niv;
+if(onbListo())cargaBanco().then(arranque);else arranque();
+async function arranque(){track('app_abre',{ref:document.referrer||null});const h=location.hash.replace('#','');if(nube()){try{await iniNube()}catch(e){}if(SB&&!YO){accModo(h==='crear'?'crear':'entrar');return}await bajar()}if(h==='ingrese'||h==='noingrese'){INGPRE=h==='ingrese'?'si':'no';track('correo_click',{correo:'resultado',r:INGPRE})}
+ if(h==='crear'||h==='entrar'||h==='ingrese'||h==='noingrese'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}seguir()}
+function seguir(){if(st.car!=null&&st.perf&&st.hrs&&st.niv)page('hoy');else if(st.car!=null&&st.perf&&st.hrs)screen('o4'),meta();else if(!st.nac||!st.dep||!st.sexo)screen('osb');else if(!st.perf)screen('o5');else screen('o1')}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ingresante · Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f3ec;--ink:#18201e;--mut:#5d6863;--rule:#dfe2db;--blk:#14181a;--g:#0e6650;--g2:#dcf2ea;--pen:#f0c75a;--pens:#fbefc4;--red:#c8402f;--card:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.st{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0}
+.logo{font-family:Anton,Impact,sans-serif;font-size:18px;color:var(--g);border:3px solid var(--g);border-radius:7px;padding:1px 9px 0;transform:rotate(-2.5deg);display:inline-block}
+button{font:inherit;cursor:pointer}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(245,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.top .w{display:flex;align-items:center;gap:16px;height:64px}
+header.top .t{font-weight:800;color:var(--mut);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+header.top .sp{flex:1}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--rule);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:9px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--g);color:#fff}
+.ghost{border:2px solid var(--rule);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700}
+.demo{background:var(--pen);border-bottom:2px solid var(--blk);text-align:center;padding:8px;font-weight:800;font-size:14px}
+main{padding:26px 0 60px}
+h2.sec{font-size:30px;margin:34px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:#fff;border:2px solid var(--rule);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1.05;color:var(--g)}
+.kpi span{display:block;font-weight:700;font-size:13px;color:var(--mut);margin-top:4px}
+.kpi small{display:block;font-size:12px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:2px solid var(--rule);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.card h3 small{font-weight:600;color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule)}.chk:last-child{border:0}.chk b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;background:#dcf2ea;color:#0e6650}.chk.no b{background:#f8e3e1;color:#c8402f}.chk small{display:block;color:var(--mut);font-size:12.5px}
+.fbar{border-top:1px solid var(--rule);background:#fff}
+.fbar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px}
+.fbar b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.fbar select{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--rule);border-radius:10px;padding:6px 8px;background:#fff;max-width:190px}
+.fbar select.on{border-color:var(--g);background:var(--g2);color:var(--g)}
+.fbar .seg-n{margin-left:auto;font-weight:800;font-size:14px}.fbar .seg-n.poco{color:var(--red)}
+.segh{background:var(--g);color:#fff;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:34px}
+.segh .st{font-size:26px}.segh span{color:#c2e6da;font-weight:700}
+.hab{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hb{background:#fff;border:2px solid var(--rule);border-radius:16px;padding:14px 16px}
+.hb span{display:block;font-weight:700;font-size:13px;color:var(--mut)}
+.hb b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;line-height:1.1;color:var(--g)}
+.hb small{font-size:12.5px;color:var(--mut)}.hb small em{font-style:normal;font-weight:800}
+.up{color:var(--g)!important}.dn{color:var(--red)!important}
+td.hot{background:#f8e3e1;color:var(--red);font-weight:800}td.good{background:#dcf2ea;color:var(--g);font-weight:800}
+.bar.clk{cursor:pointer}.bar.clk:hover .l{color:var(--g);text-decoration:underline}
+tr.clk{cursor:pointer}tr.clk:hover td{background:var(--pens)}
+.modal{position:fixed;inset:0;background:rgba(20,24,26,.55);z-index:50;display:grid;place-items:start center;overflow:auto;padding:30px 14px}
+.mbox{background:var(--paper);border:3px solid var(--blk);border-radius:20px;box-shadow:6px 6px 0 var(--blk);width:min(860px,100%);padding:22px}
+.mbox .x{float:right;border:2px solid var(--blk);background:#fff;border-radius:10px;padding:4px 12px;font-weight:800}
+@media(max-width:1000px){.hab{grid-template-columns:1fr 1fr}}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(110px,44%) 1fr 70px;align-items:center;gap:10px;font-size:14px}
+.bar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:14px;background:#eef0ea;border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--g);border-radius:99px}
+.bar .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.bar.alt .tr i{background:var(--pen)}
+.funnel{display:grid;gap:8px}
+.fs{display:grid;grid-template-columns:220px 1fr 120px;gap:12px;align-items:center}
+.fs .tr{height:30px;background:#eef0ea;border-radius:8px;overflow:hidden}
+.fs .tr i{display:block;height:100%;background:var(--g)}
+.fs .v{font-weight:800}.fs .v small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:8px 8px;border-bottom:2px solid var(--rule);position:sticky;top:0;background:#fff}
+td{padding:8px;border-bottom:1px solid var(--rule)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{max-height:420px;overflow:auto}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+.note{color:var(--mut);font-size:13px;margin:6px 0 0}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;background:var(--g);padding:20px}
+.lbox{background:#fff;border:3px solid var(--blk);border-radius:20px;box-shadow:6px 6px 0 var(--blk);padding:28px;width:min(400px,100%)}
+.lbox h1{font-size:34px;margin:16px 0 18px}
+.lbox label{display:grid;gap:6px;font-weight:700;margin-bottom:12px}
+.lbox input{font:inherit;font-size:16px;min-height:50px;border:2px solid var(--rule);border-radius:12px;padding:0 14px}
+.btn{display:block;width:100%;min-height:52px;border:3px solid var(--blk);border-radius:14px;background:var(--pen);font-weight:800;font-size:17px;box-shadow:4px 4px 0 var(--blk)}
+.msg{color:var(--red);font-weight:600;min-height:20px;margin:6px 0 10px;font-size:14px}
+.lnk{border:0;background:none;color:var(--g);font-weight:700;text-decoration:underline;padding:10px 0 0;display:block;margin:0 auto}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.fs{grid-template-columns:1fr;gap:4px}header.top .t{display:none}}
+</style>
+</head>
+<body>
+
+<section class="login" id="vlogin">
+ <div class="lbox">
+  <span class="logo">INGRESANTE</span>
+  <h1 class="st">Panel interno</h1>
+  <form id="lf" onsubmit="return false">
+   <label>Correo<input type="email" id="le" autocomplete="email"></label>
+   <label>Contraseña<input type="password" id="lp" autocomplete="current-password"></label>
+   <p class="msg" id="lm"></p>
+   <button class="btn" id="lgo" type="submit">Entrar</button>
+  </form>
+  <button class="lnk" id="ldemo">Ver con datos de ejemplo</button>
+ </div>
+</section>
+
+<div id="vpanel" hidden>
+ <div class="demo" id="demo" hidden>DATOS DE EJEMPLO — no son reales, solo para ver cómo se verá el panel</div>
+ <header class="top"><div class="w">
+  <span class="logo">INGRESANTE</span><span class="t">Panel</span><span class="sp"></span>
+  <div class="seg" id="rng"><button data-d="1">Hoy</button><button data-d="7" class="on">7 días</button><button data-d="30">30 días</button><button data-d="0">Todo</button></div>
+  <button class="ghost" id="rel">Actualizar</button>
+ </div>
+ <div class="fbar"><div class="w"><b>Filtrar</b>
+  <select id="f-carrera"><option value="">Todas las carreras</option></select>
+  <select id="f-area"><option value="">Todas las áreas</option></select>
+  <select id="f-sexo"><option value="">Hombres y mujeres</option></select>
+  <select id="f-edad"><option value="">Todas las edades</option></select>
+  <select id="f-perfil"><option value="">Todos los tipos</option></select>
+  <select id="f-examen"><option value="">Todas las fechas</option></select>
+  <select id="f-departamento"><option value="">Todo el Perú</option></select>
+  <button class="ghost" id="fclr" hidden>Quitar filtros</button>
+  <span class="seg-n" id="segn"></span>
+ </div></div></header>
+ <main class="w">
+  <div class="kpis" id="kpis"></div>
+
+  <h2 class="st sec">Embudo</h2>
+  <div class="card"><div class="funnel" id="fun"></div><p class="note">Cada paso cuenta personas distintas (no clicks repetidos).</p></div>
+
+  <h2 class="st sec">Landing</h2>
+  <div class="grid3">
+   <div class="card"><h3>Clicks por botón</h3><div class="bars" id="lbot"></div></div>
+   <div class="card"><h3>De dónde vienen <small>(utm_source / referido)</small></h3><div class="bars" id="lori"></div></div>
+   <div class="card"><h3>Hasta dónde bajan <small>(% de visitantes)</small></h3><div class="bars" id="lscr"></div></div>
+  </div>
+
+  <div class="segh"><span class="st" id="segt">Todos los alumnos</span><span id="segs"></span></div>
+  <p class="note">Desde aquí hacia abajo todo responde a los filtros de arriba. Toca una barra de carrera, sexo, edad o tipo para filtrar por ella.</p>
+
+  <h2 class="st sec">Cómo estudian</h2>
+  <div class="hab" id="hab"></div>
+  <p class="note">Entre paréntesis, el promedio de todos los alumnos para comparar.</p>
+
+  <h2 class="st sec">Curso por curso</h2>
+  <div class="card"><div class="tw" style="max-height:none"><table><thead><tr><th>Curso</th><th class="n">Alumnos</th><th class="n">Preguntas</th><th class="n">Aciertos</th><th class="n">vs todos</th><th class="n">Seg/preg.</th><th class="n">Horas/alumno/sem.</th><th class="n">Teoría min/alumno</th><th class="n">Abandono tras fallar</th></tr></thead><tbody id="ccur"></tbody></table></div>
+   <p class="note"><b>Abandono tras fallar:</b> de cada 100 veces que fallan una pregunta de ese curso, cuántas cierran la sesión o la app en menos de 20 segundos. En rojo, los 3 cursos donde más abandonan; en verde, los 3 de mejor acierto.</p></div>
+
+  <h2 class="st sec">Alumnos</h2>
+  <div class="grid3">
+   <div class="card"><h3>Por tipo de postulante</h3><div class="bars" id="aper"></div></div>
+   <div class="card"><h3>Por sexo</h3><div class="bars" id="asex"></div></div>
+   <div class="card"><h3>Por área</h3><div class="bars" id="aare"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Por fecha de examen</h3><div class="bars" id="aexa"></div></div>
+  <div class="grid3" style="margin-top:16px">
+   <div class="card"><h3>Por edad</h3><div class="bars" id="aeda"></div></div>
+   <div class="card"><h3>Por departamento</h3><div class="bars" id="adep"></div></div>
+   <div class="card"><h3>Correo confirmado</h3><div class="bars" id="acnf"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Por carrera</h3><div class="bars" id="acar"></div></div>
+
+  <h2 class="st sec">Estudio</h2>
+  <div class="grid2">
+   <div class="card"><h3>Horas por semana <small>(promedio por alumno, según tipo)</small></h3><div class="bars" id="eper"></div></div>
+   <div class="card"><h3>Horas por semana <small>(promedio por alumno, según sexo)</small></h3><div class="bars" id="esex"></div></div>
+   <div class="card"><h3>Cursos más practicados <small>(preguntas respondidas)</small></h3><div class="bars" id="emas"></div></div>
+   <div class="card"><h3>Cursos menos practicados</h3><div class="bars" id="emen"></div></div>
+   <div class="card"><h3>Cursos con más aciertos <small>(% bien)</small></h3><div class="bars" id="eacb"></div></div>
+   <div class="card"><h3>Teoría más leída <small>(partes leídas por curso)</small></h3><div class="bars" id="eteo"></div></div>
+  </div>
+
+  <h2 class="st sec">Puntajes</h2>
+  <div class="grid3">
+   <div class="card"><h3>Simulacro promedio por tipo</h3><div class="bars" id="pper"></div></div>
+   <div class="card"><h3>Simulacro promedio por sexo</h3><div class="bars" id="psex"></div></div>
+   <div class="card"><h3>Eventos del domingo <small>(participantes)</small></h3><div class="bars" id="pevt"></div></div>
+  </div>
+
+  <h2 class="st sec">Clicks en la app</h2>
+  <div class="card"><div class="tw"><table><thead><tr><th>Botón</th><th>Pantalla</th><th class="n">Clicks</th><th class="n">Personas</th></tr></thead><tbody id="abot"></tbody></table></div></div>
+
+  <h2 class="st sec">Salud de la medición</h2>
+  <p class="mut" style="margin:-4px 0 12px">Si algo aquí se ve raro, la data del negocio está en riesgo. Revísalo cada semana.</p>
+  <div class="grid3">
+   <div class="card"><h3>Eventos por día</h3><div class="bars" id="sdia"></div></div>
+   <div class="card"><h3>Chequeos</h3><div id="schk"></div></div>
+   <div class="card"><h3>Eventos por tipo</h3><div class="bars" id="stip"></div></div>
+  </div>
+
+  <h2 class="st sec">Lista de alumnos</h2>
+  <p class="note" style="margin:-6px 0 10px">Toca un alumno para ver su ficha curso por curso.</p>
+  <div class="card"><div class="tw"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Edad</th><th>Departamento</th><th>Carrera</th><th>Tipo</th><th>Sexo</th><th>Examen</th><th class="n">Horas</th><th class="n">Último simulacro</th><th>Origen</th><th>Registro</th></tr></thead><tbody id="alst"></tbody></table></div></div>
+ </main>
+</div>
+
+<div class="modal" id="mod" hidden><div class="mbox" id="modc"></div></div>
+<script>
+/* ======= CONFIGURACIÓN: pegar aquí la URL y la clave pública (anon) de Supabase ======= */
+const NUBE={url:'https://cbpxehztbkxqrikaztoz.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNicHhlaHp0Ymt4cXJpa2F6dG96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTQzNjgsImV4cCI6MjExMzM3MDM2OH0.tzYTHy_jHM1Ff42j0NFiN7Y7J-8eWXZn7I6h-tqorKo'};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('es-PE',{maximumFractionDigits:1});
+const PERF={cole:'Está en el cole (5.º)',egre:'Recién salió del cole',repite:'Ya postuló antes',acad:'En academia o ciclo'};
+const SEXO={m:'Hombre',f:'Mujer',x:'Prefiere no decir'};
+let SB=null,DIAS=7,EV=[],PF=[],DEMO=false;
+const FS={};const FK=['carrera','area','sexo','edad','perfil','examen','departamento'];
+const edadG=p=>{if(!p||!p.nacimiento)return null;const e=new Date().getFullYear()-p.nacimiento;return e<15?'Menos de 15':e<=16?'15–16':e<=18?'17–18':e<=21?'19–21':'22 o más'};
+const valF=(p,k)=>k==='edad'?edadG(p):p[k];
+const labF={sexo:k=>SEXO[k]||k,perfil:k=>PERF[k]||k,area:k=>'Área '+k,examen:k=>{const [a,m]=String(k).split('-');return (m==='03'?'Marzo ':m==='11'?'Noviembre ':'')+a}};
+const pasa=p=>FK.every(k=>!FS[k]||String(valF(p,k))===FS[k]);
+function setF(k,v){FS[k]=v||'';pinta()}
+FK.forEach(k=>{const el=document.getElementById('f-'+k);el.onchange=()=>setF(k,el.value)});
+document.getElementById('fclr').onclick=()=>{FK.forEach(k=>FS[k]='');pinta()};
+function pintaFiltros(){FK.forEach(k=>{const el=document.getElementById('f-'+k),first=el.options[0].outerHTML;const vals=[...new Set(PF.map(p=>valF(p,k)).filter(v=>v!=null&&v!==''))].sort((a,b)=>String(a).localeCompare(String(b),'es'));el.innerHTML=first+vals.map(v=>`<option value="${esc(v)}">${esc((labF[k]||(x=>x))(v))}</option>`).join('');el.value=FS[k]||'';el.classList.toggle('on',!!FS[k])});document.getElementById('fclr').hidden=!FK.some(k=>FS[k])}
+
+function cargaSB(){return new Promise((ok,no)=>{if(window.supabase)return ok();const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+async function inicio(){if(!NUBE.url){$('#lm').textContent='Falta conectar Supabase. Mientras tanto puedes ver el panel con datos de ejemplo.';return}
+ await cargaSB();SB=supabase.createClient(NUBE.url,NUBE.key);const {data}=await SB.auth.getSession();if(data.session)abrir()}
+$('#lgo').onclick=async()=>{if(!SB){$('#lm').textContent='Falta conectar Supabase.';return}$('#lm').textContent='';
+ const {error}=await SB.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error){$('#lm').textContent='Correo o contraseña incorrectos.';return}abrir()};
+$('#ldemo').onclick=()=>{DEMO=true;$('#demo').hidden=false;abrir()};
+async function abrir(){$('#vlogin').hidden=true;$('#vpanel').hidden=false;await traer();pinta()}
+document.querySelectorAll('#rng button').forEach(b=>b.onclick=async()=>{document.querySelectorAll('#rng button').forEach(x=>x.classList.toggle('on',x===b));DIAS=+b.dataset.d;await traer();pinta()});
+$('#rel').onclick=async()=>{await traer();pinta()};
+
+async function traer(){if(DEMO){[EV,PF]=demo();EV=EV.filter(e=>!DIAS||new Date(e.ts)>=desde());return}
+ const d=DIAS?desde().toISOString():'1970-01-01';EV=[];
+ for(let i=0;i<60;i++){const {data,error}=await SB.from('eventos_completos').select('ts,recibido,sesion,visitante,user_id,origen,evento,datos').gte('ts',d).order('ts',{ascending:false}).range(i*1000,i*1000+999);if(error||!data||!data.length)break;EV.push(...data);if(data.length<1000)break}
+ const r=await SB.from('perfiles').select('*');PF=r.data||[]}
+function desde(){const x=new Date();if(DIAS===1){x.setHours(0,0,0,0)}else x.setDate(x.getDate()-DIAS);return x}
+
+/* ---------- helpers ---------- */
+const uniq=(arr,k)=>new Set(arr.map(k).filter(Boolean)).size;
+const cuenta=(arr,k)=>{const m={};arr.forEach(x=>{const v=k(x);if(v==null||v==='')return;m[v]=(m[v]||0)+1});return m};
+function bars(id,obj,{n=12,suf='',alt=false,lab=x=>x,asc=false,fk=null}={}){const e=Object.entries(obj).filter(([k,v])=>v!=null&&!isNaN(v));if(!e.length){$(id).innerHTML='<p class="empty">Todavía no hay datos.</p>';return}
+ e.sort((a,b)=>asc?a[1]-b[1]:b[1]-a[1]);const top=e.slice(0,n),mx=Math.max(...top.map(x=>x[1]))||1;
+ $(id).innerHTML=top.map(([k,v])=>`<div class="bar ${alt?'alt':''} ${fk?'clk':''}" ${fk?`data-fk="${fk}" data-fv="${esc(k)}"`:''}><span class="l" title="${esc(lab(k))}">${esc(lab(k))}</span><span class="tr"><i style="width:${Math.max(2,v/mx*100)}%"></i></span><span class="v">${fmt(v)}${suf}</span></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('.bar.clk');if(b){setF(b.dataset.fk,b.dataset.fv);window.scrollTo({top:document.querySelector('.segh').offsetTop-140,behavior:'smooth'})}});
+const prom=(arr,g,v)=>{const s={},c={};arr.forEach(x=>{const k=g(x),y=v(x);if(k==null||y==null)return;s[k]=(s[k]||0)+y;c[k]=(c[k]||0)+1});const o={};for(const k in s)o[k]=s[k]/c[k];return o};
+
+function pinta(){pintaFiltros();const L=EV.filter(e=>e.origen==='landing'),A0=EV.filter(e=>e.origen==='app');
+ const pfU={};PF.forEach(p=>pfU[p.user_id]=p);
+ const activo=FK.some(k=>FS[k]);const PFS=activo?PF.filter(pasa):PF;const US=new Set(PFS.map(p=>p.user_id));
+ const A=activo?A0.filter(e=>e.user_id&&US.has(e.user_id)):A0;
+ const segTxt=FK.filter(k=>FS[k]).map(k=>(labF[k]||(x=>x))(FS[k])).join(' · ')||'Todos los alumnos';
+ $('#segt').textContent=segTxt;$('#segs').textContent=fmt(PFS.length)+' alumnos';$('#segn').textContent=fmt(PFS.length)+' alumnos';$('#segn').classList.toggle('poco',PFS.length<30);
+ if(PFS.length<30&&activo)$('#segs').textContent+=' · pocos datos: tómalo con cuidado';
+ const semanas=Math.max(1,(DIAS||Math.max(1,(Date.now()-Math.min(...EV.map(e=>+new Date(e.ts)),Date.now()))/864e5))/7);
+ /* KPIs */
+ const vis=uniq(L.filter(e=>e.evento==='visita'),e=>e.visitante);
+ const cta=uniq(L.filter(e=>e.evento==='click'&&/^app\//.test(e.datos.destino||'')),e=>e.visitante);
+ const reg=A0.filter(e=>e.evento==='cuenta_creada').length;
+ const act=uniq(A0.filter(e=>e.user_id),e=>e.user_id);
+ const est=A.filter(e=>e.evento==='estudio_fin'||e.evento==='simulacro_fin');const est0=A0.filter(e=>e.evento==='estudio_fin'||e.evento==='simulacro_fin');const hrs=est0.reduce((a,e)=>a+(+e.datos.min||0),0)/60;
+ const sims=A.filter(e=>e.evento==='simulacro_fin'),sims0=A0.filter(e=>e.evento==='simulacro_fin');
+ $('#kpis').innerHTML=[[fmt(vis),'Visitantes en la landing'],[fmt(cta),'Tocaron "Quiero mi cupo"',vis?fmt(cta/vis*100)+' % de los visitantes':''],[fmt(reg),'Cuentas creadas',vis?fmt(reg/vis*100)+' % de los visitantes':''],[fmt(act),'Alumnos activos'],[fmt(hrs),'Horas de estudio'],[fmt(sims0.length),'Simulacros dados']].map(([b,s,m])=>`<div class="kpi"><b>${b}</b><span>${s}</span>${m?`<small>${m}</small>`:''}</div>`).join('');
+ /* Embudo */
+ const appVis=uniq(A0.filter(e=>e.evento==='app_abre'),e=>e.visitante);
+ const onb=uniq(A0.filter(e=>e.evento==='onboarding_completo'),e=>e.user_id||e.visitante);
+ const prac=uniq(A0.filter(e=>e.evento==='estudio_fin'),e=>e.user_id||e.visitante);
+ const sim1=uniq(sims0,e=>e.user_id||e.visitante);
+ const F=[['Visitaron la landing',vis],['Tocaron "Quiero mi cupo"',cta],['Abrieron la app',appVis],['Crearon su cuenta',reg],['Completaron el inicio',onb],['Practicaron al menos 1 vez',prac],['Dieron un simulacro',sim1]],f0=Math.max(1,...F.map(x=>x[1]));
+ $('#fun').innerHTML=F.map(([t,v],i)=>`<div class="fs"><span>${t}</span><span class="tr"><i style="width:${v/f0*100}%"></i></span><span class="v">${fmt(v)}<small>${i&&F[i-1][1]?fmt(v/F[i-1][1]*100)+' % del paso anterior':''}</small></span></div>`).join('');
+ /* Landing */
+ bars('#lbot',cuenta(L.filter(e=>e.evento==='click'),e=>e.datos.texto));
+ bars('#lori',cuenta(L.filter(e=>e.evento==='visita'),e=>(e.datos.utm&&e.datos.utm.utm_source)||(e.datos.ref?new URL(e.datos.ref).hostname.replace('www.',''):'Directo')));
+ const sc=cuenta(L.filter(e=>e.evento==='scroll'),e=>e.datos.pct);const so={};[25,50,75,100].forEach(k=>so['Bajó al '+k+' %']=vis?(sc[k]||0)/vis*100:0);bars('#lscr',vis?so:{},{suf:' %',alt:true,asc:false});
+ /* Alumnos */
+ bars('#aper',cuenta(PFS,p=>p.perfil),{lab:k=>PERF[k]||k,fk:'perfil'});
+ bars('#asex',cuenta(PFS,p=>p.sexo),{lab:k=>SEXO[k]||k,fk:'sexo'});
+ bars('#aare',cuenta(PFS,p=>p.area),{lab:k=>'Área '+k,fk:'area'});
+ bars('#acar',cuenta(PFS,p=>p.carrera),{n:25,fk:'carrera'});
+ bars('#aexa',cuenta(PFS,p=>p.examen),{lab:labF.examen,fk:'examen'});
+ bars('#aeda',cuenta(PFS,edadG),{n:6,fk:'edad'});bars('#adep',cuenta(PFS,p=>p.departamento),{n:10,fk:'departamento'});
+ bars('#acnf',PFS.length?{'Confirmó':PFS.filter(p=>p.correo_confirmado).length/PFS.length*100,'Sin confirmar':PFS.filter(p=>!p.correo_confirmado).length/PFS.length*100}:{},{suf:' %'});
+ /* Hábitos y curso por curso */ habitos(A,A0,PFS,semanas);porCurso(A,A0,PFS,semanas);
+ /* Salud */
+ const dd={};EV.forEach(e=>{const k=(e.ts||'').slice(5,10);dd[k]=(dd[k]||0)+1});bars('#sdia',Object.fromEntries(Object.entries(dd).sort().slice(-14)),{n:14,asc:true});
+ bars('#stip',cuenta(EV,e=>e.evento),{n:14});
+ const appE=A0.filter(e=>e.evento!=='click'&&e.evento!=='pantalla'),sinU=appE.length?appE.filter(e=>!e.user_id).length/appE.length*100:0;
+ const rsp=A0.filter(e=>e.evento==='respuesta'),sinSeg=rsp.length?rsp.filter(e=>e.datos.seg==null).length/rsp.length*100:0;
+ const atras=EV.filter(e=>e.recibido&&e.ts&&(new Date(e.recibido)-new Date(e.ts))>36e5).length;
+ const ultimo=EV.reduce((m,e)=>e.ts>m?e.ts:m,'');const horas=ultimo?(Date.now()-new Date(ultimo))/36e5:null;
+ const simI=A0.filter(e=>e.evento==='simulacro_inicio').length,simF=sims0.length;
+ const chk=(ok,t,v)=>`<div class="chk ${ok?'ok':'no'}"><b>${ok?'✓':'!'}</b><span>${t}<small>${v}</small></span></div>`;
+ $('#schk').innerHTML=[chk(horas!=null&&horas<6,'Último evento recibido',horas==null?'nunca':horas<1?'hace menos de 1 h':'hace '+fmt(horas)+' h'),chk(sinU<15,'Eventos de la app sin alumno',fmt(sinU)+' % (normal antes de crear cuenta)'),chk(sinSeg<5,'Respuestas sin tiempo',fmt(sinSeg)+' %'),chk(true,'Llegaron con más de 1 h de retraso',fmt(atras)+' (sin internet y enviados después)'),chk(!simI||simF<=simI,'Simulacros empezados / terminados',fmt(simI)+' / '+fmt(simF))].join('');
+ /* Estudio */
+ const hU={};est.forEach(e=>{const u=e.user_id;if(!u)return;hU[u]=(hU[u]||0)+(+e.datos.min||0)/60});
+ const hs=Object.entries(hU).map(([u,h])=>({u,h:h/semanas,p:pfU[u]||{}}));
+ bars('#eper',prom(hs,x=>x.p.perfil,x=>x.h),{lab:k=>PERF[k]||k,suf:' h'});
+ bars('#esex',prom(hs,x=>x.p.sexo,x=>x.h),{lab:k=>SEXO[k]||k,suf:' h'});
+ const cn={},co={};A.filter(e=>e.evento==='estudio_fin'||e.evento==='simulacro_fin').forEach(e=>{const cs=e.datos.cursos||{};for(const c in cs){cn[c]=(cn[c]||0)+(+cs[c].n||0);co[c]=(co[c]||0)+(+cs[c].ok||0)}});
+ bars('#emas',cn);bars('#emen',cn,{asc:true,alt:true});const pc={};for(const c in cn)if(cn[c]>=5)pc[c]=co[c]/cn[c]*100;bars('#eacb',pc,{suf:' %'});
+ bars('#eteo',cuenta(A.filter(e=>e.evento==='teoria_lee'),e=>e.datos.curso));
+ /* Puntajes */
+ const sp=sims.map(e=>({p:+e.datos.puntaje,pf:pfU[e.user_id]||{},ev:e.datos.tit}));
+ bars('#pper',prom(sp,x=>x.pf.perfil,x=>x.p),{lab:k=>PERF[k]||k,suf:' pts'});
+ bars('#psex',prom(sp,x=>x.pf.sexo,x=>x.p),{lab:k=>SEXO[k]||k,suf:' pts'});
+ bars('#pevt',cuenta(sims.filter(e=>e.datos.evento),e=>e.datos.evento+' · '+e.datos.tit),{alt:true});
+ /* Clicks app */
+ const ck={};A.filter(e=>e.evento==='click').forEach(e=>{const k=(e.datos.texto||'(sin texto)')+'¦'+(e.datos.pantalla||'');const o=ck[k]||(ck[k]={n:0,u:new Set()});o.n++;o.u.add(e.user_id||e.visitante)});
+ const ckl=Object.entries(ck).sort((a,b)=>b[1].n-a[1].n).slice(0,80);
+ $('#abot').innerHTML=ckl.length?ckl.map(([k,o])=>{const [t,p]=k.split('¦');return `<tr><td>${esc(t)}</td><td>${esc(p)}</td><td class="n">${fmt(o.n)}</td><td class="n">${fmt(o.u.size)}</td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Todavía no hay datos.</td></tr>';
+ /* Lista */
+ const ult={};sims.forEach(e=>{if(e.user_id&&!ult[e.user_id])ult[e.user_id]=e.datos.puntaje});
+const PL=[...PFS].sort((a,b)=>new Date(b.creado)-new Date(a.creado));
+ $('#alst').innerHTML=PL.length?PL.map(p=>`<tr class="clk" data-u="${esc(p.user_id)}"><td>${esc(p.nombre||'—')}</td><td>${esc(p.email||'')}${p.correo_confirmado?' ✓':''}</td><td class="n">${p.nacimiento?new Date().getFullYear()-p.nacimiento:'—'}</td><td>${esc(p.departamento||'')}</td><td>${esc(p.carrera||'')}</td><td>${esc(PERF[p.perfil]||'')}</td><td>${esc(SEXO[p.sexo]||'')}</td><td>${esc(p.examen||'')}</td><td class="n">${fmt(hU[p.user_id]||0)}</td><td class="n">${ult[p.user_id]!=null?fmt(ult[p.user_id]):'—'}</td><td>${esc((p.utm&&p.utm.utm_source)||'')}</td><td>${p.creado?new Date(p.creado).toLocaleDateString('es-PE'):''}</td></tr>`).join(''):'<tr><td colspan="12" class="empty">Todavía no hay alumnos.</td></tr>'}
+
+
+/* ---------- análisis por segmento ---------- */
+function metr(A,nU,semanas){const R=A.filter(e=>e.evento==='respuesta');
+ const err=R.filter(e=>e.datos.ok===false&&!e.datos.blanco&&e.datos.modo!=='sim');
+ const sal=A.filter(e=>(e.evento==='sale_sesion'||e.evento==='sale_app')&&e.datos.tras_error);
+ const dias={};R.forEach(e=>{if(!e.user_id)return;(dias[e.user_id]=dias[e.user_id]||new Set()).add((e.ts||'').slice(0,10))});
+ const segT=R.reduce((a,e)=>a+(+e.datos.seg||0),0)+A.filter(e=>e.evento==='teoria_fin').reduce((a,e)=>a+(+e.datos.seg||0),0);
+ const mal={},again={};const ord=[...R].sort((a,b)=>a.ts<b.ts?-1:1);ord.forEach(e=>{const k=e.user_id+'|'+e.datos.q;if(mal[k]&&e.ts>mal[k])again[k]=1;if(e.datos.ok===false&&!mal[k])mal[k]=e.ts});
+ const si=A.filter(e=>e.evento==='simulacro_inicio').length,sf=A.filter(e=>e.evento==='simulacro_fin');
+ const segs=R.filter(e=>e.datos.seg>0&&e.datos.modo!=='sim');
+ return {n:nU,horas:nU?segT/3600/nU/semanas:null,dias:nU?Object.values(dias).reduce((a,s)=>a+s.size,0)/nU/semanas:null,
+  pers:err.length?100-sal.length/err.length*100:null,vuelve:Object.keys(mal).length?Object.keys(again).length/Object.keys(mal).length*100:null,
+  resis:si?Math.min(100,sf.length/si*100):null,seg:segs.length?segs.reduce((a,e)=>a+ +e.datos.seg,0)/segs.length:null,
+  acierto:R.length?R.filter(e=>e.datos.ok).length/R.length*100:null,pts:sf.length?sf.reduce((a,e)=>a+(+e.datos.puntaje||0),0)/sf.length:null}}
+function habitos(A,A0,PFS,semanas){const m=metr(A,PFS.length,semanas),t=metr(A0,PF.length,semanas);
+ const c=(v,b,suf,dec=1,inv=false)=>v==null?'—':`${fmt(Math.round(v*10**dec)/10**dec)}${suf}`;
+ const cmp=(v,b,inv)=>v==null||b==null||Math.abs(v-b)<.05*Math.abs(b||1)?'':((v>b)!==inv?' up':' dn');
+ const H=[['Horas a la semana en Ingresante',m.horas,t.horas,' h'],['Días que estudia por semana',m.dias,t.dias,' de 7'],['Perseverancia: sigue tras un error',m.pers,t.pers,' %'],['Vuelve a sus errores',m.vuelve,t.vuelve,' %'],['Resistencia: termina el simulacro',m.resis,t.resis,' %'],['Segundos por pregunta',m.seg,t.seg,' s',true],['Aciertos en práctica',m.acierto,t.acierto,' %'],['Puntaje en simulacro',m.pts,t.pts,' pts']];
+ $('#hab').innerHTML=H.map(([l,v,b,s,inv])=>`<div class="hb"><span>${l}</span><b class="${cmp(v,b,inv)}">${c(v,b,s)}</b><small>(todos: <em>${c(b,b,s)}</em>)</small></div>`).join('')}
+function tablaCursos(A,nU,semanas){const R=A.filter(e=>e.evento==='respuesta'),o={};const g=c=>o[c]||(o[c]={u:new Set(),n:0,ok:0,s:0,sn:0,seg:0,teo:0,err:0,sal:0});
+ R.forEach(e=>{const c=e.datos.curso;if(!c)return;const x=g(c);x.u.add(e.user_id);x.n++;if(e.datos.ok)x.ok++;if(e.datos.seg>0){x.seg+=+e.datos.seg;if(e.datos.modo!=='sim'){x.s+=+e.datos.seg;x.sn++}}if(e.datos.ok===false&&!e.datos.blanco&&e.datos.modo!=='sim')x.err++});
+ A.filter(e=>e.evento==='teoria_fin').forEach(e=>{if(e.datos.curso)g(e.datos.curso).teo+=+e.datos.seg||0});
+ A.filter(e=>(e.evento==='sale_sesion'||e.evento==='sale_app')&&e.datos.tras_error&&e.datos.curso).forEach(e=>g(e.datos.curso).sal++);
+ const rows=Object.entries(o).map(([c,x])=>({c,u:x.u.size,n:x.n,ac:x.n?x.ok/x.n*100:null,seg:x.sn?x.s/x.sn:null,h:nU?(x.seg+x.teo)/3600/nU/semanas:null,teo:nU?x.teo/60/nU:null,ab:x.err>=5?x.sal/x.err*100:null}));return rows}
+function porCurso(A,A0,PFS,semanas){const r=tablaCursos(A,PFS.length,semanas),t={};tablaCursos(A0,PF.length,semanas).forEach(x=>t[x.c]=x);
+ if(!r.length){$('#ccur').innerHTML='<tr><td colspan="9" class="empty">Todavía no hay respuestas en este grupo.</td></tr>';return}
+ const ab=[...r].filter(x=>x.ab!=null).sort((a,b)=>b.ab-a.ab).slice(0,3).map(x=>x.c),ac=[...r].filter(x=>x.n>=20).sort((a,b)=>b.ac-a.ac).slice(0,3).map(x=>x.c);
+ $('#ccur').innerHTML=r.sort((a,b)=>b.n-a.n).map(x=>{const d=t[x.c]&&x.ac!=null?x.ac-t[x.c].ac:null;return `<tr><td><b>${esc(x.c)}</b></td><td class="n">${fmt(x.u)}</td><td class="n">${fmt(x.n)}</td><td class="n ${ac.includes(x.c)?'good':''}">${x.ac==null?'—':fmt(x.ac)+' %'}</td><td class="n ${d==null?'':d>=0?'up':'dn'}">${d==null||!FK.some(k=>FS[k])?'—':(d>=0?'+':'')+fmt(d)}</td><td class="n">${x.seg==null?'—':fmt(x.seg)+' s'}</td><td class="n">${x.h==null?'—':fmt(x.h)}</td><td class="n">${x.teo==null?'—':fmt(x.teo)}</td><td class="n ${ab.includes(x.c)?'hot':''}">${x.ab==null?'—':fmt(x.ab)+' %'}</td></tr>`}).join('')}
+/* ---------- ficha de un alumno ---------- */
+document.addEventListener('click',e=>{const tr=e.target.closest('tr.clk');if(!tr)return;ficha(tr.dataset.u)});
+document.getElementById('mod').onclick=e=>{if(e.target.id==='mod'||e.target.closest('.x'))document.getElementById('mod').hidden=true};
+function ficha(u){const p=PF.find(x=>x.user_id===u);if(!p)return;const A=EV.filter(e=>e.user_id===u),A0=EV.filter(e=>e.origen==='app');
+ const semanas=Math.max(1,(DIAS||30)/7);const m=metr(A,1,semanas);
+ const pares=PF.filter(x=>x.carrera===p.carrera&&x.examen===p.examen),UP=new Set(pares.map(x=>x.user_id));const mp=metr(A0.filter(e=>UP.has(e.user_id)),pares.length,semanas);
+ const r=tablaCursos(A,1,semanas),rp={};tablaCursos(A0.filter(e=>UP.has(e.user_id)),pares.length,semanas).forEach(x=>rp[x.c]=x);
+ const sims=A.filter(e=>e.evento==='simulacro_fin').map(e=>+e.datos.puntaje);
+ const k=(l,v,b,s)=>`<div class="hb"><span>${l}</span><b>${v==null?'—':fmt(v)+s}</b><small>(su carrera: <em>${b==null?'—':fmt(b)+s}</em>)</small></div>`;
+ document.getElementById('modc').innerHTML=`<button class="x">Cerrar</button><h2 class="st" style="font-size:34px;margin:0">${esc(p.nombre||'—')}</h2><p class="note" style="font-size:14px">${esc(p.carrera||'')} · ${esc(labF.examen(p.examen||''))} · ${esc(PERF[p.perfil]||'')} · ${esc(SEXO[p.sexo]||'')} · ${p.nacimiento?new Date().getFullYear()-p.nacimiento+' años':''} · ${esc(p.departamento||'')}</p>
+ <p class="note">Comparado con los ${fmt(pares.length)} alumnos de su misma carrera y fecha de examen.</p>
+ <div class="hab" style="margin-top:12px">${k('Horas a la semana',m.horas,mp.horas,' h')}${k('Días por semana',m.dias,mp.dias,'')}${k('Sigue tras un error',m.pers,mp.pers,' %')}${k('Vuelve a sus errores',m.vuelve,mp.vuelve,' %')}${k('Segundos por pregunta',m.seg,mp.seg,' s')}${k('Aciertos',m.acierto,mp.acierto,' %')}${k('Simulacros',sims.length,null,'')}${k('Último simulacro',sims.length?sims[sims.length-1]:null,mp.pts,' pts')}</div>
+ <div class="card" style="margin-top:14px"><div class="tw" style="max-height:none"><table><thead><tr><th>Curso</th><th class="n">Preguntas</th><th class="n">Aciertos</th><th class="n">Su carrera</th><th class="n">Seg/preg.</th><th class="n">Horas/sem.</th><th class="n">Sale tras fallar</th></tr></thead><tbody>${r.sort((a,b)=>b.n-a.n).map(x=>{const q=rp[x.c];const d=q&&x.ac!=null?x.ac-q.ac:null;return `<tr><td><b>${esc(x.c)}</b></td><td class="n">${fmt(x.n)}</td><td class="n ${d==null?'':d>=0?'good':'hot'}">${x.ac==null?'—':fmt(x.ac)+' %'}</td><td class="n">${q&&q.ac!=null?fmt(q.ac)+' %':'—'}</td><td class="n">${x.seg==null?'—':fmt(x.seg)+' s'}</td><td class="n">${x.h==null?'—':fmt(x.h)}</td><td class="n">${x.ab==null?'—':fmt(x.ab)+' %'}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">Todavía no practicó.</td></tr>'}</tbody></table></div></div>
+ <p class="note">Con estos mismos datos se arma el informe que verá el alumno en Ingresante Datos.</p>`;
+ document.getElementById('mod').hidden=false}
+
+/* ---------- datos de ejemplo (solo para ver el diseño) ---------- */
+function demo(){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)];
+ const CARS=['Medicina Humana','Administración','Derecho','Ingeniería de Sistemas','Psicología','Contabilidad','Enfermería','Economía','Educación','Ingeniería Civil'],AR={'Medicina Humana':'A','Enfermería':'A','Psicología':'A','Ingeniería de Sistemas':'C','Ingeniería Civil':'C','Administración':'D','Contabilidad':'D','Economía':'D','Derecho':'E','Educación':'E'};
+ const CUR=['Aritmética','Álgebra','Geometría','Biología','Química','Física','Lenguaje','Literatura','Historia','Geografía','Economía','Psicología','Filosofía','Habilidad Verbal','Habilidad Lógico-Matemática'];
+ const ev=[],pf=[];const now=Date.now();
+ for(let i=0;i<900;i++){const v='v'+i,t=new Date(now-R(0,29)*864e5-R(0,86400)*1e3).toISOString();const src=P(['facebook','facebook','instagram','tiktok','tiktok',null]);
+  ev.push({ts:t,visitante:v,origen:'landing',evento:'visita',datos:{utm:src?{utm_source:src}:undefined,ref:null}});
+  [25,50,75,100].forEach((k,j)=>{if(Math.random()<.85-j*.18)ev.push({ts:t,visitante:v,origen:'landing',evento:'scroll',datos:{pct:k}})});
+  if(Math.random()<.32){ev.push({ts:t,visitante:v,origen:'landing',evento:'click',datos:{texto:'Quiero mi cupo',destino:'app/#crear'}});ev.push({ts:t,visitante:v,origen:'app',evento:'app_abre',datos:{}});
+   if(Math.random()<.55){const u='u'+i,perf=P(['cole','cole','egre','egre','repite','acad']),sx=P(['m','f','f','m','x']),c=P(CARS);
+    pf.push({nacimiento:R(2004,2011),departamento:P(['Lima','Lima','Lima','Lima','Callao','Junín','Arequipa','Piura','Cusco','Lambayeque']),correo_confirmado:Math.random()<.82?t:null,user_id:u,examen:P(['2027-03','2027-03','2027-11','2028-03','2028-11']),email:'alumno'+i+'@correo.com',nombre:P(['Lucía','Diego','Valeria','Mateo','Camila','Sebastián','Andrea','Luis'])+' '+P(['Q.','R.','T.','M.']),sexo:sx,perfil:perf,carrera:c,area:AR[c],utm:src?{utm_source:src}:{},creado:t});
+    ev.push({ts:t,visitante:v,user_id:u,origen:'app',evento:'cuenta_creada',datos:{}});if(Math.random()<.9)ev.push({ts:t,visitante:v,user_id:u,origen:'app',evento:'onboarding_completo',datos:{}});
+    const FUE={'Medicina Humana':['Biología','Química','Física'],'Enfermería':['Biología','Química'],'Psicología':['Psicología','Biología','Habilidad Verbal'],'Ingeniería de Sistemas':['Álgebra','Aritmética','Habilidad Lógico-Matemática','Física'],'Ingeniería Civil':['Geometría','Física','Álgebra'],'Administración':['Economía','Aritmética','Habilidad Lógico-Matemática'],'Contabilidad':['Aritmética','Economía'],'Economía':['Economía','Álgebra','Aritmética'],'Derecho':['Habilidad Verbal','Historia','Lenguaje','Filosofía'],'Educación':['Lenguaje','Literatura','Psicología']}[c]||[];
+    const base={acad:.68,repite:.6,egre:.52,cole:.47}[perf],salida=Math.random()*.4+.04,rap=R(-15,25),mult=c==='Medicina Humana'?1.6:c==='Derecho'?1.1:c==='Educación'?.7:1;
+    const ses=Math.round((perf==='acad'?R(8,16):perf==='repite'?R(6,13):R(2,9))*mult);const t0=now-R(0,29)*864e5;
+    for(let s2=0;s2<ses;s2++){const ts=new Date(t0+s2*R(10,40)*36e5*(Math.random()<.5?1:.4)).toISOString();if(new Date(ts)>new Date())continue;
+     const c1=Math.random()<.55&&FUE.length?P(FUE):P(CUR),nq=R(6,15),pk=Math.min(.95,Math.max(.12,base+(FUE.includes(c1)?.14:0)-(['Física','Geometría','Química','Trigonometría'].includes(c1)?.12:0)));let ok=0;
+     ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'estudio_inicio',datos:{}});let corto=false;
+     for(let j=0;j<nq;j++){const bien=Math.random()<pk;if(bien)ok++;ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'respuesta',datos:{q:c1.slice(0,3)+R(1,60),curso:c1,ok:bien,seg:Math.max(12,R(35,95)+rap+(['Física','Química','Geometría'].includes(c1)?25:0)),modo:'prac',pos:j+1,vez:Math.random()<.25?2:1,repaso:Math.random()<.2}});
+      if(!bien&&Math.random()<salida*.35){ev.push({ts,visitante:v,user_id:u,origen:'app',evento:P(['sale_sesion','sale_app']),datos:{tras_error:true,curso:c1}});corto=true;break}}
+     ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'estudio_fin',datos:{min:R(10,55),cursos:{[c1]:{n:nq,ok}}}});
+     ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'click',datos:{texto:P(['Comprobar','Siguiente','Practicar lo que más me falla','Leer la teoría de este curso','Armar mi horario']),pantalla:P(['ses','p-hoy','p-curso'])}});
+     if(Math.random()<.35){const ct=Math.random()<.6&&FUE.length?P(FUE):P(CUR);ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'teoria_lee',datos:{curso:ct}});ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'teoria_fin',datos:{curso:ct,seg:R(60,900)}})}}
+    const nsim=perf==='acad'?R(1,4):R(0,2);for(let k=0;k<nsim;k++){const ts=new Date(t0+R(0,20)*864e5).toISOString();if(new Date(ts)>new Date())continue;ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'simulacro_inicio',datos:{}});if(Math.random()<1-salida*.8)ev.push({ts,visitante:v,user_id:u,origen:'app',evento:'simulacro_fin',datos:{puntaje:Math.round(base*1500+R(-200,200)+(c==='Medicina Humana'?120:0)),min:R(40,170),tit:'Simulacro · Temas 1 al 4',evento:'2026-12-20',cursos:{}}})}}}}
+ return [ev,pf]}
+inicio();
+</script>
+</body>
+</html>
