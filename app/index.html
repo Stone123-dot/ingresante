@@ -24,6 +24,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-of
 .lnk{border:0;background:none;color:var(--lb);font-weight:800;text-decoration:underline;padding:10px 0;min-height:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Píxeles de anuncios (Meta y TikTok). Solo eventos: nunca nombres, correos ni respuestas. Solo en ingresante.pe (no en pruebas). */
+(function(){var META='1153861777633460',TT='';var h=location.hostname;if(h!=='ingresante.pe'&&h!=='www.ingresante.pe')return;
+if(META){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,META);fbq('init',META);fbq('track','PageView')}
+if(TT){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TT);ttq.page()}(window,document,'ttq')}
+var STD={Lead:1,CompleteRegistration:1,ViewContent:1};
+window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',n);if(window.ttq)ttq.track(n)}catch(e){}};})();
+</script>
 </head>
 <body>
 <style>
@@ -622,7 +631,8 @@ function ctxAhora(){const o={carrera:st.car!=null&&CAR[st.car]?CAR[st.car].n:nul
 // en un evento 'contexto' cada vez que cambia dentro de la sesión. Se reconstruye exacto con la vista eventos_completos.
 function fila(ev,datos){const row={cid:uid(),sesion:SID,visitante:VID,user_id:YO?YO.id:null,origen:'app',evento:ev,datos:Object.assign({},datos,{n:++NSEQ}),ts:new Date().toISOString()};try{sessionStorage.setItem('ing_n',NSEQ)}catch(e){}if(ev!=='contexto'&&!DISPD){DISPD=true;row.datos.disp=DISP()}COLA.push(row);return row}
 let DISPD=false;
-function track(ev,d){const c=ctxAhora(),cj=JSON.stringify(c);if(cj!==CTXJ){CTXJ=cj;try{sessionStorage.setItem('ing_ctx',cj)}catch(e){}fila('contexto',c)}
+var PXEV={cuenta_creada:'CompleteRegistration',onboarding_completo:'OnboardingCompleto',simulacro_inicio:'SimulacroInicio'};
+function track(ev,d){if(PXEV[ev]&&window.PX)PX(PXEV[ev]);const c=ctxAhora(),cj=JSON.stringify(c);if(cj!==CTXJ){CTXJ=cj;try{sessionStorage.setItem('ing_ctx',cj)}catch(e){}fila('contexto',c)}
  const row=fila(ev,Object.assign({},d||{}));
  if(SHADOW){try{const sh=JSON.parse(localStorage.getItem('ing_shadow')||'[]');sh.push({cid:row.cid,evento:ev,datos:Object.assign({},d||{},{n:row.datos.n},c,row.datos.disp?{disp:row.datos.disp}:{})});localStorage.setItem('ing_shadow',JSON.stringify(sh))}catch(e){}}
  if(COLA.length>5000)COLA=COLA.slice(-5000);guardaCola();clearTimeout(tCola);tCola=setTimeout(enviar,2500)}

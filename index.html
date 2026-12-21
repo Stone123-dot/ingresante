@@ -124,6 +124,15 @@ footer .logo{font-size:16px;color:var(--inkb)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<script>
+/* Píxeles de anuncios (Meta y TikTok). Solo eventos: nunca nombres, correos ni respuestas. Solo en ingresante.pe (no en pruebas). */
+(function(){var META='1153861777633460',TT='';var h=location.hostname;if(h!=='ingresante.pe'&&h!=='www.ingresante.pe')return;
+if(META){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,META);fbq('init',META);fbq('track','PageView')}
+if(TT){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TT);ttq.page()}(window,document,'ttq')}
+var STD={Lead:1,CompleteRegistration:1,ViewContent:1};
+window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',n);if(window.ttq)ttq.track(n)}catch(e){}};})();
+</script>
 </head>
 <body>
 
@@ -247,7 +256,7 @@ function send(salida){if(!NUBE.url||!Q.length||(busy&&!salida))return;busy=true;
   .then(r=>{busy=false;if(r.ok){const ids=new Set(lote.map(x=>x.cid));Q=Q.filter(x=>!ids.has(x.cid));keep();if(Q.length)setTimeout(send,300)}else setTimeout(send,10000)}).catch(()=>{busy=false;setTimeout(send,10000)})}
 addEventListener('online',()=>send());addEventListener('pagehide',()=>send(true));
 track('visita',{ref:document.referrer||null,ancho:innerWidth,movil:innerWidth<700});
-document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;track('click',{texto:(a.innerText||'').trim().slice(0,60),destino:a.getAttribute('href'),seccion:(a.closest('section,header,footer')||{}).className||null});if(a.getAttribute('href')&&a.getAttribute('href').startsWith('app/'))send(true)},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;track('click',{texto:(a.innerText||'').trim().slice(0,60),destino:a.getAttribute('href'),seccion:(a.closest('section,header,footer')||{}).className||null});if(a.getAttribute('href')&&a.getAttribute('href').startsWith('app/')){send(true);if(window.PX)PX('Lead')}},true);
 const vistos={};addEventListener('scroll',()=>{const p=Math.round((scrollY+innerHeight)/document.body.scrollHeight*100);[25,50,75,100].forEach(k=>{if(p>=k&&!vistos[k]){vistos[k]=1;track('scroll',{pct:k})}})},{passive:true});
 document.querySelectorAll('section[id],section.mom,section.end').forEach(sec=>{try{new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){track('ve_seccion',{seccion:sec.id||sec.className});o.disconnect()}}),{threshold:.4}).observe(sec)}catch(e){}});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send(true)});
