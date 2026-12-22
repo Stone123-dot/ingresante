@@ -131,6 +131,13 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <h2 class="st sec">Sugerencias y testimonios</h2>
   <div class="card"><div id="msjk" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px"></div><div id="msjl"></div><p class="note">Las sugerencias también te llegan a info.ingresante@gmail.com. Solo se pueden publicar los testimonios marcados con "Se puede publicar".</p></div>
 
+  <h2 class="st sec">Motivación</h2>
+  <div class="card"><div class="kpis" id="motk" style="margin:0 0 6px"></div>
+  <p class="note" id="motn"></p>
+  <h3 style="margin:14px 0 6px">Hasta qué pantalla llegan (de los que abrieron la historia)</h3><div id="motc"></div>
+  <h3 style="margin:16px 0 6px">Quiénes la leyeron</h3><div class="tw"><table><thead><tr><th>Alumno</th><th class="n">Pantallas</th><th class="n">Minutos</th><th class="n">Seg/pantalla</th><th>Cómo leyó</th><th>Terminó</th><th>Practicó después</th></tr></thead><tbody id="motl"></tbody></table></div>
+  <p class="note">"Leyó con calma" = en promedio 4 segundos o más por pantalla (un párrafo corto toma al menos eso). "Pasó rápido" = menos de 4 s: probablemente solo tocó Siguiente. "Practicó después" = respondió preguntas después de abrir la historia. El tiempo de la última pantalla que vio no se puede medir.</p></div>
+
   <h2 class="st sec">Embudo</h2>
   <div class="card"><div class="funnel" id="fun"></div><p class="note">Cada paso cuenta personas distintas (no clicks repetidos).</p></div>
 
@@ -248,10 +255,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('.bar.clk');if(b)
 const prom=(arr,g,v)=>{const s={},c={};arr.forEach(x=>{const k=g(x),y=v(x);if(k==null||y==null)return;s[k]=(s[k]||0)+y;c[k]=(c[k]||0)+1});const o={};for(const k in s)o[k]=s[k]/c[k];return o};
 
 let MS=[];
+function pintaMot(){const M=EV.filter(e=>(e.evento||'').startsWith('motivacion_')),who=e=>e.user_id||e.visitante,T=e=>new Date(e.ts).getTime();
+ const clic=uniq(M.filter(e=>e.evento==='motivacion_click'),who),ab=M.filter(e=>e.evento==='motivacion_abre'),P={};
+ ab.forEach(e=>{const k=who(e);if(!k)return;const p=P[k]||(P[k]={k,u:e.user_id,max:1,de:0,fin:false,t0:T(e),deltas:[],aperturas:0});p.aperturas++;p.t0=Math.min(p.t0,T(e))});
+ const porSes={};M.filter(e=>['motivacion_abre','motivacion_avance','motivacion_fin'].includes(e.evento)).forEach(e=>{(porSes[e.sesion]=porSes[e.sesion]||[]).push(e)});
+ Object.values(porSes).forEach(L=>{L.sort((a,b)=>T(a)-T(b));let prev=null;L.forEach(e=>{const k=who(e),p=P[k];if(!p)return;const d=e.datos||{};
+  if(e.evento==='motivacion_avance'){p.max=Math.max(p.max,+d.i||0);p.de=Math.max(p.de,+d.de||0);if(prev){const dt=(T(e)-T(prev))/1000;if(dt>0&&dt<180)p.deltas.push(dt)}}
+  if(e.evento==='motivacion_fin')p.fin=true;if(e.evento!=='motivacion_fin')prev=e})});
+ const R=EV.filter(e=>e.evento==='respuesta');const Ps=Object.values(P);
+ Ps.forEach(p=>{p.seg=p.deltas.length?p.deltas.reduce((a,b)=>a+b,0)/p.deltas.length:null;p.min=p.deltas.reduce((a,b)=>a+b,0)/60;p.calma=p.seg!=null&&p.seg>=4;p.prac=R.some(e=>who(e)===p.k&&T(e)>p.t0)});
+ const de=Math.max(32,...Ps.map(p=>p.de)),n=Ps.length,pc=x=>n?Math.round(x/n*100)+'%':'—';
+ const mitad=Ps.filter(p=>p.max>=de/2).length,fin=Ps.filter(p=>p.fin).length,calma=Ps.filter(p=>p.calma).length,prac=Ps.filter(p=>p.prac).length,rel=Ps.filter(p=>p.aperturas>1).length;
+ const segs=Ps.map(p=>p.seg).filter(x=>x!=null).sort((a,b)=>a-b),med=segs.length?segs[Math.floor(segs.length/2)]:null;
+ const k=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+ $('#motk').innerHTML=k(fmt(clic),'tocaron Motivación')+k(fmt(n),'abrieron la historia')+k(pc(mitad),'llegaron a la mitad')+k(pc(fin),'la terminaron')+k(pc(calma),'leyeron con calma')+k(med!=null?med.toFixed(1)+' s':'—','seg por pantalla (mediana)')+k(pc(prac),'practicaron después')+k(fmt(rel),'la volvieron a abrir');
+ $('#motn').textContent=n?`De ${fmt(n)} personas que abrieron la historia, ${fmt(fin)} llegaron hasta la última frase.`:'Todavía nadie abrió la historia en este rango de fechas.';
+ const curva={};for(let i=1;i<=de;i++){curva[i]=Ps.filter(p=>p.max>=i).length}
+ $('#motc').innerHTML=n?Object.entries(curva).filter(([i])=>i==1||i%2==0||i==de).map(([i,v])=>`<div class="bar"><span class="l">Pantalla ${i}${i==de?' (última)':''}</span><span class="tr"><i style="width:${Math.max(2,v/n*100)}%"></i></span><span class="v">${Math.round(v/n*100)}%</span></div>`).join(''):'<p class="empty">Todavía no hay datos.</p>';
+ const nom=p=>{const f=p.u&&PF.find(x=>x.user_id===p.u);return f?(f.nombre||f.email||'Alumno'):(p.u?'Alumno':'Visitante sin cuenta')};
+ $('#motl').innerHTML=Ps.length?Ps.sort((a,b)=>b.max-a.max||b.min-a.min).slice(0,200).map(p=>`<tr><td>${esc(nom(p))}</td><td class="n">${p.max}/${de}</td><td class="n">${p.min.toFixed(1)}</td><td class="n">${p.seg!=null?p.seg.toFixed(1):'—'}</td><td>${p.seg==null?'—':p.calma?'✅ Con calma':'⚡ Rápido'}</td><td>${p.fin?'✅ Sí':'No'}</td><td>${p.prac?'✅ Sí':'No'}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Todavía no hay datos.</td></tr>'}
 function pintaMsj(){const T=MS.filter(m=>m.tipo==='testimonio'),S=MS.filter(m=>m.tipo==='sugerencia'),pr=T.length?(T.reduce((a,m)=>a+(m.estrellas||0),0)/T.length).toFixed(1):'—';
  $('#msjk').innerHTML=`<div><b style="font-size:28px">${S.length}</b><br><span class="note">sugerencias</span></div><div><b style="font-size:28px">${T.length}</b><br><span class="note">testimonios</span></div><div><b style="font-size:28px">${pr}</b><br><span class="note">estrellas promedio</span></div>`;
  $('#msjl').innerHTML=MS.length?MS.slice(0,60).map(m=>`<div style="border-top:1px solid #e2e0d8;padding:10px 0"><div style="font-size:13px;color:#6c7772">${m.tipo==='sugerencia'?'💡 Sugerencia':'⭐ '+(m.estrellas||'—')+'/5'} · ${esc(m.nombre||'')} · ${esc(m.correo||'')} · ${new Date(m.creado).toLocaleString('es-PE',{timeZone:'America/Lima'})}${m.tipo==='testimonio'?(m.publicar?' · <b style="color:#0e6650">Se puede publicar como '+esc(m.nombre_publico||'')+'</b>':' · No publicar'):''}</div><div style="font-size:16px;margin-top:4px">${esc(m.texto||'(sin texto)')}</div></div>`).join(''):'<p class="empty">Todavía no hay mensajes.</p>'}
-function pinta(){try{pintaMsj()}catch(e){}pintaFiltros();const L=EV.filter(e=>e.origen==='landing'),A0=EV.filter(e=>e.origen==='app');
+function pinta(){try{pintaMsj()}catch(e){}try{pintaMot()}catch(e){console.log(e)}pintaFiltros();const L=EV.filter(e=>e.origen==='landing'),A0=EV.filter(e=>e.origen==='app');
  const pfU={};PF.forEach(p=>pfU[p.user_id]=p);
  const activo=FK.some(k=>FS[k]);const PFS=activo?PF.filter(pasa):PF;const US=new Set(PFS.map(p=>p.user_id));
  const A=activo?A0.filter(e=>e.user_id&&US.has(e.user_id)):A0;
