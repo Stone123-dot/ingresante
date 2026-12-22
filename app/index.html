@@ -404,41 +404,45 @@ window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',
 
 <!-- SIMULACRO -->
 <section class="pg" id="p-animo">
-<style>.cielo{position:relative;background:radial-gradient(120% 80% at 50% 0%,#14876a 0%,var(--g) 45%,var(--g2) 100%);border:2.5px solid var(--blk);border-radius:24px;box-shadow:5px 5px 0 var(--blk);padding:22px 18px 24px;color:#fff;text-align:center;overflow:hidden}
-.est{position:absolute;inset:0;pointer-events:none}
-.est i{position:absolute;width:6px;height:6px;background:var(--y);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.6s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
-.caja{position:relative;width:200px;height:190px;margin:4px auto 6px;animation:fl 3.2s ease-in-out infinite}
-@keyframes fl{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
-.luz{position:absolute;left:50%;top:-35px;width:260px;height:260px;margin-left:-130px;background:conic-gradient(from 0deg,transparent 0 8%,rgba(240,199,90,.35) 10% 12%,transparent 14% 30%,rgba(240,199,90,.3) 32% 34%,transparent 36% 55%,rgba(240,199,90,.35) 57% 59%,transparent 61% 80%,rgba(240,199,90,.3) 82% 84%,transparent 86%);border-radius:50%;animation:gi 14s linear infinite;filter:blur(1px)}
-@keyframes gi{to{transform:rotate(360deg)}}
-.halo{position:absolute;left:50%;top:5px;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.85),rgba(240,199,90,0) 70%);animation:pu 2.4s ease-in-out infinite}
-@keyframes pu{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
-.caja svg{position:relative}
-.sello{display:inline-block;font-family:Anton,Impact,sans-serif;font-size:42px;line-height:1;color:var(--blk);background:var(--y);border:2.5px solid var(--blk);border-radius:12px;padding:8px 18px 6px;box-shadow:4px 4px 0 var(--blk);transform:rotate(-3deg);margin:6px 0 16px;animation:se 3.2s ease-in-out infinite}
-@keyframes se{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(-2deg) scale(1.04)}}
-#p-animo .cielo p{margin:0 auto;max-width:30ch;font-size:17px;line-height:1.45;position:relative}
-#p-animo .cielo p+p{margin-top:12px;font-weight:800;color:var(--y);font-size:18px}
+<style>
+#p-animo{--g:#0e6650;--y:#f0c75a}
+#p-animo .hide{display:none!important}
+#p-animo .mh{font-size:40px;margin:6px 0 2px}#p-animo .mhand{font-family:Caveat,cursive;font-weight:700;font-size:25px;color:var(--lb);margin:0 0 14px}
+#p-animo .dest{position:relative;display:block;width:100%;text-align:left;background:var(--g);color:#fff;border:2.5px solid var(--blk);border-radius:22px;box-shadow:5px 5px 0 var(--blk);padding:16px 16px 18px;overflow:hidden;cursor:pointer;font:inherit}
+#p-animo .dest img{display:block;height:170px;margin:4px auto 6px}
+#p-animo .nuevo{position:absolute;top:14px;left:14px;background:var(--y);color:#14181a;font-family:Anton,Impact,sans-serif;font-size:17px;border:2px solid #14181a;border-radius:8px;padding:2px 10px;transform:rotate(-4deg);animation:mlt 1.6s ease-in-out infinite}
+@keyframes mlt{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-4deg) scale(1.1)}}
+#p-animo .dest b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase;margin:4px 0 6px}
+#p-animo .dest .sub{font-size:15px;color:#c2e6da}
+#p-animo .dest .lee{display:inline-block;margin-top:12px;background:var(--y);color:#14181a;font-weight:800;border:2px solid #14181a;border-radius:12px;padding:8px 16px;font-size:15px}
+#p-animo .prox{margin-top:16px;border:2.5px dashed #b9b5aa;border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center;color:var(--mut)}
+#p-animo .prox svg{flex:none}#p-animo .prox b{display:block;color:var(--ink);font-size:16px}
+#p-animo .cerrar{border:0;background:none;font-weight:800;color:var(--lb);padding:4px 0;font-size:16px;cursor:pointer}
+#p-animo .mpb{height:6px;background:var(--rule);border-radius:4px;margin:6px 0 4px;overflow:hidden}#p-animo .mpb i{display:block;height:100%;width:0;background:var(--g);border-radius:4px;transition:width .3s}
+#p-animo .pan{touch-action:pan-y;min-height:52vh;padding-top:6px}
+#p-animo .pan h1{font-size:36px;margin:2px 0 10px}
+#p-animo .et{font-weight:800;color:var(--lb);font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+#p-animo .et b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;color:var(--ink);letter-spacing:0;margin-top:2px}
+#p-animo .ilu{height:230px;display:grid;place-items:center;margin:8px 0 6px}#p-animo .ilu img{max-width:100%;max-height:230px}
+#p-animo .pan p{font-size:18px;line-height:1.55;margin:0}
+#p-animo .pan mark{background:var(--y);color:#14181a;padding:1px 4px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:700}
+#p-animo .msello{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:22px;line-height:1.15;background:var(--y);color:#14181a;border:2.5px solid var(--blk);border-radius:14px;box-shadow:4px 4px 0 var(--blk);padding:12px;transform:rotate(-1.5deg);margin:14px 0 6px}
+#p-animo .fr{background:var(--g);color:#fff;border:2.5px solid var(--blk);border-radius:22px;box-shadow:4px 4px 0 var(--blk);padding:26px 20px;margin-top:10px;min-height:340px;display:flex;flex-direction:column;justify-content:center}
+#p-animo .fr q{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1.15}#p-animo .fr span{display:block;margin-top:18px;color:var(--y);font-weight:800}#p-animo .fr em{display:block;font-style:normal;color:#c2e6da;font-size:14px}
+#p-animo .nv{display:flex;gap:10px;margin:18px 0 8px}#p-animo .nv .atr{flex:0 0 100px;min-height:56px;border:2.5px solid var(--blk);border-radius:14px;background:var(--card);color:var(--ink);font-weight:800;font:inherit;font-weight:800;cursor:pointer}#p-animo .nv .atr:disabled{opacity:.3}
+@keyframes ment{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}#p-animo .pan.an{animation:ment .28s ease-out}
 </style>
-<h1 class="st" style="font-size:40px;margin:6px 0 14px">Motivación</h1>
-<div class="cielo">
- <div class="est" id="anest"></div>
- <div class="caja"><div class="luz"></div><div class="halo"></div>
- <svg viewBox="0 0 200 190" width="200" height="190" aria-label="Caja sellada que brilla">
-   <path d="M30 92 L100 120 L170 92 L170 162 L100 186 L30 162 Z" fill="#0b5543" stroke="#14181a" stroke-width="4" stroke-linejoin="round"/>
-   <path d="M100 120 L100 186" stroke="#14181a" stroke-width="4"/>
-   <path d="M30 92 L100 120 L100 186 L30 162 Z" fill="#0e6650" stroke="#14181a" stroke-width="4" stroke-linejoin="round"/>
-   <path d="M62 105 L62 172" stroke="#f0c75a" stroke-width="10"/><path d="M62 105 L62 172" stroke="#14181a" stroke-width="2" opacity=".35"/>
-   <path d="M138 105 L138 172" stroke="#f0c75a" stroke-width="10"/>
-   <path d="M22 70 L100 98 L178 70 L178 88 L100 116 L22 88 Z" fill="#14876a" stroke="#14181a" stroke-width="4" stroke-linejoin="round" transform="rotate(-4 100 90)"/>
-   <path d="M22 70 L100 42 L178 70 L100 98 Z" fill="#1aa07e" stroke="#14181a" stroke-width="4" stroke-linejoin="round" transform="rotate(-4 100 90)"/>
-   <path d="M61 56 L139 84 M139 56 L61 84" stroke="#f0c75a" stroke-width="9" transform="rotate(-4 100 90)"/>
-   <path d="M100 70 C86 48 70 46 72 60 C74 70 92 70 100 70 C108 70 126 70 128 60 C130 46 114 48 100 70 Z" fill="#f0c75a" stroke="#14181a" stroke-width="3.5" stroke-linejoin="round" transform="rotate(-4 100 90)"/>
-  </svg>
- </div>
- <div class="sello">PRÓXIMAMENTE</div>
- <p>Para cada vez que quieras rendirte porque no te sale una pregunta, un curso, un simulacro o el examen de admisión.</p>
- <p>Vienes aquí, te motivas y sigues luchando hasta ganar la guerra.</p>
+<div id="mmenu">
+ <h1 class="st mh">Motivación</h1>
+ <p class="mhand">cada semana, una historia nueva</p>
+ <button class="dest" id="mabre"><span class="nuevo">¡NUEVO!</span><img src="w/salio.webp" alt="" width="170" height="170"><b>Cómo dominé los números</b><span class="sub">Con mucho cariño, para todos ustedes</span><br><span class="lee">Leer ahora →</span></button>
+ <div class="prox"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z" fill="#f0c75a"/><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10 4 7 4 7.5 6 8 7.5 12 7 12 7c0 0 4 .5 4.5-1C17 4 14 4 12 7z" fill="none" stroke="#14181a" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b>La próxima historia llega la otra semana</b>Vuelve pronto para leerla.</span></div>
+</div>
+<div id="mhis" class="hide">
+ <button class="cerrar" id="mcerrar">← Motivación</button>
+ <div class="mpb"><i id="mbar"></i></div>
+ <div class="pan" id="mpan"></div>
+ <div class="nv"><button class="atr" id="matr">← Atrás</button><button class="btn" id="msig">Siguiente →</button></div>
 </div>
 </section>
 <section class="pg" id="p-simu">
@@ -576,7 +580,44 @@ const LEC=[
 
 const CITAS=[['He fallado una y otra vez en mi vida. Y por eso tengo éxito.','Michael Jordan, comercial «Failure» de Nike (1997)'],['Inténtalo otra vez. Fracasa otra vez. Fracasa mejor.','Samuel Beckett, «Rumbo a peor» (1983)'],['No es porque las cosas sean difíciles que no nos atrevemos; es porque no nos atrevemos que son difíciles.','Séneca, «Cartas a Lucilio» (carta 104)'],['Lo que se interpone en el camino se convierte en el camino.','Marco Aurelio, «Meditaciones» (libro V)'],['Lo que no me mata me hace más fuerte.','Friedrich Nietzsche, «El ocaso de los ídolos» (1888)'],['Quien tiene un porqué para vivir soporta casi cualquier cómo.','Friedrich Nietzsche, «El ocaso de los ídolos» (1888)'],['Aprendí que el coraje no es la ausencia de miedo, sino el triunfo sobre él.','Nelson Mandela, «El largo camino hacia la libertad» (1994)'],['El fondo del pozo se convirtió en la base sólida sobre la que reconstruí mi vida.','J. K. Rowling, discurso en Harvard (2008)'],['El mérito es de quien está en la arena: el que se esfuerza, se equivoca y vuelve a fallar una y otra vez.','Theodore Roosevelt, discurso en París (1910)'],['No son las cosas las que nos perturban, sino lo que pensamos de ellas.','Epicteto, «Enquiridión»'],['No puedes unir los puntos mirando hacia adelante; solo puedes unirlos mirando hacia atrás.','Steve Jobs, discurso en Stanford (2005)'],['Sigan hambrientos, sigan alocados.','Steve Jobs, discurso en Stanford (2005)'],['Tu tiempo es limitado, así que no lo desperdicies viviendo la vida de otro.','Steve Jobs, discurso en Stanford (2005)']];
 const HIST=[['Albert Einstein','A los 16 años reprobó el examen de ingreso al Politécnico de Zúrich.','Al año siguiente lo aprobó. Después cambió la física para siempre.'],['J. K. Rowling','Una docena de editoriales rechazaron Harry Potter.','Se convirtió en una de las sagas más vendidas del mundo.'],['Michael Jordan','En el colegio no lo eligieron para el equipo principal de básquet.','Ganó seis campeonatos de la NBA.'],['Marie Curie','En su país no dejaban estudiar a las mujeres en la universidad. Estudió a escondidas.','Fue la primera mujer en ganar un Nobel, y ganó dos.'],['Steve Jobs','Lo sacaron de Apple, la empresa que él mismo fundó.','Volvió años después y la convirtió en una de las más grandes del mundo.'],['Nelson Mandela','Pasó 27 años en prisión.','Salió y fue elegido presidente de Sudáfrica.'],['Mario Vargas Llosa','Estudió en San Marcos, como tú quieres hacerlo.','Ganó el Premio Nobel de Literatura en 2010.']];
-function animo(){const e=$('#anest');if(e&&!e.childElementCount){let h='';for(let k=0;k<22;k++){const z=4+Math.random()*7;h+=`<i style="left:${Math.random()*96}%;top:${Math.random()*48}%;width:${z}px;height:${z}px;animation-delay:${(Math.random()*2.6).toFixed(2)}s"></i>`}e.innerHTML=h}}
+const MOT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>');
+const CAP=[
+['El miedo',['Cuando empecé a prepararme para la universidad, para Medicina, desde muy pequeño supe que no era bueno para las matemáticas. Soy de un colegio nacional y la preparación no era nada buena.','Entonces llegué a la academia y, sentado frente al profesor, vi unos gráficos geométricos monstruosos, aritméticos monstruosos. Trigonometría, física… todo era monstruoso. Iba para Medicina y lo único que escuchaba era que debía dominar todo el examen a la perfección.','Llevaba una semana sentado en la academia y **sabía que no iba a ingresar. No esa vez: nunca.** Porque en mi cabeza decía que las matemáticas nunca las iba a dominar. Entonces me centré en dominar letras y tener una falsa esperanza, engañosa, de ingresar solo con letras, a mis 16 años.']],
+['NO INGRESÓ',['Pero cuando no ingresé por primera vez, lejos de deprimirme, admití mi problema: no me había enfrentado a mi miedo, a mi temor, a eso que desde muy pequeño me dijeron que no era bueno: las matemáticas.','Créeme: cuando yo tenía 9 años, mi hermano mayor siempre me comparaba con mi amigo y con lo inteligente que era por hacer bien las operaciones combinadas de matemáticas en la primaria, lo bueno que era para sumar, multiplicar y dividir. Y siempre con sus ojos, o con sus "mira a tu amigo", "ya veees". No sabes cuánto odiaba eso. Y ese día me rendí. Grave error, pero no me juzgo: era un niño.','No sabes cómo me sentí el día que leí NO INGRESÓ, y sabía que la razón eran las matemáticas. Era o resuelvo esta mierda, me enfrento y gano, o seguiré con el mismo resultado y será un NO INGRESÓ para toda la vida.','Y créeme: tenía a mi mamá (vivía solo con mi mamá y ella veía todos los gastos) recordándome todos los días que la plata no alcanzaba y que hacía un enorme esfuerzo como para que yo lo tirara a la basura por no ingresar.','Y dije: ok, si no domino esto, nunca ingresaré. Así que es intentar y no ingresar, o no intentar y no ingresar. Los dos me llevaban a lo mismo. ¿Qué prefiero? **Prefiero intentar y vencer mi miedo. Esto no me iba a vencer.**']],
+['El primer ejercicio',['Pausé las letras y dediqué el 100 % de mi tiempo a estudiar aritmética, geometría, trigonometría, física y química.','Al principio no me funcionaba nada. No me salían los ejercicios. Sufría porque no entendía en lo absoluto la teoría; era muy complejo. Me tiraba al piso a mirar el techo y me quedaba con mi perro echado, para bajar la frustración. Cerraba los ojos y, después de 15 minutos, mi cabeza se relajaba.','Recuerdo que esa vez me paré y dije: **"No pararé hasta que me salga un maldito ejercicio".** Entonces volví, y no me senté: parado, volví a intentar hacer un ejercicio de aritmética. ¿Y qué crees que pasó? Fue el primer ejercicio de matemáticas que me salió.','Salté de alegría, grité. Felizmente estaba solo en casa: ni mi mamá ni mis hermanos estaban. El único que me festejó fue mi perro, que no entendía un carajo, pero estaba ahí para saltar encima mío y morderme el brazo en modo juego.','Eso fue una dosis de adrenalina tremenda. Ese día me quedé hasta las 4 a. m. sin parar. Fue el inicio de cómo derroté el miedo más terrible de toda mi vida: las mates.']],
+['El nuevo reto',['¿Y qué crees que pasó? No dejé de mejorar, mejorar, dominar geometría, aritmética, trigonometría. Fue una sensación de **"ahora nadie me va a derrotar, nadie me ganará".**','Y me di cuenta de algo: de meterle tanto foco a los números, comencé a olvidar todo letras. Se me olvidaban los datos históricos de las culturas peruanas, historia universal, biología, que también debía dominar.','Entonces, nuevo reto: seguir practicando números y equilibrar mi tiempo para seguir practicando todo letras. Fue un reto más fácil que dominar los números.']],
+['Para ti, que recién empiezas',['Pero tranquilo. Si recién empiezas, o no has ingresado antes porque te faltó algo, créeme que a todos nos ha pasado. No significa que no seas inteligente o que no estés hecho para eso.','Tampoco debes condicionar a tu cerebro a que no ingresarás nunca, ni ir despacio porque sabes, inconscientemente, que no podrás dominar un curso, que decepcionarás a tus papás y que perderán su dinero para que postules. No. **El primer paso es descondicionarte de eso.**']],
+['Cuando tus papás te reclaman',['Los papás a veces dan lecciones erróneas. Y si es tu caso, lejos de mirar el lado negativo de "solo me siento mal", desarrolla un carácter fuerte de mente.','Cada vez que ocurra una situación así, solo asiente, relájate y di: **"Tienes razón"**. Las armas de tus papás bajarán. Y diles: **"Me esforzaré más"**. Entiende que para ellos eres su mundo, y el ejemplo de tus hermanos, si quieres mirarlo así.']],
+['Las mejores lecciones',['Las mejores lecciones de la vida se dan en los momentos más difíciles. Si no, mira a Steve Jobs, que creó Apple, lo botaron de su propia empresa y se quedó solo, en el limbo. O a Donald Trump, que creó un imperio inmobiliario gigantesco: sus empresas se declararon en bancarrota varias veces y todos se burlaban de él, y aun así siguió. (No hablo de su parte política, cada quien tiene su opinión de él políticamente hablando; hablo de su lado empresarial.)','No hay ninguna persona exitosa en el mundo cuya fortuna o cuyos grandes logros no hayan ocurrido en momentos duros, cuando estaba a punto de rendirse y decidió seguir remando.','**Las grandes lecciones y los triunfos de la vida se dan cada vez que sigues intentando**, cada vez que decides no rendirte. Eso forja tu persona para situaciones posteriores aún más difíciles.']],
+['Tú no eres como los demás',['Te estás enfrentando a otros chicos que no necesariamente están leyendo esto, que se rinden al primer intento y que se sienten derrotados al primer fallo.','¿Acaso has escuchado de aquellos que llevan su caramelo de limón para los nervios? Están poniendo su fortaleza mental en algo externo a ellos. **Tú no. Tú eres parte de Ingresante.**']],
+['Cada caída es una oportunidad',['Y con mucho cariño, y por mi experiencia, te digo: cada situación negativa o problemática en tu vida es una oportunidad que no se presenta en la vida. Incluye una pregunta que no te sale, un simulacro en el que sacas por debajo de tus expectativas o por debajo de tu competencia, o un examen de admisión que dice NO INGRESÓ.','Es la oportunidad para decir:'],'OK, NO SUCEDIÓ COMO QUERÍA. ¿QUÉ NECESITO MEJORAR? ¿EN QUÉ LA CAGUÉ? AH, OK, LA CAGUÉ EN ESTO. NO COMETERÉ ESTE MALDITO ERROR OTRA VEZ. SEGUIRÉ INTENTANDO SIN PARAR.']
+];
+const IMG=[['cole','pizarra','libros_letras'],['noingreso','hermano','pregunta','mama_plata','decide'],['estudia','frustra','parado','salio','4am'],['imparable','libros_letras','balanza'],['tranqui','cadena'],['reclamo','razon'],['crece','remar','final'],['chicos3','caramelo'],['post_duda','ingresante']];
+const FRA=[
+['Los cobardes nunca empezaron y los débiles se quedaron en el camino. Quedamos nosotros.','Phil Knight','Fundador de Nike, «Shoe Dog»'],
+['A veces la vida te va a golpear en la cabeza con un ladrillo. No pierdas la fe.','Steve Jobs','Discurso en Stanford, 2005'],
+['El fracaso es solo la oportunidad de empezar de nuevo, con más inteligencia.','Henry Ford','«Mi vida y mi obra», 1922'],
+['He fallado una y otra vez en mi vida. Y por eso tengo éxito.','Michael Jordan','Comercial de Nike, 1997'],
+['No es porque las cosas sean difíciles que no nos atrevemos; es porque no nos atrevemos que son difíciles.','Séneca','«Cartas a Lucilio»']
+];
+const P=[];CAP.forEach((c,k)=>c[1].forEach((t,j)=>P.push({tipo:'h',k,j,t,img:IMG[k][j],fin:j===c[1].length-1&&c[2]?c[2]:''})));FRA.forEach((f,j)=>P.push({tipo:'f',j,f}));
+let i=0,max=0,listo=false;const VIS='ing_mot_leyo_1',g=id=>document.getElementById(id);
+const leyo=()=>{try{return localStorage.getItem(VIS)==='1'}catch(e){return false}};
+function pinta(){const p=P[i],el=g('mpan');let h='';
+ if(p.tipo==='h'){h=(i===0?'<h1 class="st">¿Ganas de rendirte?</h1>':'')+`<div class="et">Capítulo ${p.k+1} de ${CAP.length}<b>${esc(CAP[p.k][0])}</b></div><div class="ilu"><img src="w/${p.img}.webp" alt=""></div><p>${fmt(p.t)}</p>`+(p.fin?`<div class="msello">${esc(p.fin)}</div>`:'')}
+ else h=`<div class="et">Frases para no rendirte · ${p.j+1} de ${FRA.length}</div><div class="fr"><q>${esc(p.f[0])}</q><span>${esc(p.f[1])}</span><em>${esc(p.f[2])}</em></div>`;
+ el.innerHTML=h;el.classList.remove('an');void el.offsetWidth;el.classList.add('an');window.scrollTo(0,0);
+ g('mbar').style.width=((i+1)/P.length*100)+'%';g('matr').disabled=i===0;g('msig').textContent=i===P.length-1?'Volver a practicar':'Siguiente →';
+ if(i>max){max=i;track('motivacion_avance',{h:1,i:i+1,de:P.length})}if(i===P.length-1)track('motivacion_fin',{h:1})}
+const ir=d=>{i=Math.max(0,Math.min(P.length-1,i+d));pinta()};
+const modo=m=>{g('mmenu').classList.toggle('hide',m!=='menu');g('mhis').classList.toggle('hide',m!=='his');window.scrollTo(0,0)};
+const abrir=desde=>{try{localStorage.setItem(VIS,'1')}catch(e){}i=0;max=0;track('motivacion_abre',{h:1,desde});pinta();modo('his')};
+function init(){if(listo)return;listo=true;g('mabre').onclick=()=>abrir('menu');g('mcerrar').onclick=()=>modo('menu');g('matr').onclick=()=>ir(-1);
+ g('msig').onclick=()=>{if(i===P.length-1){track('motivacion_volver',{h:1});modo('menu')}else ir(1)};
+ let x0=null;const pn=g('mpan');pn.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});pn.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)ir(d<0?1:-1);x0=null});
+ addEventListener('keydown',e=>{if(!document.getElementById('p-animo').classList.contains('on')||g('mhis').classList.contains('hide'))return;if(e.key==='ArrowRight')ir(1);if(e.key==='ArrowLeft')ir(-1)})}
+return ()=>{init();leyo()?modo('menu'):abrir('directo')}})();
+function animo(){MOT()}
 
 const MAL=['Diosito te acompañe, bro… mentira, ¡a practicar!','Se te fue el Barco… pero hay más barcos.','Tranqui: este error ya no te lo comes el día del examen.','Ya sabes una forma de NO hacerlo. Vamos con la buena.','Hasta el primer puesto falló alguna vez.','Esta vuelve al final de la sesión. Esta vez no se te escapa.'];
 const BIEN=['¡Eso! Cachimbo en camino.','Así se ingresa.','Uno más para la meta.','Limpio. Ni el profe tan rápido.','San Marcos te está esperando.'];
