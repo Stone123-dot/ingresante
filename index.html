@@ -26,7 +26,8 @@ a{color:inherit}
 /* hero */
 .hero{background:var(--inkb);color:#fff;padding:22px 0 80px;position:relative;overflow:hidden}
 .hero .top{display:flex;justify-content:space-between;align-items:center}
-.hero .top a.in{color:#fff;font-weight:700;font-size:16px}
+.hero .top a.in{color:#fff;font-weight:800;font-size:15px;text-decoration:none;border:2.5px solid #fff;border-radius:12px;padding:8px 14px}
+.ya{display:block;text-decoration:none;margin-top:14px;color:#fff;font-weight:700;font-size:16px}.ya b{color:var(--pen);text-decoration:underline;text-underline-offset:3px}
 .hero h1{font-size:clamp(54px,13vw,118px);margin:64px 0 0;max-width:9ch}
 .hero h1 .y{color:var(--pen)}
 .hero .sub{font-size:clamp(19px,2.6vw,23px);max-width:28ch;margin:20px 0 34px;color:#dcf2ea}
@@ -138,10 +139,11 @@ window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',
 
 <header class="hero">
  <div class="w">
-  <div class="top"><a class="logo" href="#" aria-label="Ingresante">INGRESANTE</a><a class="in" href="app/#entrar">Entrar</a></div>
+  <div class="top"><a class="logo" href="#" aria-label="Ingresante">INGRESANTE</a><a class="in" href="app/#entrar">Iniciar sesión</a></div>
   <h1 class="st">Ingresa a <span class="y" id="uni">San Marcos.</span></h1>
   <p class="sub">Teoría, práctica y simulacros de tu examen de admisión. Con un plan hecho para tu carrera.</p>
   <a class="btn" href="app/#crear">Empieza gratis</a>
+  <a class="ya" href="app/#entrar">¿Ya tienes cuenta? <b>Inicia sesión</b></a>
   <div class="unis"><span class="u on">San Marcos <i>ya disponible</i></span><span class="u">Villarreal <i>muy pronto</i></span><span class="u">UNI <i>muy pronto</i></span></div>
  </div>
  <svg class="doodle" viewBox="0 0 400 400" aria-hidden="true">

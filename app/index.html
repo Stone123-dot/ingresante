@@ -751,7 +751,7 @@ const msgE=e=>ERRS[e&&e.message]||(e&&/password/i.test(e.message)?'La contraseñ
 function accModo(m){ACM=m;const T={entrar:['Entra a tu cuenta','tu avance te espera','Entrar','¿Primera vez? Crea tu cuenta'],crear:['Crea tu cuenta','','Crear mi cuenta','Ya tengo cuenta'],olvido:['¿Olvidaste tu contraseña?','te mandamos un link a tu correo','Enviar link','Volver'],nueva:['Nueva contraseña','','Guardar contraseña','']}[m];
  screen('acc');$('#acct').textContent=T[0];$('#accsub').textContent=T[1];$('#accgo').textContent=T[2];$('#accsw').textContent=T[3];$('#accsw').hidden=!T[3];
  $('#acl0').hidden=m!=='crear';$('#acsug').hidden=true;$('#accleg').hidden=m!=='crear';$('#acl1').hidden=m==='nueva';$('#acl2').hidden=m==='olvido';$('#accsub').hidden=!T[1];$('#accfg').hidden=m!=='entrar';
- $('#acp').autocomplete=m==='entrar'?'current-password':'new-password';$('#accmsg').textContent='';$('#accmsg').className='accm'}
+ $('#acp').autocomplete=m==='entrar'?'current-password':'new-password';$('#acp').placeholder=m==='entrar'?'tu contraseña':'mínimo 6 letras o números';$('#accmsg').textContent='';$('#accmsg').className='accm'}
 $('#accsw').onclick=()=>accModo(ACM==='entrar'?'crear':'entrar');$('#accfg').onclick=()=>accModo('olvido');
 const DOM_OK=['gmail.com','hotmail.com','outlook.com','yahoo.com','yahoo.es','icloud.com','live.com','outlook.es','hotmail.es'];
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
@@ -772,14 +772,14 @@ $('#accgo').onclick=async()=>{const m=$('#accmsg'),b=$('#accgo'),em=$('#acm').va
  try{let r;
   if(ACM==='entrar'){r=await SB.auth.signInWithPassword({email:em,password:pw})}
   else if(ACM==='crear'){r=await SB.auth.signUp({email:em,password:pw,options:{data:{nombres:nom,apellidos:ape,nombre:nom+' '+ape,visitante:VID},emailRedirectTo:location.origin+location.pathname}});st.nombres=nom;st.apellidos=ape;st.nombre=nom+' '+ape;save();
+   if(!r.error&&r.data.user&&Array.isArray(r.data.user.identities)&&!r.data.user.identities.length){track('cuenta_repetida',{});b.disabled=false;b.textContent=t0;accModo('entrar');$('#acm').value=em;$('#accmsg').className='accm ok';$('#accmsg').textContent='Ese correo ya tiene cuenta. Escribe tu contraseña para entrar.';$('#acp').focus();return}
    if(!r.error){track('cuenta_creada',{confirmado:!!r.data.session})}
-   if(!r.error&&r.data.user&&Array.isArray(r.data.user.identities)&&!r.data.user.identities.length){throw {message:'User already registered'}}
    if(!r.error&&!r.data.session){b.disabled=false;b.textContent=t0;verAcv(em);return}}
   else if(ACM==='olvido'){r=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
    if(!r.error){m.className='accm ok';m.textContent='Te enviamos un link. Revisa tu correo (y la carpeta de spam).';b.disabled=false;b.textContent=t0;return}}
   else if(ACM==='nueva'){if(pw.length<6){throw {message:'password'}}r=await SB.auth.updateUser({password:pw})}
   if(r.error)throw r.error;
-  YO=(r.data&&(r.data.user||(r.data.session&&r.data.session.user)))||YO;if(ACM!=='crear')track(ACM==='entrar'?'login':'clave_nueva',{});await bajar();datosMeta();guardaPerfil();b.disabled=false;b.textContent=t0;$('#acp').value='';seguir()}
+  YO=(r.data&&(r.data.user||(r.data.session&&r.data.session.user)))||YO;if(ACM!=='crear')track(ACM==='entrar'?'login':'clave_nueva',{});try{localStorage.setItem('ing_tuvo_cuenta','1')}catch(e){}await bajar();datosMeta();guardaPerfil();b.disabled=false;b.textContent=t0;$('#acp').value='';seguir()}
  catch(e){m.textContent=msgE(e);b.disabled=false;b.textContent=t0}};
 document.addEventListener('click',e=>{const b=e.target.closest('.pwe');if(!b)return;const i=document.getElementById(b.dataset.for);const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Ocultar':'Ver';b.setAttribute('aria-label',v?'Ocultar contraseña':'Ver contraseña')});
 async function salir(){track('logout',{});try{ENV=false;await enviar()}catch(e){}try{await SB.auth.signOut()}catch(e){}try{localStorage.removeItem(K)}catch(e){}location.reload()}
@@ -1131,7 +1131,8 @@ let BANCO=null,BOK=false;
 function cargaBanco(){if(BANCO)return BANCO;const t0=Date.now();BANCO=Promise.all([cargar('banco_sm.json'),cargar('banco_gen.json'),cargar('banco_letras.json'),cargar('teoria.json'),cargar('libros.json')]).then(([a,g,l,t,lb])=>{TEO=t.l||[];LIB=lb.libros||{};B={q:[...a.q,...g.q,...l.q],tx:a.tx||{}};if(!B.q.some(q=>q.c==='Aritmética'))B.q.push(...realA);BOK=true;track('banco_listo',{seg:Math.round((Date.now()-t0)/100)/10,preguntas:B.q.length})});return BANCO}
 const onbListo=()=>st.car!=null&&st.perf&&st.hrs&&st.niv;
 if(onbListo())cargaBanco().then(arranque);else arranque();
-async function arranque(){track('app_abre',{ref:document.referrer||null});const h=location.hash.replace('#','');if(nube()){try{await iniNube()}catch(e){}if(SB&&!YO){accModo(h==='crear'?'crear':'entrar');return}await bajar()}if(h==='ingrese'||h==='noingrese'){INGPRE=h==='ingrese'?'si':'no';track('correo_click',{correo:'resultado',r:INGPRE})}
+function yaDentro(){const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;width:min(92vw,440px);background:#fff;color:#14181a;border:2.5px solid #14181a;border-radius:14px;box-shadow:4px 4px 0 #14181a;padding:12px 14px;font-size:15px;line-height:1.4';d.innerHTML='Ya estás dentro como <b></b><br><button type="button" style="border:0;background:none;padding:4px 0 0;font:inherit;font-weight:800;color:#0e6650;text-decoration:underline;cursor:pointer">¿No eres tú? Cambiar de cuenta</button>';d.querySelector('b').textContent=YO.email||'tu cuenta';d.querySelector('button').onclick=()=>{track('cambiar_cuenta',{});salir()};document.body.appendChild(d);setTimeout(()=>d.remove(),9000)}
+async function arranque(){track('app_abre',{ref:document.referrer||null});const h=location.hash.replace('#','');if(nube()){try{await iniNube()}catch(e){}if(SB&&!YO){let tuvo=false;try{tuvo=localStorage.getItem('ing_tuvo_cuenta')==='1'}catch(e){}accModo(h==='crear'&&!tuvo?'crear':'entrar');return}try{localStorage.setItem('ing_tuvo_cuenta','1')}catch(e){}await bajar();if(h==='entrar'&&YO)yaDentro()}if(h==='ingrese'||h==='noingrese'){INGPRE=h==='ingrese'?'si':'no';track('correo_click',{correo:'resultado',r:INGPRE})}
  if(h==='crear'||h==='entrar'||h==='ingrese'||h==='noingrese'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}seguir()}
 function seguir(){if(st.car!=null&&st.perf&&st.hrs&&st.niv)page('hoy');else if(st.car!=null&&st.perf&&st.hrs)screen('o4'),meta();else if(!st.nac||!st.dep||!st.sexo)screen('osb');else if(!st.perf)screen('o5');else screen('o1')}
 }
