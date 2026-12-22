@@ -128,6 +128,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
  <main class="w">
   <div class="kpis" id="kpis"></div>
 
+  <h2 class="st sec">Sugerencias y testimonios</h2>
+  <div class="card"><div id="msjk" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px"></div><div id="msjl"></div><p class="note">Las sugerencias también te llegan a info.ingresante@gmail.com. Solo se pueden publicar los testimonios marcados con "Se puede publicar".</p></div>
+
   <h2 class="st sec">Embudo</h2>
   <div class="card"><div class="funnel" id="fun"></div><p class="note">Cada paso cuenta personas distintas (no clicks repetidos).</p></div>
 
@@ -231,6 +234,7 @@ $('#rel').onclick=async()=>{await traer();pinta()};
 async function traer(){if(DEMO){[EV,PF]=demo();EV=EV.filter(e=>!DIAS||new Date(e.ts)>=desde());return}
  const d=DIAS?desde().toISOString():'1970-01-01';EV=[];
  for(let i=0;i<60;i++){const {data,error}=await SB.from('eventos_completos').select('ts,recibido,sesion,visitante,user_id,origen,evento,datos').gte('ts',d).order('ts',{ascending:false}).range(i*1000,i*1000+999);if(error||!data||!data.length)break;EV.push(...data);if(data.length<1000)break}
+ MS=[];try{const {data}=await SB.from('mensajes').select('*').order('creado',{ascending:false}).limit(500);MS=data||[]}catch(e){}
  PF=[];for(let i=0;i<100;i++){const {data,error}=await SB.from('perfiles').select('*').range(i*1000,i*1000+999);if(error||!data||!data.length)break;PF.push(...data);if(data.length<1000)break}}
 function desde(){const x=new Date();if(DIAS===1){x.setHours(0,0,0,0)}else x.setDate(x.getDate()-DIAS);return x}
 
@@ -243,7 +247,11 @@ function bars(id,obj,{n=12,suf='',alt=false,lab=x=>x,asc=false,fk=null}={}){cons
 document.addEventListener('click',e=>{const b=e.target.closest('.bar.clk');if(b){setF(b.dataset.fk,b.dataset.fv);window.scrollTo({top:document.querySelector('.segh').offsetTop-140,behavior:'smooth'})}});
 const prom=(arr,g,v)=>{const s={},c={};arr.forEach(x=>{const k=g(x),y=v(x);if(k==null||y==null)return;s[k]=(s[k]||0)+y;c[k]=(c[k]||0)+1});const o={};for(const k in s)o[k]=s[k]/c[k];return o};
 
-function pinta(){pintaFiltros();const L=EV.filter(e=>e.origen==='landing'),A0=EV.filter(e=>e.origen==='app');
+let MS=[];
+function pintaMsj(){const T=MS.filter(m=>m.tipo==='testimonio'),S=MS.filter(m=>m.tipo==='sugerencia'),pr=T.length?(T.reduce((a,m)=>a+(m.estrellas||0),0)/T.length).toFixed(1):'—';
+ $('#msjk').innerHTML=`<div><b style="font-size:28px">${S.length}</b><br><span class="note">sugerencias</span></div><div><b style="font-size:28px">${T.length}</b><br><span class="note">testimonios</span></div><div><b style="font-size:28px">${pr}</b><br><span class="note">estrellas promedio</span></div>`;
+ $('#msjl').innerHTML=MS.length?MS.slice(0,60).map(m=>`<div style="border-top:1px solid #e2e0d8;padding:10px 0"><div style="font-size:13px;color:#6c7772">${m.tipo==='sugerencia'?'💡 Sugerencia':'⭐ '+(m.estrellas||'—')+'/5'} · ${esc(m.nombre||'')} · ${esc(m.correo||'')} · ${new Date(m.creado).toLocaleString('es-PE',{timeZone:'America/Lima'})}${m.tipo==='testimonio'?(m.publicar?' · <b style="color:#0e6650">Se puede publicar como '+esc(m.nombre_publico||'')+'</b>':' · No publicar'):''}</div><div style="font-size:16px;margin-top:4px">${esc(m.texto||'(sin texto)')}</div></div>`).join(''):'<p class="empty">Todavía no hay mensajes.</p>'}
+function pinta(){try{pintaMsj()}catch(e){}pintaFiltros();const L=EV.filter(e=>e.origen==='landing'),A0=EV.filter(e=>e.origen==='app');
  const pfU={};PF.forEach(p=>pfU[p.user_id]=p);
  const activo=FK.some(k=>FS[k]);const PFS=activo?PF.filter(pasa):PF;const US=new Set(PFS.map(p=>p.user_id));
  const A=activo?A0.filter(e=>e.user_id&&US.has(e.user_id)):A0;

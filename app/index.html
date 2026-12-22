@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0e6650"><meta name="apple-mobile-web-app-title" content="Ingresante"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ingresante · San Marcos</title>
@@ -23,6 +25,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-of
 .btn.w{background:var(--card);color:var(--ink)}
 .lnk{border:0;background:none;color:var(--lb);font-weight:800;text-decoration:underline;padding:10px 0;min-height:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sugb{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;text-align:left;background:var(--pen);color:#14181a;border:2.5px solid var(--blk);border-radius:18px;box-shadow:4px 4px 0 var(--blk);padding:14px 16px;font:inherit;cursor:pointer}
+.sugb:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--blk)}.sugi{font-size:28px;line-height:1}.sugt{flex:1}.sugt b{display:block;font-size:18px}.sugt small{font-size:14px;font-weight:600;opacity:.8}.sugb .tgo{font-size:26px;font-weight:800}
+.msjv{position:fixed;inset:0;z-index:60;background:rgba(10,14,12,.55);display:flex;align-items:flex-end;justify-content:center}.msjv[hidden]{display:none}
+.msjc{width:100%;max-width:520px;background:var(--paper);color:var(--ink);border:3px solid var(--blk);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:msup .28s ease-out}
+@keyframes msup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.msjc h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1.05;margin:0 0 6px}.msjc .mut{margin:0 0 12px}
+.msjc textarea{width:100%;min-height:140px;border:2.5px solid var(--blk);border-radius:14px;padding:12px;font:inherit;font-size:17px;background:var(--card);color:var(--ink);resize:vertical;box-sizing:border-box}
+.msjx{float:right;border:0;background:none;font-size:26px;line-height:1;color:var(--ink);cursor:pointer;padding:0 4px}
+.estr{display:flex;gap:6px;margin:4px 0 14px}.estr button{border:0;background:none;font-size:38px;line-height:1;cursor:pointer;filter:grayscale(1);opacity:.45;padding:0}.estr button.on{filter:none;opacity:1}
+.msjck{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-size:15px;line-height:1.35}.msjck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#0e6650}
+.msjm{font-size:15px;margin:8px 0 0;min-height:20px}.msjok{text-align:center;padding:24px 0 10px}.msjok big{display:block;font-size:54px}.msjok b{display:block;font-size:22px;margin-top:6px}
+.msjno{display:block;margin:10px auto 0;border:0;background:none;font:inherit;font-weight:700;color:var(--mut);text-decoration:underline;cursor:pointer;padding:6px}
 </style>
 <script>
 /* Píxeles de anuncios (Meta y TikTok). Solo eventos: nunca nombres, correos ni respuestas. Solo en ingresante.pe (no en pruebas). */
@@ -818,9 +832,35 @@ let LEE=null;
 function cierraTeo(){if(!LEE)return;const seg=Math.round((Date.now()-LEE.t0)/1000);const t=LEE;LEE=null;if(seg>=2)track('teoria_fin',{curso:t.curso,tema:t.tema,parte:t.parte,seg:Math.min(seg,3600)})}
 function screen(id){if(id==='o2'||id==='o4')cargaBanco();cierraTeo();if(id==='oex')pintaEx();if(id==='osb')pintaSb();if(id!=='app')track('pantalla',{p:id});$('#sh').className='sheet';$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#app').classList.toggle('on',id==='app');window.scrollTo(0,0)}
 $$('[data-ic]').forEach(e=>e.innerHTML=I(e.dataset.ic));
+
+/* ===== SUGERENCIAS Y TESTIMONIOS ===== */
+let MSJ=null,EST=0;
+function abreMsj(tipo){MSJ=tipo;EST=0;const b=$('#msjb');
+ b.innerHTML=tipo==='sug'?`<h2 id="msjt">💡 Sugerencias</h2><p class="mut">¿Qué le cambiarías o agregarías a Ingresante? Leemos cada mensaje.</p><textarea id="msjtx" maxlength="2000" placeholder="Escribe tu sugerencia…"></textarea><p class="msjm" id="msjm"></p><button class="btn" id="msjgo">Enviar</button>`
+ :`<h2 id="msjt">¿Cómo te va con Ingresante? 😊</h2><p class="mut">Toca de 1 a 5 estrellas.</p><div class="estr" id="estr">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} estrellas">⭐</button>`).join('')}</div><p style="margin:0 0 8px;font-weight:700">Cuéntanos tu experiencia, lo bueno y lo que no te gustó:</p><textarea id="msjtx" maxlength="2000" placeholder="Escribe aquí…"></textarea><label class="msjck"><input type="checkbox" id="msjpub"><span>Pueden publicar mi comentario con mi nombre y la inicial de mi apellido (ej.: "Lucía M.")</span></label><p class="msjm" id="msjm"></p><button class="btn" id="msjgo">Enviar</button><button class="msjno" id="msjno">Ahora no</button>`;
+ $('#msjv').hidden=false;$('#msjx').onclick=()=>{if(MSJ==='tes')track('testimonio_cerrado',{});cierraMsj()};$('#msjv').onclick=e=>{if(e.target.id==='msjv'){if(MSJ==='tes')track('testimonio_cerrado',{});cierraMsj()}};
+ if(tipo==='tes'){$$('#estr button').forEach(x=>x.onclick=()=>{EST=+x.dataset.n;$$('#estr button').forEach(y=>y.classList.toggle('on',+y.dataset.n<=EST))});$('#msjno').onclick=()=>{track('testimonio_cerrado',{});cierraMsj()}}
+ $('#msjgo').onclick=mandaMsj;setTimeout(()=>{try{tipo==='sug'&&$('#msjtx').focus()}catch(e){}},300)}
+function cierraMsj(){$('#msjv').hidden=true;MSJ=null}
+
+function inicialNombre(){const n=(st.nombres||'').trim().split(/\s+/)[0]||'';const a=(st.apellidos||'').trim();return n+(a?' '+a[0].toUpperCase()+'.':'')}
+async function mandaMsj(){const tx=($('#msjtx').value||'').trim(),m=$('#msjm'),b=$('#msjgo');m.textContent='';
+ if(MSJ==='sug'&&tx.length<3){m.textContent='Escribe tu sugerencia.';return}
+ if(MSJ==='tes'&&!EST){m.textContent='Toca las estrellas para calificar.';return}
+ const fila={tipo:MSJ==='sug'?'sugerencia':'testimonio',texto:tx||null,estrellas:MSJ==='tes'?EST:null,publicar:MSJ==='tes'?!!$('#msjpub').checked:false,nombre_publico:MSJ==='tes'?inicialNombre():null};
+ b.disabled=true;b.textContent='Enviando…';let ok=true;
+ if(SB&&YO){try{const r=await SB.from('mensajes').insert(Object.assign({user_id:YO.id,correo:YO.email||null,nombre:st.nombre||null},fila));if(r.error)ok=false;else{try{SB.functions.invoke('aviso_mensaje',{body:{tipo:fila.tipo}})}catch(e){}}}catch(e){ok=false}}
+ if(!ok){b.disabled=false;b.textContent='Enviar';m.textContent='No se pudo enviar. Revisa tu internet e intenta otra vez.';return}
+ track(MSJ==='sug'?'sugerencia_enviada':'testimonio_enviado',{estrellas:fila.estrellas,publicar:fila.publicar,largo:tx.length});
+ if(MSJ==='tes'){st.tes_ts=Date.now();save()}
+ $('#msjb').innerHTML=`<div class="msjok"><big>💛</big><b>¡Gracias!</b><p class="mut" style="margin:8px 0 18px">${MSJ==='sug'?'Leemos cada sugerencia para mejorar Ingresante.':'Tu opinión nos ayuda a mejorar para todos.'}</p><button class="btn" id="msjfin">Listo</button></div>`;$('#msjfin').onclick=cierraMsj}
+function quizaTestimonio(){try{if(page._tes||!YO)return;const lunes=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Lima'})).getDay()===1;
+ const dias=Object.keys(st.dias||{}).length,ult=st.tes_ts||0,vis=st.tes_vis||0,ahora=Date.now();
+ if(!lunes||dias<3||ahora-ult<28*864e5||ahora-vis<6*864e5)return;page._tes=true;st.tes_vis=ahora;save();track('testimonio_visto',{dias});setTimeout(()=>abreMsj('tes'),900)}catch(e){}}
 function perfil(){const c=car(),pf=(PERF.find(x=>x[0]===st.perf)||[,'—'])[1];
  const row=(ic,t,v,id,bt)=>`<div class="pfr"><span class="pfi">${I(ic)}</span><span class="pft"><small>${t}</small><b>${v}</b></span>${id?`<button class="pfx" id="${id}">${bt}</button>`:''}</div>`;
- $('#pfc').innerHTML=`<div class="card pfk">
+ $('#pfc').innerHTML=`<button class="sugb" id="pfsug" style="margin:0 0 14px"><span class="sugi">💡</span><span class="sugt"><b>Sugerencias</b><small>Ayúdanos a mejorar Ingresante</small></span><span class="tgo">›</span></button>
+ <div class="card pfk">
  ${row('perfil','Tu nombre',esc(st.nombre||'—'),'','')}
  ${row('pin','Sobre ti',[st.nac?'Naciste en '+st.nac:'',st.dep||''].filter(Boolean).join(' · ')||'—','pfsb','Cambiar')}
  ${row('teo','Universidad','San Marcos','','')}
@@ -843,7 +883,7 @@ function perfil(){const c=car(),pf=(PERF.find(x=>x[0]===st.perf)||[,'—'])[1];
  <button class="btn pfout" id="pfout">Cerrar sesión</button><p class="mut" id="pfoutm" style="text-align:center;font-size:14px;margin:8px 0 0"></p>
  <button class="lnk pfrs" id="pfrs">Borrar todo y empezar de cero</button>`;
  $$('#pfc [data-p]').forEach(b=>b.onclick=()=>page(b.dataset.p));
- $('#pfsb').onclick=()=>screen('osb');$('#pfcar').onclick=()=>screen('o2');$('#pfhrs').onclick=()=>screen('o3');$('#pfper').onclick=()=>screen('o5');$('#pfex').onclick=()=>screen('oex');
+ $('#pfsug').onclick=()=>{track('sugerencia_abre',{});abreMsj('sug')};$('#pfsb').onclick=()=>screen('osb');$('#pfcar').onclick=()=>screen('o2');$('#pfhrs').onclick=()=>screen('o3');$('#pfper').onclick=()=>screen('o5');$('#pfex').onclick=()=>screen('oex');
  $('#pfdx').onclick=()=>screen('dx');
  $('#pfout').onclick=()=>{if(YO)salir();else $('#pfoutm').textContent='Tu avance se guarda en este equipo. Cerrar sesión se activa cuando entres con tu cuenta.'};
  if(YO){$('#pfpw').onclick=()=>{$('#pfpwf').hidden=!$('#pfpwf').hidden};
@@ -923,7 +963,7 @@ function pintaIng(){const h=$('#hing');if(!h)return;h.hidden=!examPaso();if(h.hi
  if(INGPRE){const b=$(`#hing .ingb button[data-r="${INGPRE}"]`);INGPRE=null;if(b)b.click()}
  $('#ingok').onclick=()=>{const pts=parseFloat(($('#ingpts').value||'').replace(',','.'))||null;st.resultado={ingreso:r==='si',puntaje:pts,examen:st.exam,ts:Date.now()};save();track('resultado_examen',st.resultado);guardaPerfil();if(SB&&YO){SB.from('resultados').upsert({user_id:YO.id,examen:st.exam,ingreso:r==='si',puntaje:pts,carrera:car().n,fuente:'app',respondido:new Date().toISOString()}).then(()=>{},()=>{})}
   h.innerHTML=r==='si'?'<b class="st" style="font-size:26px">¡Felicitaciones, cachimbo!</b><p class="mut" style="margin:4px 0 0">Gracias por contarnos.</p>':'<b class="st" style="font-size:26px">Gracias por contarnos</b><p class="mut" style="margin:4px 0 0">Si vas por la siguiente, actualiza tu fecha de examen en Mi perfil y seguimos.</p>'}}
-function hoy(){pintaExi();pintaIng();const he=$('#hev');if(he){const E=evento();he.innerHTML=`<span class="hdxi">${I('simu')}</span><span><b>${E.esHoy&&!E.hecho?'¡Hoy es día de evento!':E.hecho?'Ya diste el evento de esta semana':E.mes?'Este domingo: examen simulado':'Este domingo: '+esc(E.tit)}</b><small>${E.hecho?E.hecho.ok+'/'+E.hecho.n+' bien':E.esHoy?esc(E.tit):E.fecha+' · '+(E.dias===1?'falta 1 día':'faltan '+E.dias+' días')}</small></span><span class="tgo">›</span>`;he.onclick=()=>page('simu')}const hx=$('#hdx');if(hx){hx.hidden=!!st.dx;hx.onclick=()=>screen('dx')}const P=plan();const d=P[dsel];const L0=lunes();const fe=i=>{const x=new Date(L0);x.setDate(x.getDate()+i);return x};
+function hoy(){quizaTestimonio();pintaExi();pintaIng();const he=$('#hev');if(he){const E=evento();he.innerHTML=`<span class="hdxi">${I('simu')}</span><span><b>${E.esHoy&&!E.hecho?'¡Hoy es día de evento!':E.hecho?'Ya diste el evento de esta semana':E.mes?'Este domingo: examen simulado':'Este domingo: '+esc(E.tit)}</b><small>${E.hecho?E.hecho.ok+'/'+E.hecho.n+' bien':E.esHoy?esc(E.tit):E.fecha+' · '+(E.dias===1?'falta 1 día':'faltan '+E.dias+' días')}</small></span><span class="tgo">›</span>`;he.onclick=()=>page('simu')}const hx=$('#hdx');if(hx){hx.hidden=!!st.dx;hx.onclick=()=>screen('dx')}const P=plan();const d=P[dsel];const L0=lunes();const fe=i=>{const x=new Date(L0);x.setDate(x.getDate()+i);return x};
  const t0=new Date();t0.setHours(0,0,0,0);const fs=fe(dsel);const dif=Math.round((fs-t0)/864e5);
  $('#hdia').textContent=`${DL[dsel]} ${fs.getDate()} de ${MES[fs.getMonth()]}`+(d.h?` · ${fmt(d.h)} ${d.h==1?"hora":"horas"}`:'');
  $('#htit').textContent=dif===0?'Hoy te toca':dif===1?'Mañana te toca':dif===-1?'Ayer te tocó':dif<0?`El ${DL[dsel].toLowerCase()} te tocó`:`El ${DL[dsel].toLowerCase()} te toca`;
@@ -1137,5 +1177,6 @@ async function arranque(){track('app_abre',{ref:document.referrer||null});const 
 function seguir(){if(st.car!=null&&st.perf&&st.hrs&&st.niv)page('hoy');else if(st.car!=null&&st.perf&&st.hrs)screen('o4'),meta();else if(!st.nac||!st.dep||!st.sexo)screen('osb');else if(!st.perf)screen('o5');else screen('o1')}
 }
 </script>
+<div class="msjv" id="msjv" hidden><div class="msjc" role="dialog" aria-modal="true" aria-labelledby="msjt"><button class="msjx" id="msjx" aria-label="Cerrar">✕</button><div id="msjb"></div></div></div>
 </body>
 </html>
