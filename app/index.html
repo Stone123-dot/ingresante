@@ -287,27 +287,35 @@ window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',
 .mini .bar2 i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--inkb)}
 .mini .bar2 em{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--red);border-radius:2px}
 </style>
+<style>
+.nav button:not(.on) .i3{filter:saturate(.45);opacity:.72}
+#app.enhoy .top{display:none}
+.hcie{background:light-dark(#d5eadf,#1c3a30);border-radius:0 0 44px 44px;padding:14px 20px 0;margin:0 -18px}
+.htop{display:flex;align-items:center;gap:12px}.htop>div{flex:1;min-width:0;line-height:1.2}.htop small{display:block;font-size:14.5px;color:light-dark(#4b5a53,#a7b8b1);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.htop b{font-size:clamp(16px,4.8vw,19px);font-weight:800}.hra{display:flex;align-items:center;gap:3px}.hra img{width:26px;height:26px}
+.hesc{position:relative;height:210px;margin:2px -20px -16px}.hesc:not(.sin){-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}.hesc canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .3s}.hesc.viva canvas{opacity:1}.hesc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.hesc.viva img,.hesc.sin img{visibility:hidden}
+.hfoc{padding:24px 6px 0;text-align:center}.hfoc h1{font-size:clamp(33px,10.4vw,41px);line-height:1.17;margin:-2px 0 0;text-wrap:balance}.hfoc p{margin:3px 0 14px;color:var(--mut);font-size:17px;line-height:1.3}.hfoc .btn{min-height:60px;font-size:21px}
+#hexi,#hing{margin:18px 0 4px}.nav .brand{align-self:flex-start}.hlue{padding:14px 0 0;min-height:58px;display:flex;justify-content:center;align-items:center;gap:4px 14px;flex-wrap:wrap}.hlue[hidden]{display:none}.hlue>b{font-size:15px;color:var(--mut)}
+.cu{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink);border:0;background:none;padding:0;min-height:44px;text-align:left}button.cu{cursor:pointer}.cu .i3{width:32px;height:32px;flex:none}.cu svg.si{width:22px;height:22px;background:#14805f;border-radius:50%;padding:4px;flex:none}
+.hsem{margin:14px 0 0;background:light-dark(#ebe7da,#18261f);border-radius:22px;padding:14px 12px}.hsem .h{display:flex;align-items:center;gap:2px;padding:0 6px;font-weight:800;font-size:16px;margin:-10px 0 -4px}.hsem .h span{min-width:0}.hsem .h button{border:0;background:none;font:inherit;color:var(--mut);min-height:44px;cursor:pointer;padding:0}.hsem .h .cn{width:30px;font-size:24px;line-height:1;border:0;background:none;box-shadow:none;border-radius:8px}.hsem .h .cn:first-child{margin-left:-10px}.hsem .h #hver{margin-left:auto;font-weight:700;font-size:15px;color:var(--lb);text-decoration:underline}
+.hdias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.hdias button{border:0;background:none;padding:6px 0;display:grid;justify-items:center;gap:4px;font:inherit;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}.hdias i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;color:var(--ink);background:var(--paper);border:2.5px solid transparent}.hdias .ya i{background:#14805f}.hdias .hoy{color:var(--ink)}.hdias .hoy:not(.ya) i{background:var(--pen);color:#14181a}.hdias [aria-pressed=true] i{border-color:light-dark(#14181a,#f1f0ea)}.hdias svg{width:17px;height:17px}
+.htoc{border-top:1.5px solid light-dark(#d6d1c1,#2a3d36);margin:8px 6px 0;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.htoc>b{flex-basis:100%;font-size:15px}.htoc .cu{font-size:15px;font-weight:600}.htoc .cu .i3{width:28px;height:28px}
+.hoja{position:fixed;inset:0;z-index:60;background:#14181a99;display:grid;align-items:end}.hoja[hidden]{display:none}.hoja>div{background:var(--paper);border-radius:26px 26px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));max-height:94%;overflow-y:auto;outline:0}.hoja h2{font-size:30px;margin:0 0 8px}.hoja .btn{margin-top:18px}
+.hli{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1.5px solid var(--rule);padding:12px 2px;font:inherit;font-size:17px;color:var(--ink);min-height:66px;cursor:pointer}.hli .i3{width:38px;height:38px;flex:none}.hli>span{flex:1;min-width:0;line-height:1.25}.hli b{display:block}.hli small{display:block;color:var(--mut);font-size:15px}.hli em{display:block;height:9px;border-radius:9px;background:var(--rule);overflow:hidden;margin-top:7px}.hli em i{display:block;height:100%;background:var(--inkb)}.hli>i:last-child{font-style:normal;font-size:22px;color:var(--mut)}.hnota{margin:14px 2px 0;color:var(--mut);font-size:15px}
+@media(min-width:900px){#app.enhoy .main{max-width:1180px;padding:26px 34px}.hgr{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:0 34px;align-items:start}.hiz{background:light-dark(#d5eadf,#1c3a30);border-radius:30px;padding-bottom:36px}.hcie{background:none;margin:0;padding:20px 26px 0}.hcie .htop b{font-size:20px}.hesc{height:clamp(250px,46vh,390px);margin:0 -26px}.hfoc{padding:14px 24px 0}.hfoc h1{font-size:50px}.hfoc p{font-size:19px;color:light-dark(#4b5a53,#a7b8b1)}.hfoc .btn{width:340px;margin:0 auto}.hlue{padding:12px 8px 0;flex-direction:column;align-items:flex-start;gap:4px}.hlue>b{font-size:18px;color:var(--ink)}.hlue .cu{font-size:18px;gap:12px;min-height:54px}.hlue .cu .i3{width:44px;height:44px}.hsem{margin-top:26px;padding:20px 16px}.htoc .cu{flex-basis:100%}.hoja{align-items:center;justify-items:center}.hoja>div{width:460px;border-radius:26px}}
+</style>
 <section class="pg on" id="p-hoy">
-<div class="cols"><div>
-<div class="cal"><div class="calh"><button class="cn" id="cprev" aria-label="Semana anterior">‹</button><div><b class="st">Mi calendario de estudio</b><small id="cmes"></small></div><button class="cn" id="cnext" aria-label="Semana siguiente">›</button></div>
-<div class="sem" id="sem"></div>
-<p class="mut" style="font-size:13px;margin:6px 0 0;text-align:center">Toca un día para ver qué estudias</p></div>
-<div class="hero" style="margin-top:14px"><div class="hand" style="color:var(--pen);font-size:22px" id="hdia"></div><h2 class="st" id="htit">Hoy te toca</h2><div id="hblk"></div></div>
-<p class="hand" style="font-size:21px;margin:10px 0 0;text-align:center" id="hsem"></p>
-<div style="text-align:center;margin-top:8px"><button class="btn w" data-p="hor" style="width:auto;padding:0 22px"><i data-ic="prac"></i> Armar mi horario</button></div>
+<div class="hgr"><div class="hiz">
+<div class="hcie"><div class="htop"><div><small id="hsal"></small><b id="hdia"></b></div><span class="hra" title="Racha de aciertos"><img src="w/ic/racha.webp" width="224" height="224" alt="Racha de aciertos"><b id="hrac">0</b></span><button class="pfb" data-p="perfil" aria-label="Mi perfil"><i data-ic="perfil"></i></button></div>
+<div class="hesc" id="hesc"><img id="hescf" src="w/ic/hoy_x.webp" width="700" height="560" alt=""></div></div>
+<div class="hfoc"><h1 class="st" id="htit">Hoy te toca</h1><p id="hsub"></p><button class="btn" id="hgo"></button></div>
 </div><div>
-<h2 class="st h2 hmeta-t">Tu meta</h2>
-<div class="card hmeta"><div id="hfrase"></div>
-<div class="mini" style="margin-top:14px"><div class="bar2"><i id="hbar"></i></div><span style="font-size:24px"><i data-ic="meta"></i></span></div>
-<button class="lnk" data-p="prog" style="margin-top:6px">Ver mi avance por curso →</button></div>
-<span id="hhoy" hidden></span><span id="hmt" hidden></span><span id="hnote" hidden></span>
-<h2 class="st h2">Repasa tus errores</h2>
-<div class="card" id="herr"></div>
 <div class="card ingc exc" id="hexi" hidden></div>
 <div class="card ingc" id="hing" hidden></div>
-<button class="card hdx" id="hev"></button>
-<button class="card hdx" id="hdx"><span class="hdxi"><i data-ic="brujula"></i></span><span><b>¿Cuánto sacarías hoy?</b><small>Haz el diagnóstico cuando quieras · unos 20 min</small></span><span class="tgo">›</span></button>
+<div class="hlue" id="hblk"></div>
+<div class="hsem"><div class="h"><button class="cn" id="cprev" aria-label="Semana anterior">‹</button><span id="cmes">Tu semana</span><button class="cn" id="cnext" aria-label="Semana siguiente">›</button><button id="hver">Mi avance</button></div>
+<div class="hdias" id="sem"></div><div class="htoc" id="htoc" aria-live="polite"></div></div>
 </div></div>
+<div class="hoja" id="hav" hidden><div role="dialog" aria-modal="true" aria-label="Mi avance" tabindex="-1" id="havc"></div></div>
 </section>
 
 <!-- CURSOS -->
@@ -883,7 +891,7 @@ function quizaTestimonio(){try{if(page._tes||!YO)return;const lunes=new Date(new
  if(!lunes||dias<3||ahora-ult<28*864e5||ahora-vis<6*864e5)return;page._tes=true;st.tes_vis=ahora;save();track('testimonio_visto',{dias});setTimeout(()=>abreMsj('tes'),900)}catch(e){}}
 // f = chica, m = chico, prefiere no decir o sin dato = silueta
 const caraIc=()=>({f:'perfila',m:'perfil'})[st.sexo]||'perfiln';
-const pintaCara=()=>{const b=$('.pfb i');if(b)b.innerHTML=`<img class="ic i3" src="w/ic/${caraIc()}.webp" width="224" height="224" alt="">`};
+const pintaCara=()=>{for(const b of $$('.pfb i'))b.innerHTML=`<img class="ic i3" src="w/ic/${caraIc()}.webp" width="224" height="224" alt="">`};
 function perfil(){pintaCara();const c=car(),pf=(PERF.find(x=>x[0]===st.perf)||[,'—'])[1];
  const fila=(ic,t,v,at)=>`<button class="pff" ${at}>${ic?`<img src="w/ic/${ic}.webp" width="224" height="224" alt="">`:''}<span>${t}${v?`<b>${v}</b>`:''}</span><i aria-hidden="true">›</i></button>`;
  $('#pfc').innerHTML=`<div class="carnet"><span class="cfoto"><img src="w/ic/${caraIc()}.webp" width="224" height="224" alt=""></span><div><small>Postulante a San Marcos</small><h2 class="st">${esc(st.nombre||'—')}</h2><b>${esc(c.n)}</b></div></div>
@@ -907,8 +915,8 @@ function perfil(){pintaCara();const c=car(),pf=(PERF.find(x=>x[0]===st.perf)||[,
    const r=await SB.auth.updateUser({password:a});m.textContent=r.error?msgE(r.error):'Listo, contraseña cambiada.';if(!r.error){$('#pfn1').value=''}}}
  const r=$('#pfrs');r.onclick=()=>{if(!r.dataset.ok){r.dataset.ok=1;r.textContent='¿Seguro? Se borra todo tu avance. Toca otra vez para confirmar';return}
   if(SB&&YO){SB.from('progreso').delete().eq('user_id',YO.id).then(()=>{try{localStorage.removeItem(K)}catch(e){}location.reload()});return}try{localStorage.removeItem(K)}catch(e){}location.reload()}}
-function page(p){if(!BOK){$('#carga').hidden=false;cargaBanco().then(()=>{$('#carga').hidden=true;page(p)});return}cierraTeo();track('pantalla',{p});screen('app');$$('.pg').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));const NP={curso:'cursos',teoc:'teo',lib:'teo',prog:'hoy',hor:'hoy'};$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===(NP[p]||p)));
- $('#tr').textContent=st.racha;$('#tx').textContent=st.xp;if(p==='hoy'&&!page._en){woff=0;dsel=(new Date().getDay()+6)%7}({hoy,cursos,simu,prog,teo,hor:horario,perfil,animo}[p]||(()=>{}))();window.scrollTo(0,0)}
+function page(p){if(!BOK){$('#carga').hidden=false;cargaBanco().then(()=>{$('#carga').hidden=true;page(p)});return}cierraTeo();track('pantalla',{p});screen('app');$('#app').classList.toggle('enhoy',p==='hoy');$$('.pg').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));const NP={curso:'cursos',teoc:'teo',lib:'teo',prog:'hoy',hor:'hoy'};$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===(NP[p]||p)));
+ $('#tr').textContent=st.racha;$('#tx').textContent=st.xp;if(p==='hoy'&&!page._en){hsel=1;hoff=0}({hoy,cursos,simu,prog,teo,hor:horario,perfil,animo}[p]||(()=>{}))();window.scrollTo(0,0)}
 $$('[data-p]').forEach(b=>b.onclick=()=>{if(b.dataset.p==='animo')track('motivacion_click',{});page(b.dataset.p)});
 $$('[data-go]').forEach(b=>b.onclick=()=>screen(b.dataset.go));
 
@@ -960,9 +968,8 @@ function plan(){const A=area().c;const W={f:.6,m:1,c:1.5,n:1};const H=hor();
   const bl=[];cur.forEach(x=>{let h=x.h;while(h>0){const t=Math.min(h,h>=3?1.5:h);bl.push({k:x.k,h:t});h-=t}});
   lib.forEach(x=>x.u=0);bl.forEach(b=>{const m=lib.reduce((m,x)=>x.u/x.h<m.u/m.h?x:m,lib[0]);m.b.push(b);m.u+=b.h})}
  return d}
-let dsel=Math.max(0,(new Date().getDay()+6)%7),woff=0;
+let hsel=1,hoff=0; // día elegido en el calendario mini (0 = hoy, 1 = mañana) y semana que se mira
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const lunes=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+woff*7);return d};
 function examPaso(){if(!st.exam||st.resultado)return false;const d=diasAlEx();if(d!==null)return d<=-2;const [a,m]=st.exam.split('-').map(Number);return new Date()>new Date(a,m,15)}
 function pintaExi(){const h=$('#hexi');if(!h)return;const d=diasAlEx();h.hidden=!(d===0||d===1);if(h.hidden)return;
  let n=0,ok=0;Object.values(st.hist).forEach(x=>{n+=x.n;ok+=x.ok});const err=n-ok,dias=Object.keys(st.dias).length,hrs=Math.round((st.mins||0)/60);
@@ -979,25 +986,50 @@ function pintaIng(){const h=$('#hing');if(!h)return;h.hidden=!examPaso();if(h.hi
  if(INGPRE){const b=$(`#hing .ingb button[data-r="${INGPRE}"]`);INGPRE=null;if(b)b.click()}
  $('#ingok').onclick=()=>{const pts=parseFloat(($('#ingpts').value||'').replace(',','.'))||null;st.resultado={ingreso:r==='si',puntaje:pts,examen:st.exam,ts:Date.now()};save();track('resultado_examen',st.resultado);guardaPerfil();if(SB&&YO){SB.from('resultados').upsert({user_id:YO.id,examen:st.exam,ingreso:r==='si',puntaje:pts,carrera:car().n,fuente:'app',respondido:new Date().toISOString()}).then(()=>{},()=>{})}
   h.innerHTML=r==='si'?'<b class="st" style="font-size:26px">¡Felicitaciones, cachimbo!</b><p class="mut" style="margin:4px 0 0">Gracias por contarnos.</p>':'<b class="st" style="font-size:26px">Gracias por contarnos</b><p class="mut" style="margin:4px 0 0">Si vas por la siguiente, actualiza tu fecha de examen en Mi perfil y seguimos.</p>'}}
-function hoy(){pintaCara();quizaTestimonio();pintaExi();pintaIng();const he=$('#hev');if(he){const E=evento();he.innerHTML=`<span class="hdxi">${I('simu')}</span><span><b>${E.esHoy&&!E.hecho?'¡Hoy es día de evento!':E.hecho?'Ya diste el evento de esta semana':E.mes?'Este domingo: examen simulado':'Este domingo: '+esc(E.tit)}</b><small>${E.hecho?E.hecho.ok+'/'+E.hecho.n+' bien':E.esHoy?esc(E.tit):E.fecha+' · '+(E.dias===1?'falta 1 día':'faltan '+E.dias+' días')}</small></span><span class="tgo">›</span>`;he.onclick=()=>page('simu')}const hx=$('#hdx');if(hx){hx.hidden=!!st.dx;hx.onclick=()=>screen('dx')}const P=plan();const d=P[dsel];const L0=lunes();const fe=i=>{const x=new Date(L0);x.setDate(x.getDate()+i);return x};
- const t0=new Date();t0.setHours(0,0,0,0);const fs=fe(dsel);const dif=Math.round((fs-t0)/864e5);
- $('#hdia').textContent=`${DL[dsel]} ${fs.getDate()} de ${MES[fs.getMonth()]}`+(d.h?` · ${fmt(d.h)} ${d.h==1?"hora":"horas"}`:'');
- $('#htit').textContent=dif===0?'Hoy te toca':dif===1?'Mañana te toca':dif===-1?'Ayer te tocó':dif<0?`El ${DL[dsel].toLowerCase()} te tocó`:`El ${DL[dsel].toLowerCase()} te toca`;
- const a=fe(0),z=fe(6);$('#cmes').textContent=a.getMonth()===z.getMonth()?`${a.getDate()} al ${z.getDate()} de ${MES[z.getMonth()]}`:`${a.getDate()} de ${MES[a.getMonth()]} al ${z.getDate()} de ${MES[z.getMonth()]}`;
- $('#cprev').onclick=()=>{woff--;hoy()};$('#cnext').onclick=()=>{woff++;hoy()};
- const hecho=st.dias[todayKey()]||0;
- $('#hblk').innerHTML=!d.h?`<div class="blk first"><span class="t">${I('luna')}</span><span><b>Día de descanso</b><small>Descansar también es parte del plan</small></span></div>`:d.sim?`<button class="blk first" id="hsim"><span class="t">${fmt(d.h)}h</span><span><b>${I('simu')} Simulacro completo</b><small>Como el día del examen</small></span><span class="ck">›</span></button>`:d.b.map((b,i)=>`<button class="blk ${i===0?'first':''}" data-c="${esc(b.k)}"><span class="t">${fmt(b.h)}h</span><span><b>${ICO[b.k]||''} ${esc(b.k)}</b><small>${NIVT[nivel(b.k)][0]} · ${Math.round(b.h*12)} preguntas aprox.</small></span><span class="ck">›</span></button>`).join('');
- $$('#hblk [data-c]').forEach(b=>b.onclick=()=>practica(b.dataset.c));const hs=$('#hsim');if(hs)hs.onclick=()=>simular(false);
- $('#sem').innerHTML=DIAS.map((x,i)=>{const f=fe(i);const es=+f===+t0;return `<button class="d ${i===dsel?'on':''} ${es?'hoy':''} ${P[i].sim||!P[i].h?'dom':''}" data-d="${i}"><b>${es?'Hoy':x}</b><i>${f.getDate()}</i><small>${P[i].sim?'Simulacro':P[i].h?fmt(P[i].h)+' h':'Descanso'}</small></button>`}).join('');
- $$('.d').forEach(b=>b.onclick=()=>{dsel=+b.dataset.d;hoy()});
- const sem=P.reduce((s,x)=>s+x.h,0);
- $('#hsem').textContent=`${fmt(sem)} h a la semana · hoy llevas ${hecho} preguntas`;
- const e=estimado(),m=car().m27,fal=Math.max(0,Math.ceil((m-e)/21));$('#hhoy').textContent=Math.round(e)+' pts';$('#hmt').textContent=Math.round(m)+' pts';$('#hbar').style.width=Math.min(100,e/m*100)+'%';
- $('#hfrase').innerHTML=fal?`<div class="hnum">${fal}</div><div class="hlbl">preguntas bien te faltan<br>para <b>${esc(car().n)}</b></div>`:`<div class="hnum">¡Ya!</div><div class="hlbl">Te alcanza para <b>${esc(car().n)}</b>.<br>Ahora a no bajar.</div>`;
- $('#hnote').textContent=fal?'Cada pregunta bien suma 20 puntos. Mientras más practicas, más se llena la barra.':'Sigue practicando para asegurar tu vacante.';
- const err=Object.entries(st.hist).filter(([i,h])=>h.last===0);
- $('#herr').innerHTML=err.length?`<b>${err.length} preguntas que fallaste</b><p class="mut" style="margin:2px 0 10px;font-size:15px">Volver a ellas es lo que más sube tu puntaje.</p><button class="btn" id="herrb">Repasar ahora</button>`:`<b>Nada pendiente</b><p class="mut" style="margin:2px 0 0;font-size:15px">Cuando falles una pregunta, aparecerá aquí para repasarla.</p>`;
- const eb=$('#herrb');if(eb)eb.onclick=()=>{const ids=new Set(err.map(x=>x[0]));const qs=B.q.filter(q=>ids.has(q.i)).slice(0,10);ses({modo:'prac',qs,tit:'Repaso de errores'})}}
+// Pantalla Hoy: el avatar con el curso que toca, un botón, lo que más hay hoy y el calendario mini.
+const NMC={'Habilidad Lógico-Matemática':'Lógico-Matemática','Habilidad Verbal':'Verbal'},nomc=c=>NMC[c]||c;
+const HSI='<svg class="si" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Hecho"><path d="M4 11l4 4 8-10"/></svg>';
+const HE={m:null,k:'',h:0}; // escena 3D viva (w/hoy.js); si no carga, queda la imagen
+const icSrc=c=>((ICO[c]||'').match(/src="([^"]+)"/)||[])[1]||'w/ic/prac.webp';
+// Un curso de hoy se marca como hecho cuando ya respondió 10 preguntas suyas hoy (lo que trae una práctica).
+function hechosHoy(cs){const h0=new Date();h0.setHours(0,0,0,0);const n={};for(const h of Object.values(st.hist))if(h.ts>=+h0)n[h.c]=(n[h.c]||0)+1;return cs.filter(c=>(n[c]||0)>=10)}
+function repasaErr(){const ids=new Set(Object.entries(st.hist).filter(([i,h])=>h.last===0).map(x=>x[0]));ses({modo:'prac',qs:B.q.filter(q=>ids.has(q.i)).slice(0,10),tit:'Repaso de errores'})}
+function escenaHoy(d){const k=JSON.stringify([d.fotos,d.descansa,d.sexo]),el=$('#hesc');el.classList.toggle('sin',!!d.descansa||(d.fotos.length>0&&d.hecho>=d.fotos.length));
+ const pon=()=>{const D={cursos:d.fotos,sexo:d.sexo,descansa:d.descansa};if(HE.cl===d.clave&&d.hecho>HE.h){HE.m.poner({...D,hecho:HE.h});HE.m.avanza(d.hecho)}else if(HE.k!==k||HE.h!==d.hecho)HE.m.poner({...D,hecho:d.hecho});HE.k=k;HE.h=d.hecho;HE.cl=d.clave};
+ if(HE.m)return pon();HE.sig=pon;if(!HE.p)HE.p=import('./w/hoy.js').then(m=>m.montar(el)).then(m=>{HE.m=m;HE.sig()}).catch(()=>{})}
+// plan() se reacomoda con cada respuesta. Los cursos de hoy se quedan fijos hasta mañana (o hasta que cambie su horario), para que el día se pueda completar.
+function fijaHoy(d,dia){if(d.sim||!d.b.length)return;const k=JSON.stringify([dia,st.nombre,st.car,st.hrs,st.hor]);try{const g=JSON.parse(localStorage.getItem('ing_hoy')||'null');if(g&&g.k===k&&g.b.length)d.b=g.b;else localStorage.setItem('ing_hoy',JSON.stringify({k,b:d.b}))}catch(e){}}
+function hoy(){pintaCara();quizaTestimonio();pintaExi();pintaIng();const PL=plan(),t0=new Date();t0.setHours(0,0,0,0);
+ const fe=k=>{const x=new Date(t0);x.setDate(x.getDate()+k);return x},wi=f=>(f.getDay()+6)%7,de=k=>PL[wi(fe(k))],ky=f=>f.getFullYear()+'-'+(f.getMonth()+1)+'-'+f.getDate(),uni=d=>[...new Set(d.b.map(b=>b.k))];
+ fijaHoy(PL[wi(t0)],ky(t0));const d=de(0),E=evento(),ev=E.esHoy&&!E.hecho,cs=d.h&&!d.sim?uni(d):[],ya=hechosHoy(cs),fal=cs.filter(c=>!ya.includes(c)),err=Object.values(st.hist).filter(h=>h.last===0).length,nb=(st.nombre||'').trim().split(/\s+/)[0],sx=st.sexo==='f'||st.sexo==='m'?st.sexo:'x';
+ const chip=c=>`<button class="cu" data-c="${esc(c)}">${ICO[c]||''}${esc(nomc(c))}</button>`,sim=`<button class="cu" data-s="1">${I('simu')}Simulacro completo</button>`;
+ $('#hsal').textContent=nb?'Hola, '+nb:'Hola';$('#hdia').textContent=`${DL[wi(t0)]} ${t0.getDate()} de ${MES[t0.getMonth()]}`;$('#hrac').textContent=st.racha;
+ const go=(t,s,b,f,w)=>{$('#htit').textContent=t;$('#hsub').textContent=s;const g=$('#hgo');g.textContent=b;g.classList.toggle('w',!!w);g.onclick=f},practicar=()=>page('cursos');
+ let fotos=[],hecho=0,desc=false,lue='';
+ if(ev){fotos=['w/ic/simu.webp'];go(E.mes?'Hoy es el evento del mes':'Hoy es día de evento',E.mes?'Examen simulado de admisión':`Temas ${E.a} al ${E.z} de cada curso`,'Ver el evento',()=>page('simu'));lue=d.sim?'<b>También hoy</b>'+sim:fal.length?'<b>También hoy</b>'+fal.slice(0,2).map(chip).join(''):''}
+ else if(d.sim){fotos=['w/ic/simu.webp'];go('Hoy toca simulacro','Completo, como el día del examen','Empezar',()=>simular(false))}
+ else if(!cs.length){desc=true;go('Hoy descansas','Descansar también es parte del plan','Quiero practicar',practicar,1)}
+ else{fotos=[...ya,...fal].map(icSrc);hecho=ya.length;
+  if(fal.length){go((ya.length?'Ahora ':'Hoy toca ')+nomc(fal[0]),'10 preguntas','Empezar',()=>practica(fal[0]));const q=fal.slice(1);lue=q.length?'<b>También hoy</b>'+q.slice(0,q.length>3?2:3).map(chip).join('')+(q.length>3?`<button class="cu" id="hmas">y ${q.length-2} más</button>`:''):ya.length?'<b>Es lo último de hoy</b>':''}
+  else{err?go('¡Día completo!','¡Qué orgullo!','Repasar mis errores',repasaErr,1):go('¡Día completo!','¡Qué orgullo!','Seguir practicando',practicar,1);lue=ya.length>3?`<span class="cu">${HSI}${ya.length} cursos hechos hoy</span>`:ya.map(c=>`<span class="cu">${HSI}${esc(nomc(c))}</span>`).join('')}}
+ $('#hblk').innerHTML=lue;$('#hblk').hidden=!lue;$('#hescf').src=`w/ic/hoy_${sx}.webp`;escenaHoy({fotos,hecho,descansa:desc,sexo:sx,clave:ky(t0)+sx+[...cs].sort().join()});
+ const arr=(el)=>{el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>practica(b.dataset.c));el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>simular(false))};arr($('#hblk'));
+ const cal=()=>{const a=fe(hoff*7-2),z=fe(hoff*7+4);$('#cmes').textContent=hoff?(a.getMonth()===z.getMonth()?`${a.getDate()} al ${z.getDate()} de ${MES[z.getMonth()]}`:`${a.getDate()} ${MES[a.getMonth()].slice(0,3)} al ${z.getDate()} ${MES[z.getMonth()].slice(0,3)}`):'Tu semana';
+  $('#sem').innerHTML=[-2,-1,0,1,2,3,4].map(i=>{const k=hoff*7+i,f=fe(k),y=k<0?st.dias[ky(f)]:!k&&cs.length&&!fal.length;return `<button data-d="${k}" class="${k?'':'hoy '}${y?'ya':''}" aria-pressed="${k===hsel}" aria-label="${DL[wi(f)]} ${f.getDate()}">${k?DIAS[wi(f)]:'Hoy'}<i>${y?HSI:f.getDate()}</i></button>`}).join('');
+  $$('#sem button').forEach(b=>b.onclick=()=>{hsel=+b.dataset.d;cal();const n=$(`#sem [data-d="${hsel}"]`);n&&n.focus({preventScroll:true})});
+  const f=fe(hsel),x=de(hsel),l=uni(x),n=hsel===0?'Hoy':hsel===1?'Mañana':hsel===-1?'Ayer':`${DL[wi(f)]} ${f.getDate()}`;
+  $('#htoc').innerHTML=`<b>${n}${x.h?`, ${fmt(x.h)} ${x.h==1?'hora':'horas'}`:''}</b>`+(x.sim?sim:x.h&&l.length?l.map(chip).join(''):'<span class="cu">Día de descanso</span>');arr($('#htoc'))};cal();
+ $('#cprev').onclick=()=>{hoff--;hsel=hoff*7+(hoff?0:1);cal()};$('#cnext').onclick=()=>{hoff++;hsel=hoff*7+(hoff?0:1);cal()};
+ const mas=$('#hmas');if(mas)mas.onclick=()=>{hoff=0;hsel=0;cal();$('#htoc').scrollIntoView({block:'center',behavior:'smooth'})};
+ $('#hver').onclick=()=>{const e=estimado(),m=car().m27,q=Math.max(0,Math.ceil((m-e)/21)),fila=(ic,t,v,f)=>({h:`<button class="hli">${I(ic)}<span><b>${t}</b>${v}</span><i aria-hidden="true">›</i></button>`,f});
+  const F=[fila('meta',q?`Te faltan ${q} preguntas bien`:'¡Ya te alcanza!',`<small>${q?'para':'Ahora a no bajar en'} ${esc(car().n)}</small><em><i style="width:${Math.min(100,e/m*100)}%"></i></em>`,()=>page('prog')),
+   ...(err?[fila('prac',err===1?'Repasar 1 error':`Repasar ${err} errores`,'<small>Es lo que más sube tu puntaje</small>',repasaErr)]:[]),
+   fila('simu',E.hecho?'Ya diste el evento de esta semana':ev?'¡Hoy es día de evento!':E.mes?'Este domingo: examen simulado':'Este domingo: '+esc(E.tit),`<small>${E.hecho?E.hecho.ok+' de '+E.hecho.n+' bien':ev?esc(E.tit):E.dias===1?'Falta 1 día':'Faltan '+E.dias+' días'}</small>`,()=>page('simu')),
+   ...(st.dx?[]:[fila('brujula','¿Cuánto sacarías hoy?','<small>Diagnóstico, unos 20 min</small>',()=>screen('dx'))]),
+   fila('hoy','Armar mi horario',`<small>${fmt(PL.reduce((s,x)=>s+x.h,0))} horas a la semana</small>`,()=>page('hor'))];
+  const o=$('#hav'),c=$('#havc'),cierra=()=>{o.hidden=true;document.removeEventListener('keydown',tec);$('#hver').focus()},tec=e=>{if(e.key==='Escape')cierra()};
+  c.innerHTML=`<h2 class="st">Mi avance</h2>${F.map(x=>x.h).join('')}<p class="hnota">Hoy llevas ${st.dias[todayKey()]||0} preguntas.</p><button class="btn w" id="havx">Volver</button>`;
+  c.querySelectorAll('.hli').forEach((b,i)=>b.onclick=()=>{cierra();F[i].f()});$('#havx').onclick=cierra;o.onclick=e=>{if(e.target===o)cierra()};document.addEventListener('keydown',tec);o.hidden=false;c.focus()}}
 
 // HORARIO
 let habre=-1;
