@@ -218,6 +218,7 @@ window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',
 .tmn{align-items:center;gap:14px}.tmn>span:nth-child(2){flex:1;min-width:0}.tnum{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pens);font-family:Anton,Impact,sans-serif;font-size:19px;color:var(--lb)}.tmn.ok .tnum{background:var(--oks);font-size:22px}.tmn .tlab{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 1px}.tmn.aqui{border-color:var(--blk);box-shadow:4px 4px 0 var(--blk)}.tmn em{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--lb);margin-bottom:2px}
 .carnet{display:flex;align-items:center;gap:16px;background:var(--inkb);color:#fff;border:2.5px solid var(--blk);border-radius:20px;box-shadow:5px 5px 0 var(--blk);padding:16px;margin-bottom:20px}.carnet>div{min-width:0}.cfoto{flex:none;width:96px;height:104px;background:#fbefc4;border:2.5px solid var(--blk);border-radius:14px;overflow:hidden;display:grid;place-items:end center}.cfoto img{width:92px;height:92px;display:block}.carnet small{font-weight:700;font-size:14px;color:#c2e6da}.carnet h2{font-size:32px;margin:2px 0 6px;overflow-wrap:anywhere}.carnet b{color:var(--pen);font-size:17px;line-height:1.2;display:block}
 #pfpwf .pwb input.pfin{margin:0!important;display:block}#pfpwf .pwe{top:0;bottom:0;margin:auto 0;height:36px;transform:none}#pfpwf{padding-top:4px}.pfg{margin-bottom:14px;padding:2px 14px!important}.pff{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:9px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:inherit;font-weight:700;font-size:16px;text-align:left;cursor:pointer}.pff:last-of-type{border-bottom:0}.pff img{flex:none;width:36px;height:36px}.pff span{flex:1;min-width:0;line-height:1.25}.pff b{display:block;font-weight:500;color:var(--mut);font-size:15px}.pff i{font-style:normal;font-size:22px;color:var(--mut)}.pfmail{text-align:center;font-size:14px;margin:0}
+.lupa{display:flex;align-items:center;gap:10px;background:var(--card);border:2.5px solid var(--blk);border-radius:16px;box-shadow:4px 4px 0 var(--blk);padding:0 8px 0 12px;margin:0 0 20px;min-height:58px;cursor:text}.lupa:focus-within{outline:3px solid var(--pen);outline-offset:2px}.lupa img{flex:none;width:36px;height:36px}.lupa input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:700;font-size:17px;color:var(--ink);min-height:52px;padding:0;-webkit-appearance:none;appearance:none}.lupa input::placeholder{color:var(--mut);font-weight:600;opacity:1}.lupa input::-webkit-search-cancel-button{display:none}.lupa button{flex:none;width:44px;height:44px;border:0;background:none;font:inherit;font-weight:800;font-size:18px;color:var(--mut);cursor:pointer}.lupa button[hidden],.cc[hidden],.rapc[hidden]{display:none!important}.cc .ctema{color:var(--lb);font-weight:800;font-size:14px;line-height:1.25}.lnada{font-weight:700;color:var(--mut);margin:0 0 18px}.lnada[hidden]{display:none}
 .pfout{display:block;width:100%;text-align:center;margin-top:22px;background:var(--card)!important;color:var(--ink)!important}
 .evc{position:relative;background:var(--pen);border:3px solid var(--blk);border-radius:24px;box-shadow:7px 7px 0 var(--blk);color:#14181a;overflow:hidden;display:grid}.evc.mes{background:var(--inkb);color:#fff}
 #evtx{padding:22px 20px 0;text-align:center}.evc h2{font-size:38px;line-height:1;margin:0}.evd{margin:8px 0 0;font-weight:800;font-size:18px}.evs{margin:4px 0 0;font-size:16px;opacity:.92}
@@ -325,6 +326,8 @@ window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',
 <section class="pg" id="p-cursos">
 <div class="cab ta"><div><h1 class="st" style="font-size:40px">Tus cursos</h1>
 <p id="cinfo"></p></div><img src="w/ic/lapizote.webp" width="520" height="488" alt="" loading="lazy"></div>
+<label class="lupa"><img src="w/ic/lupa.webp" width="224" height="224" alt=""><input type="search" id="bcur" placeholder="Busca un curso o tema" aria-label="Busca un curso o tema" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" hidden aria-label="Borrar búsqueda">✕</button></label>
+<p class="lnada" id="bcurn" role="status" hidden></p>
 <button class="card rapc" id="rapall"><span class="hdxi"><i data-ic="simu"></i></span><span><b>Modo rapidez</b><small>20 preguntas de tu área · 60 segundos cada una</small></span><span class="tgo">›</span></button>
 <div class="cg" id="cg"></div>
 </section>
@@ -359,6 +362,8 @@ window.PX=function(n){try{if(window.fbq)STD[n]?fbq('track',n):fbq('trackCustom',
 <section class="pg" id="p-teo">
 <div class="cab tb"><div><h1 class="st" style="font-size:40px">Teoría</h1>
 <p>Elige un curso. Cada tema se lee en 3 minutos.</p></div><img src="w/ic/lee.webp" width="520" height="488" alt="" loading="lazy"></div>
+<label class="lupa"><img src="w/ic/lupa.webp" width="224" height="224" alt=""><input type="search" id="bteo" placeholder="Busca un curso o tema" aria-label="Busca un curso o tema" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" hidden aria-label="Borrar búsqueda">✕</button></label>
+<p class="lnada" id="bteon" role="status" hidden></p>
 <div class="cg" id="tg"></div>
 </section>
 <section class="pg" id="p-teoc">
@@ -1047,7 +1052,7 @@ function libsub(c,T,i){page('lib');track('teoria_lee',{curso:c,tema:T.tema,parte
 let TEO=[];const TL=c=>TEO.filter(l=>l.c===c);
 function teo(){const cs=Object.entries(area().c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(c=>TL(c).length||LIB[c]);
  $('#tg').innerHTML=cs.map(c=>{const L=TL(c);const n=L.filter(l=>st.teo[c+'|'+l.t]).length;return `<button class="cc" data-c="${esc(c)}"><span class="ci t${CTONO[c]||'a'}">${ICO[c]||''}</span><b>${esc(c)}</b><small><b style="font-size:15px">${LIB[c]?LIB[c].temas.length:L.length}</b> temas${LIB[c]?' · completa':''}</small><small>${n?`Ya leíste ${n}`:'Empieza cuando quieras'}</small><span class="pb"><i style="width:${Math.round(n/L.length*100)}%"></i></span></button>`}).join('');
- $$('#tg .cc').forEach(b=>b.onclick=()=>teoc(b.dataset.c))}
+ $$('#tg .cc').forEach(b=>b.onclick=()=>teoc(b.dataset.c));buscador('bteo','tg',c=>LIB[c]?LIB[c].temas.flatMap(t=>[t.tema,...t.subtemas.map(x=>x.titulo)]):TL(c).map(l=>l.t))}
 function teoc(c){page('teoc');track('teoria_curso',{curso:c});$('#ttit').innerHTML=(ICO[c]||'')+' '+esc(c);const L=TL(c);
  if(LIB[c]){const TT=LIB[c].temas;const hecho=t=>t.subtemas.every((x,k)=>st.teo[c+'|L|'+t.tema+'|'+k]);const leidas=t=>t.subtemas.filter((x,k)=>st.teo[c+'|L|'+t.tema+'|'+k]).length;
  const sig=TT.findIndex(t=>!hecho(t));const algo=TT.some(t=>leidas(t)>0);
@@ -1057,10 +1062,26 @@ function teoc(c){page('teoc');track('teoria_curso',{curso:c});$('#ttit').innerHT
 function leer(c,l){const pre=[...l.ideas.map(x=>({k:'idea',x})),...(l.trampa?[{k:'idea',x:'**Trampa del examen:** '+l.trampa}]:[]),...(l.resumen&&l.resumen.length?[{k:'idea',x:'**En resumen**\n'+l.resumen.map(r=>'• '+r).join('\n')}]:[])];
  ses({modo:'teo',lec:l,c,pre,qs:selec(c,3,l.t),tit:l.t})}
 
+// BUSCADOR de cursos (Teoría y Practicar): por nombre del curso o por tema, sin importar tildes
+// Cómo lo dicen los chicos: apodos de cursos y palabras que en la ruta tienen otro nombre
+const SINC={"Habilidad Verbal":'rv razonamiento verbal comprension lectora',"Habilidad Lógico-Matemática":'rm razonamiento matematico matematica',"Aritmética":'matematica numeros',"Álgebra":'matematica',"Geometría":'matematica',"Trigonometría":'matematica trigo',"Lenguaje":'lengua gramatica'};
+const SINT={inca:'tahuantinsuyo',incas:'tahuantinsuyo',newton:'dinamica','leyes de newton':'dinamica','ley de newton':'dinamica'};
+function buscador(id,lista,temas){const i=$('#'+id),x=i.parentNode.querySelector('button'),n=$('#'+id+'n');let t=null;const T={};
+ // primero palabras que empiezan igual; solo si no hay ninguna, busca dentro de las palabras
+ const pal=(y,q)=>(' '+nrm(y).replace(/[^a-z0-9]+/g,' ')).includes(' '+q),den=(y,q)=>nrm(y).includes(q);
+ const filtra=()=>{const q0=nrm(i.value).replace(/[^a-z0-9]+/g,' ').trim(),q=SINT[q0]||q0,todas=[...$('#'+lista).children];let v=0;x.hidden=!i.value;
+  const ve=f=>todas.map(b=>{const c=b.dataset.c;T[c]=T[c]||temas(c);return f(c+' '+(SINC[c]||''),q)?[1]:q.length>2?[0,T[c].find(y=>f(y,q))]:[0]});
+  let R=q?ve(pal):[];if(q.length>2&&!R.some(r=>r[0]||r[1]))R=ve(den);
+  todas.forEach((b,k)=>{const [nom,tm]=q?R[k]:[1];b.hidden=!nom&&!tm;b.style.order=q&&nom?-1:'';let e=b.querySelector('.ctema');
+   if(tm){if(!e){e=document.createElement('span');e.className='ctema';b.querySelector('.ci+b').after(e)}e.textContent=tm}else if(e)e.remove();if(!b.hidden)v++});
+  if(id==='bcur')$('#rapall').hidden=!!q;n.hidden=!q||v>0;n.textContent=v?'':`No encontramos «${i.value.trim()}». Prueba con otra palabra.`;
+  clearTimeout(t);if(q.length>2)t=setTimeout(()=>track('busca_curso',{donde:id==='bteo'?'teoria':'practicar',q:q.slice(0,40),n:v}),1200)};
+ i.value='';filtra();i.oninput=filtra;x.onclick=()=>{i.value='';filtra();i.focus()};
+ i.onkeydown=e=>{if(e.key!=='Enter'||!i.value.trim())return;const b=[...$('#'+lista).children].filter(c=>!c.hidden).sort((a,b)=>(+a.style.order||0)-(+b.style.order||0))[0];if(b){i.blur();b.click()}}}
 // CURSOS
 function cursos(){const A=area().c;$('#cinfo').textContent=`Área ${car().a} · ${area().n}. Ordenados por cuántas preguntas trae tu examen.`;
  $('#cg').innerHTML=Object.entries(A).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{const a=acc(c);const nv=NIVT[nivel(c)];return `<button class="cc ${c==='Aritmética'?'star':''}" data-c="${esc(c)}"><span class="ci t${CTONO[c]||'a'}">${ICO[c]||''}</span><b>${esc(c)}</b><small><b style="font-size:15px">${P(c).length}</b> para practicar</small><small>Vale ${n} en tu examen · ${n*20} pts</small><em class="tag ${nv[1]}">${nv[0]}</em><span class="pb"><i style="width:${a?Math.round(a.p*100):0}%"></i></span></button>`}).join('');
- $$('#cg .cc').forEach(b=>b.onclick=()=>curso(b.dataset.c))}
+ $$('#cg .cc').forEach(b=>b.onclick=()=>curso(b.dataset.c));buscador('bcur','cg',c=>[...new Set(P(c).map(q=>q.t).filter(Boolean))])}
 let ccur=null;
 function curso(c){ccur=c;page('curso');$('#crap').onclick=()=>rapidez(c);track('curso_abre',{curso:c});const n=area().c[c];const a=acc(c);
  $('#cnote').textContent=`Vale ${n} preguntas en tu examen`;$('#ctit').innerHTML=(ICO[c]||'')+' '+esc(c);
