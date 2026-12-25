@@ -692,7 +692,7 @@ function init(){if(listo)return;listo=true;g('mabre').onclick=()=>abrir('menu');
  g('msig').onclick=()=>{if(i===P.length-1){track('motivacion_volver',{h:1});modo('menu')}else ir(1)};
  let x0=null;const pn=g('mpan');pn.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});pn.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)ir(d<0?1:-1);x0=null});
  addEventListener('keydown',e=>{if(!document.getElementById('p-animo').classList.contains('on')||g('mhis').classList.contains('hide'))return;if(e.key==='ArrowRight')ir(1);if(e.key==='ArrowLeft')ir(-1)})}
-return ()=>{init();lsg(VPREF)?modo('menu'):vabrir('directo')}})();
+return ()=>{init();modo('menu')}})();
 function animo(){MOT()}
 
 const MAL=['Diosito te acompañe, bro… mentira, ¡a practicar!','Se te fue el Barco… pero hay más barcos.','Tranqui: este error ya no te lo comes el día del examen.','Ya sabes una forma de NO hacerlo. Vamos con la buena.','Hasta el primer puesto falló alguna vez.','Esta vuelve al final de la sesión. Esta vez no se te escapa.'];
