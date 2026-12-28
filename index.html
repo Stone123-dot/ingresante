@@ -100,6 +100,15 @@ footer .logo{font-size:16px;color:var(--inkb)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 <script>
+/* Google Analytics 4. Solo en ingresante.pe (no en pruebas). A Google va la dirección limpia: sin claves de los enlaces del correo ni otros datos. */
+(function(){var ID='G-GZLYWZVHNZ',h=location.hostname;if(h!=='ingresante.pe'&&h!=='www.ingresante.pe')return;
+var q=new URLSearchParams(location.search),l=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','gclid','fbclid','ttclid'].forEach(function(k){if(q.get(k))l.set(k,q.get(k))});l=l.toString();
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
+gtag('set',{page_location:location.origin+location.pathname+(l?'?'+l:''),allow_google_signals:false,allow_ad_personalization_signals:false});
+gtag('config',ID);
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)})();
+</script>
+<script>
 /* Píxeles de anuncios (Meta y TikTok). Solo eventos: nunca nombres, correos ni respuestas. Solo en ingresante.pe (no en pruebas). */
 (function(){var META='1153861777633460',TT='';var h=location.hostname;if(h!=='ingresante.pe'&&h!=='www.ingresante.pe')return;
 if(META){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');

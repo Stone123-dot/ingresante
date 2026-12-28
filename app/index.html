@@ -39,6 +39,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-of
 .msjno{display:block;margin:10px auto 0;border:0;background:none;font:inherit;font-weight:700;color:var(--mut);text-decoration:underline;cursor:pointer;padding:6px}
 </style>
 <script>
+/* Google Analytics 4. Solo en ingresante.pe (no en pruebas). A Google va la dirección limpia: sin claves de los enlaces del correo ni otros datos. */
+(function(){var ID='G-GZLYWZVHNZ',h=location.hostname;if(h!=='ingresante.pe'&&h!=='www.ingresante.pe')return;
+var q=new URLSearchParams(location.search),l=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','gclid','fbclid','ttclid'].forEach(function(k){if(q.get(k))l.set(k,q.get(k))});l=l.toString();
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
+gtag('set',{page_location:location.origin+location.pathname+(l?'?'+l:''),allow_google_signals:false,allow_ad_personalization_signals:false});
+gtag('config',ID);
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)})();
+</script>
+<script>
 /* Píxeles de anuncios (Meta y TikTok). Solo eventos: nunca nombres, correos ni respuestas. Solo en ingresante.pe (no en pruebas). */
 (function(){var META='1153861777633460',TT='';var h=location.hostname;if(h!=='ingresante.pe'&&h!=='www.ingresante.pe')return;
 if(META){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -851,7 +860,7 @@ $('#accgo').onclick=async()=>{const m=$('#accmsg'),b=$('#accgo'),em=$('#acm').va
   if(ACM==='entrar'){r=await SB.auth.signInWithPassword({email:em,password:pw})}
   else if(ACM==='crear'){r=await SB.auth.signUp({email:em,password:pw,options:{data:{nombres:nom,apellidos:ape,nombre:nom+' '+ape,visitante:VID},emailRedirectTo:location.origin+location.pathname}});st.nombres=nom;st.apellidos=ape;st.nombre=nom+' '+ape;save();
    if(!r.error&&r.data.user&&Array.isArray(r.data.user.identities)&&!r.data.user.identities.length){track('cuenta_repetida',{});b.disabled=false;b.textContent=t0;accModo('entrar');$('#acm').value=em;$('#accmsg').className='accm ok';$('#accmsg').textContent='Ese correo ya tiene cuenta. Escribe tu contraseña para entrar.';$('#acp').focus();return}
-   if(!r.error){track('cuenta_creada',{confirmado:!!r.data.session})}
+   if(!r.error){track('cuenta_creada',{confirmado:!!r.data.session});try{if(window.gtag)gtag('event','sign_up',{method:'email'})}catch(e){}}
    if(!r.error&&!r.data.session){b.disabled=false;b.textContent=t0;verAcv(em);return}}
   else if(ACM==='olvido'){r=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
    if(!r.error){m.className='accm ok';m.textContent='Te enviamos un link. Revisa tu correo (y la carpeta de spam).';b.disabled=false;b.textContent=t0;return}}
