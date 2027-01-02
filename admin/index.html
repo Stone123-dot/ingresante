@@ -134,6 +134,9 @@ header.top .fbar .w{height:auto}@media(max-width:700px){header.top{position:stat
   <h2 class="st sec">Sugerencias y testimonios</h2>
   <div class="card"><div id="msjk" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px"></div><div id="msjl"></div><p class="note">Las sugerencias también te llegan a info.ingresante@gmail.com. Solo se pueden publicar los testimonios marcados con "Se puede publicar".</p></div>
 
+  <h2 class="st sec">Pistas</h2>
+  <div class="card"><div class="kpis" id="pisk" style="margin:0 0 6px"></div><p class="note" id="pisn">Cargando…</p></div>
+
   <h2 class="st sec">Motivación</h2>
   <div class="card"><div class="kpis" id="motk" style="margin:0 0 6px"></div>
   <p class="note" id="motn"></p>
@@ -288,7 +291,12 @@ const suma=(L,k)=>L.reduce((a,x)=>a+(x[k]||0),0);
 async function pintaClicks(us){const k=DIAS+'|'+(us?JSON.stringify(FS):''),pon=L=>$('#abot').innerHTML=L.length?L.map(([t,p,n,g])=>`<tr><td>${esc(t)}</td><td>${esc(p)}</td><td class="n">${fmt(n)}</td><td class="n">${fmt(g)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Todavía no hay datos.</td></tr>';
  pintaClicks.k=k;if(DEMO){pon(D.clicks);return}if(CLK[k]){pon(CLK[k]);return}
  const {data,error}=await SB.rpc('panel_clicks',{p_dias:DIAS,p_us:us});if(error)return;CLK[k]=data;if(pintaClicks.k===k)pon(data)}
-function pinta(){if(!D)return;try{pintaMsj()}catch(e){}try{pintaMot()}catch(e){console.log(e)}pintaFiltros();const K=D.k,A0=D.us;
+async function pintaPistas(){const d=DIAS,k=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;if(DEMO){$('#pisn').textContent='';return}
+ const {data:x,error}=await SB.rpc('panel_pistas',{p_dias:d});if(d!==DIAS)return;if(error){$('#pisn').textContent='No se pudo cargar.';return}
+ const sin=x.resp-x.con,pc=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+ $('#pisk').innerHTML=k(fmt(x.al),'alumnos que pidieron pistas')+k(pc(x.con,x.resp),'de las preguntas se hicieron con pista')+k(pc(x.conok,x.con),'de acierto con pistas')+k(pc(x.sinok,sin),'de acierto sin pistas');
+ $('#pisn').textContent=x.resp?`Usaron 1 pista en ${fmt(x.p1)} preguntas, 2 en ${fmt(x.p2)} y las 3 en ${fmt(x.p3)}. Solo cuenta preguntas que tienen pistas.`:'Todavía nadie respondió preguntas con pistas en este rango de fechas.'}
+function pinta(){if(!D)return;pintaPistas().catch(()=>{});try{pintaMsj()}catch(e){}try{pintaMot()}catch(e){console.log(e)}pintaFiltros();const K=D.k,A0=D.us;
  const activo=FK.some(k=>FS[k]);const PFS=activo?PF.filter(pasa):PF;const US=new Set(PFS.map(p=>p.user_id));
  const A=activo?A0.filter(x=>x.u&&US.has(x.u)):A0;
  const segTxt=FK.filter(k=>FS[k]).map(k=>(labF[k]||(x=>x))(FS[k])).join(' · ')||'Todos los alumnos';
